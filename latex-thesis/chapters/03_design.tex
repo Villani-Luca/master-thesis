@@ -1,18 +1,88 @@
 % ---------------------------------------------------------------------------
-% Chapter 5 - Explainability Methodology
-% First draft, 2026-11-04. Sources: xaifin/xai/*, scripts/explain.py, notebook 05_xai_single_model,
-% PROGETTO.md (B1-B7 and the decisions of 2026-11-04), docs/thesis_topics.md section 5.
-% Numbers marked TODO come from trial runs and are to be replaced by those of the final run
-% (MASTER, DJI, T = 20, L = 5, seed 42, test year 2020) once it is retrained and explained.
+% Chapter 3 - Design of the Study (motivation -> explanation)
+% Assembled 2026-12-07 from former Chapters 4 (model selection, xaifin), 5 (XAI methodology)
+% and 7 (measures of stability). Sources of each block: see the headers of those files in git history.
 % ---------------------------------------------------------------------------
 
-\chapter{Explainability Methodology}
-\label{ch:xai_method}
+\chapter{Design of the Study}
+\label{ch:design}
 
-This chapter defines how the trained models are explained. The methods themselves were introduced in Section~\ref{sec:rw_xai}; here they are adapted to the setting of the thesis, in which a model scores all the stocks of a day at once and its scores are turned into a portfolio. Section~\ref{sec:xm_what} defines what is explained: the unit, the two outputs and the days. Section~\ref{sec:xm_methods} presents the methods and Section~\ref{sec:xm_baseline} the choice of the baseline, which turned out to be decisive for one of the models. Section~\ref{sec:xm_path} discusses how gradients are integrated when the stocks of a day interact, Section~\ref{sec:xm_aggregation} how local attributions are aggregated into global importance, and Section~\ref{sec:xm_cost} the cost and the scope of the computation. The evaluation of the explanations is the subject of Section~\ref{sec:xm_evaluation}.
+This chapter motivates and explains the design of the study. Section~\ref{sec:design_rationale} derives from the research questions the condition that every comparison must satisfy, and the outcomes that would tell a data-driven instability from a model-driven one. The remaining sections explain how the condition is met and how the models are explained. Section~\ref{sec:fw_selection} motivates the choice of the six models, Section~\ref{sec:fw_xaifin} presents the framework that trains, explains and evaluates them in the same way, Section~\ref{sec:design_xai} defines what is explained and with which methods, and Section~\ref{sec:pf_fragility} introduces the measures that connect the explanations to the allocation decisions. How the design is put into practice, with which data, runs and checks, is the subject of Chapter~\ref{ch:experiments}.
 
 % ===========================================================================
-\section{What Is Explained}
+\section{Design Rationale}
+\label{sec:design_rationale}
+
+The central question of this thesis is whether the instability of stock-ranking models comes from the data or from the design of the models (Section~\ref{sec:intro_questions}). Neither the accuracy of a model nor its explanation answers this question in isolation: a model can be unstable because the signal it fits is weak, or because its architecture can fit the same signal in many different ways. The two causes can only be told apart by comparing the explanations of runs that differ in one factor at a time. The study therefore varies five factors, the architecture, the random seed, the test year, the investment universe and the horizon, and keeps everything else fixed.
+
+Three outcomes of such a comparison can be anticipated. If the models agree on what they use and all of them have little skill, the instability comes from the data, which carry a weak signal. If they disagree while reaching a similar skill, the data admit several equally good explanations, and the instability comes from the models, which form what Breiman called a Rashomon set~\cite{breiman2001statistical}. If two seeds of the same model disagree as much as two models, the explanations themselves are not stable enough to support any conclusion about the architectures, and the comparison has to move to a coarser level.
+
+Telling these outcomes apart places four requirements on the design. First, the models compared must receive identical inputs and be trained and evaluated with an identical protocol, so that their differences can only come from the architecture or from the training randomness (Section~\ref{sec:fw_selection}). Second, the code that trains, explains and evaluates them must be the same for every model and must reproduce the reference implementations exactly, so that the results stand for the published models (Section~\ref{sec:fw_xaifin}). Third, the explanations must be faithful to each model and comparable across models whose inputs differ in number and meaning; this calls for attribution methods that are checked before use, and for an aggregation of their results into units shared by all models (Section~\ref{sec:design_xai}). Fourth, since forecasts are used to build portfolios, the explanations must be connected to the allocation decisions, and the stability of these decisions must be measured on the same scale as the variability of the models (Section~\ref{sec:pf_fragility}).
+
+% ===========================================================================
+\section{Model Selection}
+\label{sec:fw_selection}
+
+FinBench implements about twenty models, but they are not directly comparable: besides their architecture they differ in the task (classification, regression or ranking) and, above all, in their inputs. Reading the data loaders and training scripts of all the models of the benchmark shows that they fall into five groups by input data: raw OHLCV series; the Alpha158 feature set; the Alpha360 feature set; technical indicators and moving averages; and relational or alternative data such as knowledge graphs and news. Within a group the models read the same files with the same protocol, so differences in their behaviour can be attributed to the architecture.
+
+This thesis studies the two groups built on the Qlib feature sets (Table~\ref{tab:fw_groups}). Both contain three recent regression models with the same target, both rely on engineered features whose meaning is documented, which makes attributions interpretable, and both include models with built-in interpretable signals that can be compared with post-hoc explanations (Table~\ref{tab:rw_models}). Having two groups also allows a second comparison, across feature sets, at the level of the feature families, sources and horizons of Section~\ref{sec:data_catalog}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{@{}llllp{4.2cm}@{}}
+        \toprule
+        \textbf{Group} & \textbf{Models} & \textbf{Input per stock} & \textbf{Market features} & \textbf{Families} \\
+        \midrule
+        Alpha158 & MASTER, MATCC, FactorVAE & $20 \times 157$ & 63 US / 42 EU (MASTER, MATCC) & all seven \\
+        Alpha360 & HIST, DiscoverPLF, FinFormer & $1 \times 360$ & none & momentum, candle, volume \\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+    \caption{The two groups of comparable models. HIST and DiscoverPLF also receive a stock-to-concept matrix and the market capitalisation of each stock, FinFormer a sector and industry graph.}
+    \label{tab:fw_groups}
+\end{table}
+
+% ===========================================================================
+\section{The \texttt{xaifin} Framework}
+\label{sec:fw_xaifin}
+
+The six models come from different code bases, each with its own data loader, training loop and evaluation script. To train, explain and compare them in the same way, they are wrapped in a Python package, \texttt{xaifin}, organised in three layers:
+\begin{itemize}[noitemsep]
+    \item the \textbf{package}, which contains all the logic: data loading and normalisation, the model adapters, training, portfolio construction, explanation and analysis;
+    \item the \textbf{notebooks}, one per step of the work, which import the package, run it and produce the figures and tables of this thesis;
+    \item the \textbf{application}, a graphical interface that reads the same package and the same results.
+\end{itemize}
+% TODO figure: framework diagram (data -> adapter -> training / XAI / portfolio -> results store -> notebooks and app) -> images/results/fw_architecture.pdf
+
+\subsection{The Model Adapter Interface}
+
+The central abstraction is the \emph{model adapter}. An adapter owns one model for one run, i.e.\ one cell of the experimental grid (model, universe, test year, seed, lookback and horizon), and implements, for that model:
+\begin{itemize}[noitemsep]
+    \item how FinBench builds its data, returned as a sequence of \emph{day batches}, each containing all the stocks of one trading day with their inputs, labels and any extra inputs such as concept matrices or graphs;
+    \item its prediction as a differentiable function from the inputs of a day, a tensor of shape $N \times T \times F$ for $N$ stocks, to one score per stock, which is the function the attribution methods explain;
+    \item how FinBench trains it: the loss, the optimiser and scheduler, and the loop settings of Table~\ref{tab:fw_training}.
+\end{itemize}
+A single training loop then trains any model through its adapter, and every other component, from the explanation methods to the portfolio backtest, only interacts with adapters. Since all six models are cross-sectional, a day batch is also the natural unit of explanation: the prediction of each stock is attributed to its own inputs while the inputs of the other stocks of the day are held fixed.
+
+\subsection{Data Pipelines}
+
+FinBench builds the inputs of the models in three different ways, and each is reproduced exactly. For MASTER and MATCC, the window of a stock is its own last $T$ rows; for FactorVAE, it covers the last $T$ trading days of the calendar, with the days on which the stock has no data filled in; for the Alpha360 models there is no window, and each sample is a single row. The re-implementation builds the windows with array indexing instead of scanning the history of every stock for every day, which gives the same samples in the same order with lower time and memory requirements, and applies the data-quality filter of Section~\ref{sec:data_quality} after the windows are built.
+
+The three Alpha360 models reorder their 360 input columns in different ways (Section~\ref{sec:fw_issues}). Their adapters all take the 360 columns in their original order and apply each model's reordering inside the prediction function, so that the three models share one input space and their attributions can be compared column by column.
+
+\subsection{Results Store and Reproducibility}
+
+Every run writes its results to a fixed directory layout, indexed by model, universe, lookback and horizon, seed and test year: the configuration (all hyper-parameters, the selected epoch and the version of the code), the test metrics, the training history and the predictions for every stock and day of the test year, together with the trained weights. Portfolios and explanations are stored in the same way. The notebooks, the scripts and the application all read this store, so a result is computed once and every figure and table can be regenerated from it. Every source of randomness is seeded before a model is built, so the initial weights depend only on the seed, and the differences between seeds measured in the following chapters are due to controlled randomness only.
+
+% ===========================================================================
+\section{Explaining the Models}
+\label{sec:design_xai}
+
+The attribution methods reviewed in Section~\ref{sec:rw_xai} were designed for models that score one instance at a time. This section adapts them to a setting in which a model scores all the stocks of a day at once and its scores are turned into a portfolio. Section~\ref{sec:xm_what} defines what is explained: the unit, the two outputs and the days. Section~\ref{sec:xm_methods} presents the methods and Section~\ref{sec:xm_baseline} the choice of the baseline, which turned out to be decisive for one of the models. Section~\ref{sec:xm_path} discusses how gradients are integrated when the stocks of a day interact, and Section~\ref{sec:xm_aggregation} how local attributions are aggregated into global importance. The cost of the computation and the evaluation of the explanations are reported with the experiments, in Sections~\ref{sec:xm_cost} and~\ref{sec:xm_evaluation}.
+
+\subsection{What Is Explained}
 \label{sec:xm_what}
 
 \paragraph{The unit.} All the models of this thesis receive one trading day at a time, as a tensor $X \in \mathbb{R}^{N \times T \times F}$ with the inputs of the $N$ stocks of the universe, and return a score $s_i$ for each stock. Five of the six models mix the stocks of the day: MASTER and MATCC through attention across stocks, HIST and DiscoverPLF through shared concepts, FinFormer through a stock graph, and FactorVAE through latent factors estimated on the whole cross-section. The score of stock $i$ therefore depends on the inputs of every other stock. An explanation always passes the whole day through the model and attributes the output of stock $i$ to that stock's own inputs $x_i \in \mathbb{R}^{T \times F}$, i.e.\ $20 \times 220$ values for MASTER and MATCC (157 Alpha158 and 63 market features), $20 \times 157$ for FactorVAE and $1 \times 360$ for the Alpha360 models, whose attributions are later mapped to the six series and 60 lags of the feature catalogue (Section~\ref{sec:data_catalog}).
@@ -27,10 +97,10 @@ For HIST, most of what moves a stock's score lies in the other stocks of its con
 \end{equation}
 where $s^{(k)}_{-i}$ is the $k$-th highest score among the other stocks, i.e.\ the score stock $i$ must beat to enter the long-only portfolio of the $k$ best-ranked stocks. The margin is positive for the held stocks, for which it equals $s_i - s_{(k+1)}$, and negative for the others, for which it equals $s_i - s_{(k)}$. Explaining $m_i$ instead of $s_i$ asks which inputs decide portfolio membership rather than the score; in a cross-sectional model the two can differ, because moving $x_i$ also moves the scores of the other stocks and therefore the boundary.
 
-\paragraph{The days.} Each run is explained on the days on which its portfolio trades: the prediction days used by the weekly rebalances of Chapter~\ref{ch:portfolio}, on the $L = 5$ grid for every horizon so that the explanations of different horizons refer to the same days. Every rebalance date is used, about 52 days per test year, covering every season and both the calm and the stressed periods. A first version explained every other date at $L = 5$ and every fourth at $L = 1$ and $20$. Across the 342 core runs explained in both versions, the feature rankings of IG correlate at a median of 0.995 (minimum 0.93) and those of Saliency at 0.999 (minimum 0.96); the family ranking is the same in 95\% of the runs for IG and 98\% for Saliency, and where it differs, families of almost equal importance swap places (Spearman $\geq 0.93$). The global importances are therefore not sensitive to the choice of days. % code/scripts/check_date_sampling.py, 10/11, core complete.
+\paragraph{The days.} Each run is explained on the days on which its portfolio trades: the prediction days used by the weekly rebalances of Section~\ref{sec:pf_protocol}, on the $L = 5$ grid for every horizon so that the explanations of different horizons refer to the same days. Every rebalance date is used, about 52 days per test year, covering every season and both the calm and the stressed periods. A first version explained every other date at $L = 5$ and every fourth at $L = 1$ and $20$. Across the 342 core runs explained in both versions, the feature rankings of IG correlate at a median of 0.995 (minimum 0.93) and those of Saliency at 0.999 (minimum 0.96); the family ranking is the same in 95\% of the runs for IG and 98\% for Saliency, and where it differs, families of almost equal importance swap places (Spearman $\geq 0.93$). The global importances are therefore not sensitive to the choice of days. % code/scripts/check_date_sampling.py, 10/11, core complete.
 
 % ===========================================================================
-\section{Methods}
+\subsection{Methods}
 \label{sec:xm_methods}
 
 Table~\ref{tab:xm_methods} lists the methods. They answer different questions and are used together.
@@ -70,7 +140,7 @@ so it serves as a check of the surrogate approach rather than as an independent 
 \paragraph{Intrinsic weights.} Three models compute weights that can be read directly. MASTER has a feature gate, which rescales the 157 Alpha158 features according to the market features of the last day and is the same for every stock, attention among the days of a stock's window, attention among stocks, and a final temporal attention. MATCC replaces the gate with a market filter that \emph{adds} a market-dependent shift to each feature, and keeps the attention among stocks and the temporal attention. FinFormer fuses a temporal and a spatial representation of each stock through a gate, whose value says how much of the stock's final representation comes from the other stocks; it also has a dynamic and a static attention among stocks, the latter restricted to the sector and industry graph, and an attention over the 60 positions of its input sequence, which, because of the column order discussed in Section~\ref{sec:fw_issues}, are blocks of ten lags of the same series and therefore weigh the six price and volume series. The weights are obtained without changing the models: MASTER's forward pass is replayed with its own modules, and for MATCC and FinFormer the inputs of the attention modules are captured during the forward pass and the weights recomputed from them; in every case the result reproduces the model's output exactly. HIST and FactorVAE, whose internal quantities are concept and factor loadings rather than weights over inputs, are explained by the post-hoc methods only. Following the debate summarised in Section~\ref{sec:rw_xai}, intrinsic weights are treated as supporting evidence and compared with the post-hoc attributions rather than read as explanations.
 
 % ===========================================================================
-\section{The Baseline}
+\subsection{The Baseline}
 \label{sec:xm_baseline}
 
 Integrated Gradients, Shapley values and LIME all compare the input with a reference that stands for the absence of information. After the robust z-score, the zero vector corresponds to the median of the training data and is the usual choice. This thesis uses instead the \textbf{average stock of the day}: for each day, the baseline of every stock is the cross-sectional mean of the inputs, $b = \frac{1}{N} \sum_{j} x_j$. Three reasons support this choice.
@@ -84,7 +154,7 @@ Integrated Gradients, Shapley values and LIME all compare the input with a refer
 The average-stock baseline has one consequence that must be kept in mind when reading the results. The market features of MASTER and MATCC are the same for every stock of a day, so they coincide with their baseline and receive zero attribution by construction; for the same reason, shuffling them across stocks changes nothing. Their effect is not lost: it enters the attributions of the other families through the feature gate, which rescales them according to the market state, and it is read from the gate itself (Section~\ref{sec:xm_methods}).
 
 % ===========================================================================
-\section{Integrating Over a Cross-Section}
+\subsection{Integrating Over a Cross-Section}
 \label{sec:xm_path}
 
 For a model that scores each stock on its own inputs, IG of stock $i$ is Equation~\ref{eq:rw_ig} applied to $x_i$. When the stocks interact, there are two ways to move from the baseline to the observed day.
@@ -103,7 +173,7 @@ The own path is the definition that matches the question ``what does this stock'
 The joint path is therefore used for the whole grid, and the own path is computed on a subset as a check (Section~\ref{sec:xm_evaluation}).
 
 % ===========================================================================
-\section{From Local Attributions to Global Importance}
+\subsection{From Local Attributions to Global Importance}
 \label{sec:xm_aggregation}
 
 Each run yields one attribution tensor per explained stock-day. To compare models with different score scales and days with different volatility, every sample is normalised by its total absolute attribution, $\tilde a = |a| / \sum |a|$, so that each stock-day carries the same weight. The importance of a group of inputs is the share of $\tilde a$ it receives, averaged over the samples, and its variability is the standard deviation of the daily averages. Groups are formed at five levels: single features (summed over the time steps), lags, families, sources and horizons (Section~\ref{sec:data_catalog}). The signed share is also kept to read the direction of the effect.
@@ -112,55 +182,20 @@ At the level of families, two measures are computed, because they answer differe
 This agreement between a gradient method on 4{,}400 inputs and an exact game-theoretic computation on seven players is itself a check of the gradient attributions.
 
 % ===========================================================================
-\section{Cost and Scope}
-\label{sec:xm_cost}
+\section{Measures of Allocation Stability}
+\label{sec:pf_fragility}
 
-Table~\ref{tab:xm_cost} reports the cost of IG per explained day and target, measured on an NVIDIA RTX 5090 that was training other models at the same time. The cost grows linearly with the size of the cross-section: a NASDAQ-100 day costs about three times a DJI day. MASTER and MATCC take less than a second per day; the models whose per-stock gradients cannot be batched efficiently through their recurrent layers take seconds, DiscoverPLF the longest.
+\paragraph{Margins to the boundary.} The decision to hold a stock depends only on whether its score is among the $k$ highest. How close the decision is to changing is measured by the \emph{margin} of each stock to the boundary of the portfolio:
+\begin{equation}
+    \label{eq:pf_margin}
+    \text{margin}_i = \begin{cases} s_i - s_{(k+1)} & \text{if stock } i \text{ is held,} \\ s_{(k)} - s_i & \text{otherwise,} \end{cases}
+\end{equation}
+where $s_{(j)}$ is the $j$-th highest score of the day. A held stock leaves the portfolio if its score falls by more than its margin, or if another stock's score rises above it; a stock outside enters if its score rises by more than its margin. Scores have different scales across models, so the margin is divided by the cross-sectional standard deviation of the day's scores. A held stock with a margin of 0.1 is one tenth of a standard deviation away from being replaced. The margin is the signed counterpart of the top-$k$ margin explained in Section~\ref{sec:xm_what} (Equation~\ref{eq:xm_margin}).
 
-\begin{table}[htbp]
-    \centering
-    \small
-    \begin{tabular}{@{}lrr@{}}
-        \toprule
-        \textbf{Model} & \textbf{DJI} ($N \approx 29$) & \textbf{NASDAQ-100} ($N \approx 101$) \\
-        \midrule
-        MASTER & 0.7 & 2.0 \\
-        MATCC & 0.8 & 2.9 \\
-        FactorVAE & 7.7 & 19.6 \\
-        HIST & 9.7 & 29.9 \\
-        DiscoverPLF & 23.2 & 74.7 \\
-        FinFormer & 9.0 & 28.4 \\
-        \bottomrule
-    \end{tabular}
-    \caption{Seconds per explained day and target for Integrated Gradients (joint path, 16 steps, average-stock baseline), on a GPU shared with training; Saliency costs about one sixteenth, the permutation of the families a few seconds per run.}
-    \label{tab:xm_cost}
-\end{table}
-
-Every method is applied to every trained run: the 1242 runs of the grid (six models, five universes, three horizons, three seeds and every test year), on every rebalance date and for both targets. IG, Saliency, the exact Shapley values and LIME on the families and the permutation importance are computed for all the models, and the intrinsic weights for MASTER, MATCC and FinFormer. The three core universes were explained on the RTX 5090 and the two large ones, whose days cost several times more, on an NVIDIA H200. The two machines run the same code, and one run explained on both gives the same attributions. % TODO (PROGETTO.md R1 and section S): total GPU hours, and the agreement measured by check_xai.py on the H200.
-
-% ===========================================================================
-\section{Evaluating the Explanations}
-\label{sec:xm_evaluation}
-
-With weak models, explanations may be as noisy as the predictions, so they are checked before any conclusion is drawn from them, following Section~\ref{sec:rw_eval}:
-\begin{itemize}
-    \item a \textbf{sanity check}~\cite{adebayo2018sanity}: with randomised weights the attributions must change;
-    \item the \textbf{agreement between methods} on the same run: IG, Saliency, Shapley values, LIME and permutation importance, at the level of families;
-    \item \textbf{faithfulness}: deletion curves that remove the inputs in the order given by the attributions and record the change of the output and of the RankIC, against random removal;
-    \item the two settings chosen above: the joint against the own path, and the average-stock against the zero baseline.
-\end{itemize}
-The sanity check and the deletion curves are run on one run per model, universe and horizon of the core grid (54 runs, seed 42, test year 2022, five rebalance dates each); the agreement between methods and the two settings on the DJI runs of 2020 (seed 42).
-
-\paragraph{Sanity check.} Each run is compared with the same network at the weights it started from, before training, and the Spearman correlation between the feature rankings of the two IG explanations is recorded; a value near one means that the explanation does not depend on what the model has learned. FactorVAE, DiscoverPLF and FinFormer pass the check, with median correlations of 0.42, 0.44 and 0.37 over their nine runs. MASTER (0.87), MATCC (0.71) and above all HIST (0.98) do not: their attributions are largely the same with the untrained weights. For MASTER the reason is visible in the weights themselves: the epoch kept by FinBench's selection rule is so early that the trained weights are a median 4\% away from their initial values (relative norm of the difference), against 5\% for FactorVAE and 7\% for HIST. MATCC's weights do move away from their initialisation (98\%), yet its attributions change little, so its explanation is dominated by the architecture and the inputs rather than by the learned parameters. For these three models the explanations describe how the network processes its inputs more than what it has learned from the data, and they are read with this limit in mind.
-
-\paragraph{Faithfulness.} The deletion curves remove a stock's inputs in decreasing order of attribution and record the fall of the stock's score, against removal in random order. IG removes more of the score than chance in all 54 runs, with a median margin of 0.41 in the area over the perturbation curve (AOPC). Saliency does so in only 12 of the 54 runs, with a median margin of $-0.009$: the local gradient does not order the inputs by their effect on the output, and Saliency is kept only as a point of comparison. HIST's curves are flat for both methods (AOPC of 0.02 to 0.07 in most runs): its score barely moves when single inputs are removed, consistent with its failure of the sanity check. When the deletion is applied to the whole day at once, as on the joint path, IG still beats random removal in 49 of the 54 runs; the exceptions are four of DiscoverPLF's nine runs and one of HIST's.
-
-\paragraph{Agreement between methods.} At the level of families, the net shares of IG rank the families like the exact Shapley values (mean Spearman correlation over the six models 0.99, at least 0.96 for every model), and so does LIME (0.99). The gross shares of IG agree less (0.87 on average, 0.46 for FactorVAE), as does Saliency (0.85). The impact of a family on the portfolio, measured by permutation, follows the same order as the Shapley values (0.96), whereas its contribution to the RankIC is unrelated to all the other measures (between $-0.10$ and $0.07$).
-
-\paragraph{Choices.} IG with the joint path and the average-stock baseline is the main method: it is faithful in every evaluated run, and its net family shares coincide with the exact Shapley values. The net share is used for families. Two limits follow from the checks: the attributions of MASTER, MATCC and HIST depend more on the architecture than on the training, and for DiscoverPLF and FinFormer the joint path departs from the per-stock definition, so their feature-level results are read with caution, while their family-level results are confirmed by the Shapley values.
+\paragraph{Overlap between portfolios.} Two portfolios, of two seeds of one model or of two models, are compared period by period through the Jaccard overlap of the stocks they hold, $|A \cap B| / |A \cup B|$, and through the turnover needed to go from one to the other. As a reference, two portfolios of $k$ stocks drawn at random from $N$ overlap on average by about $k / (2N - k)$: 0.09 for the DJI, 0.05 for the NASDAQ-100, 0.11 for the EURO STOXX 50 and about 0.01 for the two large universes.
 
 % ===========================================================================
 \section{Summary}
-\label{sec:xm_summary}
+\label{sec:design_summary}
 
-Each trained model is explained day by day, on the days its portfolio trades, by attributing each stock's score and its margin to the portfolio boundary to the stock's own inputs. Integrated Gradients is the main method, with the average stock of the day as the baseline, which fits a ranking task and is the only reference under which IG converges for FactorVAE, and with a joint integration path that, for four of the six models, ranks the inputs like the per-stock path at a fraction of its cost. Exact Shapley values and LIME on feature families, cross-sectional permutation importance and MASTER's own weights complement it. Local attributions are normalised per stock-day and aggregated into importance per feature, lag and family, with a net family share that matches the exact Shapley values. The next chapter compares these importances across seeds, models, years and universes.
+The study compares six regression models in two groups that share their inputs, MASTER, MATCC and FactorVAE on Alpha158 and HIST, DiscoverPLF and FinFormer on Alpha360, so that within a group two explanations can differ only through the architecture and the training randomness. A single framework, \texttt{xaifin}, wraps the six models behind one adapter interface, and training, explanation and portfolio construction run through the same code for every model. Each trained model is explained day by day, on the days its portfolio trades, by attributing each stock's score and its margin to the portfolio boundary to the stock's own inputs. Integrated Gradients is the main method, with the average stock of the day as the baseline, which fits a ranking task and is the only reference under which IG converges for FactorVAE, and with a joint integration path over the cross-section. Exact Shapley values and LIME on feature families, cross-sectional permutation importance and the intrinsic weights of MASTER, MATCC and FinFormer complement it. Local attributions are aggregated into importance per feature, lag and family, the level at which the two groups can be compared. Finally, the margins of the held stocks to the top-$k$ boundary and the overlap between portfolios measure how stable the allocation decisions are. The next chapter describes the data, the training of the models, the verification of the framework and the evaluation of the explanations.

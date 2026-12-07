@@ -19,6 +19,7 @@
 \usepackage[hidelinks]{hyperref} % package for using hyperlinks
 \usepackage[T1]{fontenc}
 \usepackage{inconsolata}
+\usepackage{amsmath} % aligned, \operatorname, \boldsymbol (load before newtxmath)
 \usepackage{newtxtext,newtxmath} % Times New Roman-like font
 \usepackage{graphicx} % insertion of images
 \usepackage{csquotes} % for block quotations
@@ -33,7 +34,10 @@
 \usepackage[english]{babel}
 \usepackage{graphicx} % insertion of images
 \usepackage{subcaption} % for subfigures
-\usepackage[backend=biber, sorting=nty]{biblatex} % bibliography using biblatex
+% Computer-science citation style: numbered, compressed citations [1, 3-5] as in conference papers,
+% initials for given names, all authors listed, no URLs. Entries come from dblp.org (see notes/dblp_checklist.md).
+\usepackage[backend=biber, style=numeric-comp, sorting=nyt, giveninits=true, maxbibnames=99,
+            url=false, isbn=false, doi=false, eprint=true]{biblatex} % bibliography using biblatex
 \usepackage{verbatim} % to use \begin{comment} \end{comment}
 \usepackage{multirow}
 \appto{\bibsetup}{\raggedright}
@@ -46,7 +50,18 @@
 \usepackage{color}
 \usepackage{xurl}
 \usepackage{tikz}
-\usetikzlibrary{calc}
+\usetikzlibrary{calc, positioning, arrows.meta}
+
+% Styles of the model schemas (Chapter 2): white blocks act on one stock, shaded blocks mix the stocks of a day,
+% dashed blocks are side inputs, unframed nodes the input and output of each stock.
+\tikzset{
+    mdlblk/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, text width=6.0cm,
+                   minimum height=7mm, inner sep=3pt, fill=white},
+    mdlxs/.style={mdlblk, fill=black!12},
+    mdlin/.style={mdlblk, draw=none, fill=none},
+    mdlside/.style={mdlblk, dashed, text width=3.2cm},
+    mdlarr/.style={-{Stealth[length=2mm]}, thick},
+}
 \usepackage{booktabs} % for \toprule, \midrule, \bottomrule in tables
 \usepackage{algorithm}
 \usepackage{algpseudocode}
@@ -146,6 +161,9 @@
 
 \usepackage{enumitem}
 
+% Number subsubsections too: the Data section of Chapter 4 has three levels.
+\setcounter{secnumdepth}{3}
+
 \begin{document}
 
     \begin{titlepage}
@@ -195,24 +213,23 @@
     \pagestyle{scrplain} % Restores the normal page style (with page number)
     \setcounter{page}{1} % Restart page numbering from 1
 
-    % Add chapters here
+    % Required structure (80-120 pages in total):
+    %   1 Introduction (~2 pages), 2 Background (~20 pages: models, XAI), 3 Design (motivation -> explanation),
+    %   4 Experiments, 5 Results and discussion, 6 Conclusions (~2 pages: answers to the research questions)
     \input{chapters/01_introduction.tex}
 
-    \input{chapters/02_second_chapter.tex}
+    \input{chapters/02_background.tex}
 
-    \input{chapters/03_data.tex}
+    \input{chapters/03_design.tex}
 
-    \input{chapters/04_framework.tex}
+    \input{chapters/04_experiments.tex}
 
-    \input{chapters/05_xai_methodology.tex}
+    \input{chapters/05_results.tex}
 
-    \input{chapters/06_results.tex}
+    \input{chapters/06_conclusions.tex}
 
-    \input{chapters/07_portfolio.tex}
-
-    \input{chapters/08_application.tex}
-
-    \input{chapters/09_conclusions.tex}
+    % Not part of the required structure; possible appendix if the application is described:
+    % \input{chapters/08_application.tex}
 
     \appendix
     \input{chapters/98_appendix.tex}
@@ -227,7 +244,5 @@
     \addcontentsline{toc}{chapter}{References}
     
     \printbibliography[heading=subbibliography, title=Bibliography]
-
-    \nocite{*}
    
 \end{document}
