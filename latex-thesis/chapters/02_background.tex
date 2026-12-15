@@ -50,17 +50,17 @@ This thesis studies six recent regression models that forecast the cross-section
     \footnotesize
     \setlength{\tabcolsep}{4pt}
     \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{@{}p{1.6cm}p{1.5cm}p{2.3cm}p{3.3cm}p{2.1cm}p{3.4cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
         \toprule
         \textbf{Model} & \textbf{Features} & \textbf{Temporal encoder} & \textbf{Cross-sectional mechanism} & \textbf{Loss} & \textbf{Built-in interpretable signals} \\
         \midrule
-        MASTER~\cite{li2024master} & Alpha158 + market & Transformer & inter-stock attention per time step & MSE & market-guided feature gate; attention maps \\
-        MATCC~\cite{cao2024matcc} & Alpha158 + market & RWKV & inter-stock attention per time step & MSE & trend vs.\ fluctuation components; attention maps \\
-        FactorVAE~\cite{duan2022factorvae} & Alpha158 & GRU & shared latent factors (global attention) & likelihood + KL & $\hat{y} = \alpha + \beta^{\top} z$; predicted variance \\
+        MASTER\newline\cite{li2024master} & Alpha158 + market & Transformer & inter-stock attention per time step & MSE & market-guided feature gate; attention maps \\
+        MATCC\newline\cite{cao2024matcc} & Alpha158 + market & RWKV & inter-stock attention per time step & MSE & trend vs.\ fluctuation components; attention maps \\
+        FactorVAE\newline\cite{duan2022factorvae} & Alpha158 & GRU & shared latent factors (global attention) & likelihood + KL & $\hat{y} = \alpha + \beta^{\top} z$; predicted variance \\
         \midrule
-        HIST~\cite{xu2021hist} & Alpha360 & GRU & predefined and hidden concept graphs & MSE & shared vs.\ individual contributions \\
-        DiscoverPLF~\cite{hou2024discovering} & Alpha360 & latent-factor VAE & concept graphs (HIST-based) & reconstruction + prediction + KL & weights of the latent signal components \\
-        FinFormer~\cite{zu2023finformer} & Alpha360 & GRU & static and dynamic spatial attention & CCC & spatio-temporal fusion gate; attention maps \\
+        HIST\newline\cite{xu2021hist} & Alpha360 & GRU & predefined and hidden concept graphs & MSE & shared vs.\ individual contributions \\
+        DiscoverPLF\newline\cite{hou2024discovering} & Alpha360 & latent-factor VAE & concept graphs (HIST-based) & reconstruction + prediction + KL & weights of the latent signal components \\
+        FinFormer\newline\cite{zu2023finformer} & Alpha360 & GRU & static and dynamic spatial attention & CCC & spatio-temporal fusion gate; attention maps \\
         \bottomrule
     \end{tabular}
     \end{adjustbox}
@@ -354,7 +354,7 @@ where $\rho$ is their Pearson correlation: the CCC rewards predictions that are 
 \subsection{Summary of the Models}
 \label{sec:rw_models_summary}
 
-The six models share the task, the protocol and, within each group, the inputs, but they embody different assumptions about where the predictive information lies: in market-dependent feature weights (MASTER), in the market trend and the separation of trend from noise (MATCC), in a few latent factors common to all stocks (FactorVAE), in predefined and hidden concepts (HIST), in predictable latent components at several temporal scales (DiscoverPLF), or in static and dynamic relations among stocks (FinFormer). Each exposes some built-in signals, gate coefficients, attention maps, additive decompositions and fusion weights, which are useful points of comparison for post-hoc explanations. But these signals are architecture-specific and cannot be compared across models. A study that compares the models therefore needs model-agnostic explanation methods, which are reviewed next.
+The six models share the task, the protocol and, within each group, the inputs, but they embody different assumptions about where the predictive information lies: in market-dependent feature weights (MASTER), in the market trend and the separation of trend from noise (MATCC), in a few latent factors common to all stocks (FactorVAE), in predefined and hidden concepts (HIST), in predictable latent components at several temporal scales (DiscoverPLF), or in static and dynamic relations among stocks (FinFormer). Each exposes some built-in signals, gate coefficients, attention maps, additive decompositions and fusion weights, which are useful points of comparison for post-hoc explanations. But these signals are architecture-specific and cannot be compared across models. A study that compares the models therefore needs model-agnostic explanation methods.
 
 % ===========================================================================
 \section{Explainable Artificial Intelligence}
@@ -437,4 +437,4 @@ The literature reviewed above leaves four gaps that this thesis addresses:
     \item Explanations of \textbf{recent cross-sectional deep models} (attention-, factor- and graph-based) trained on alpha factors are largely missing, and their built-in signals have not been systematically compared with post-hoc attributions.
     \item Attributions are rarely linked to the \textbf{allocation decision} and its stability, i.e.\ to how changes in inputs or predictions alter the composition of a portfolio.
 \end{enumerate}
-The following chapters describe a framework that trains comparable models with the FinBench protocol, computes and evaluates their attributions, compares them across architectures, seeds, periods and universes, and relates them to the stability of long-only top-$k$ portfolios.
+This thesis addresses them by training comparable models with the FinBench protocol, computing and evaluating their attributions, comparing them across architectures, seeds, periods and universes, and relating them to the stability of long-only top-$k$ portfolios.

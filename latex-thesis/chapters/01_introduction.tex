@@ -33,7 +33,7 @@ The central question of the thesis is whether the instability of stock forecasti
 
 The main contributions of this thesis are:
 \begin{enumerate}[noitemsep]
-    \item \textbf{A unified and verified framework} that wraps six heterogeneous stock-ranking models behind one interface and reproduces FinBench's training exactly, together with the documentation of several issues of the reference implementations, among them a label leakage in the evaluation of FactorVAE and errors in the market data.
+    \item \textbf{A unified and verified framework} that wraps six heterogeneous stock-ranking models behind one interface and reproduces FinBench's training exactly.
     \item \textbf{A systematic comparison of explanations} across architectures, seeds, periods and universes, based on attribution methods whose faithfulness is checked, and a decomposition of the variance of the attributions into the share due to each factor.
     \item \textbf{A link between explanations and allocation}: the attribution of portfolio membership, the margins of held stocks from the top-$k$ boundary, and a measure of how many allocation decisions are within the reach of training randomness.
     \item \textbf{Evidence on reproducibility}: training is bit-identical on the same GPU, except for one model with non-deterministic kernels, but across GPU models it differs as much as a change of seed.
@@ -44,4 +44,4 @@ The main contributions of this thesis are:
 \section{Structure of the Thesis}
 \label{sec:intro_structure}
 
-Chapter~\ref{ch:background} introduces the forecasting task, the six models and the explainability literature. Chapter~\ref{ch:design} motivates and explains the design of the study: the choice of the models, the framework, the explanation methods and the measures of allocation stability. Chapter~\ref{ch:experiments} describes the experiments: the data, the training of 1242 models, the verification against FinBench, the portfolio backtest and the evaluation of the explanations. Chapter~\ref{ch:results} reports and discusses the results, and Chapter~\ref{ch:conclusions} answers the research questions and discusses limitations and future work.
+The thesis first reviews the forecasting task, the six models and the explainability literature, and then explains how the study is designed. The experiments come next: the data, the training of 1242 models and its verification against FinBench, the portfolio backtest and the checks on the explanations. The results are then reported and discussed, and the last chapter answers the research questions and discusses limitations and future work.

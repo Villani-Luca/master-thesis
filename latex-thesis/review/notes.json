@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pdf": "main.pdf",
-  "updated": "2026-12-15T12:56:39.201Z",
+  "updated": "2026-12-15T13:42:42.418Z",
   "notes": [
     {
       "id": "mxoosn3bmzize",
@@ -23,6 +23,44 @@
         "text": "Frontespizio: «Student ID 200412» → «Matr. 200412».",
         "status": "done",
         "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxoqio4mlj0fd",
+      "page": 2,
+      "quote": "oglio dedicare questo traguardo a tutti i miei cari che non possono essere qui con me oggi, ma che so che mi sono vicini.",
+      "rects": [
+        [
+          0.49735,
+          0.09086,
+          0.38515,
+          0.01879
+        ],
+        [
+          0.5666,
+          0.11825,
+          0.31632,
+          0.01879
+        ],
+        [
+          0.65589,
+          0.14565,
+          0.22736,
+          0.01879
+        ]
+      ],
+      "point": null,
+      "text": "in inglese",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T13:25:56.518Z",
+      "section": "",
+      "updated": "2026-12-15T13:25:56.518Z",
+      "sentAt": "2026-12-15T13:38:30.833Z",
+      "claude": {
+        "text": "Dedica in inglese: «I dedicate this milestone to all my loved ones / who cannot be here with me today, / but who I know are close to me.»",
+        "status": "done",
+        "at": "2026-12-15T13:55:00Z"
       }
     },
     {
@@ -60,13 +98,51 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T12:38:04.979Z",
-      "section": "",
+      "section": "Introduction",
       "updated": "2026-12-15T12:38:13.900Z",
       "sentAt": "2026-12-15T12:56:21.492Z",
       "claude": {
         "text": "List of Figures tolta da main.tex.",
         "status": "done",
         "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxoqjlrc0a4jk",
+      "page": 7,
+      "quote": "ogether with the documentation of several issues of the reference implementations, among them a label leakage in the evaluation of FactorVAE and errors in the market data.",
+      "rects": [
+        [
+          0.61037,
+          0.67796,
+          0.27081,
+          0.01879
+        ],
+        [
+          0.1636,
+          0.70535,
+          0.71766,
+          0.01879
+        ],
+        [
+          0.1636,
+          0.73265,
+          0.34059,
+          0.01879
+        ]
+      ],
+      "point": null,
+      "text": "rimuovi.",
+      "cat": "tagliare",
+      "status": "done",
+      "created": "2026-12-15T13:26:40.104Z",
+      "section": "Introduction › Contributions",
+      "updated": "2026-12-15T13:26:40.104Z",
+      "sentAt": "2026-12-15T13:38:30.833Z",
+      "claude": {
+        "text": "Tolta la parte «together with the documentation of several issues…»: il punto ora finisce con «reproduces FinBench's training exactly.»",
+        "status": "done",
+        "at": "2026-12-15T13:55:00Z"
       }
     },
     {
@@ -82,7 +158,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T12:38:22.421Z",
-      "section": "",
+      "section": "Introduction › Contributions",
       "updated": "2026-12-15T12:38:28.642Z",
       "sentAt": "2026-12-15T12:56:21.492Z",
       "claude": {
@@ -102,15 +178,15 @@
       ],
       "text": "all the GPU in the thesis needs to be RTX 5090 32gb DDDR7",
       "cat": "correzione",
-      "status": "open",
+      "status": "done",
       "created": "2026-12-15T12:46:16.875Z",
-      "section": "Introduction › Contributions",
+      "section": "Background › Machine Learning for Stock Forecasting › Benchmarking: FinBench",
       "updated": "2026-12-15T12:46:42.852Z",
-      "sentAt": "2026-12-15T12:56:21.492Z",
+      "sentAt": "2026-12-15T13:38:30.833Z",
       "claude": {
-        "text": "Non applicata alla lettera. Le run dei seed 0 e 5 e i due universi grandi sono stati fatti sulla H200, e il contributo 4 (riproducibilità tra GPU diverse) nasce dal confronto RTX 5090 / H200. Scrivere RTX 5090 dappertutto descriverebbe esperimenti diversi da quelli fatti. Per ora: RTX 5090 scritta per esteso (32 GB GDDR7) alla prima menzione nel cap. 4. Scegli: (a) tengo la H200 dove c'è; (b) tolgo la H200 dal testo e anche il risultato sulla riproducibilità tra GPU.",
-        "status": "open",
-        "at": "2026-12-15T13:05:00Z"
+        "text": "Come deciso: la H200 resta dove c'era e la RTX 5090 torna scritta come prima («an NVIDIA RTX 5090»), senza le specifiche.",
+        "status": "done",
+        "at": "2026-12-15T14:40:00Z"
       }
     },
     {
@@ -126,13 +202,35 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T12:47:03.948Z",
-      "section": "Background",
+      "section": "Background › Forecasting Models",
       "updated": "2026-12-15T12:47:40.190Z",
       "sentAt": "2026-12-15T12:56:21.492Z",
       "claude": {
         "text": "Paragrafo iniziale del Background ridotto a una frase, senza l'elenco «Section 2.1 describes…».",
         "status": "done",
         "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxoql664ve17z",
+      "page": 12,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.23542,
+        0.25303
+      ],
+      "text": "metti a posto la tabella, i punti si accavallano.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T13:27:53.212Z",
+      "section": "Background › Forecasting Models",
+      "updated": "2026-12-15T13:27:53.212Z",
+      "sentAt": "2026-12-15T13:38:30.833Z",
+      "claude": {
+        "text": "Tabella 2.1: le citazioni vanno a capo sotto il nome del modello, la prima colonna è più larga e tutte le colonne sono allineate a sinistra senza sillabazione, quindi non si accavalla più nulla. Da verificare nel PDF ricompilato.",
+        "status": "done",
+        "at": "2026-12-15T13:55:00Z"
       }
     },
     {
@@ -148,7 +246,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T12:48:09.695Z",
-      "section": "Background › Machine Learning for Stock Forecasting › Benchmarking: FinBench",
+      "section": "Background › Forecasting Models › MASTER",
       "updated": "2026-12-15T12:48:17.344Z",
       "sentAt": "2026-12-15T12:56:21.492Z",
       "claude": {
@@ -170,13 +268,139 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T12:48:44.170Z",
-      "section": "Background › Forecasting Models",
+      "section": "Background › Forecasting Models › MASTER",
       "updated": "2026-12-15T12:49:18.652Z",
       "sentAt": "2026-12-15T12:56:21.492Z",
       "claude": {
         "text": "Background: tolti tutti i 16 rimandi a Section/Chapter/Equation, con il contenuto scritto per esteso dove serviva. I rimandi a figure e tabelle restano (li chiede il README del template). Nei cap. 3–6 ne restano ~110: li tolgo anche lì?",
         "status": "done",
         "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxoqvw3spp20q",
+      "page": 32,
+      "quote": "ection 3.1 derives from the research questions the condition that every comparison must satisfy, and the outcomes that would tell a datadriven instability from a model-driven one. The remaining sections explain how the condition is met and how the models are explained. Section 3.2 motivates the choice of the six models, Section 3.3 presents the framework that trains, explains and evaluates them in the same way, Section 3.4 defines what is explained and with which methods, and Section 3.5 introduces the measures that connect the explanations to the allocation decisions",
+      "rects": [
+        [
+          0.59737,
+          0.17176,
+          0.28367,
+          0.01879
+        ],
+        [
+          0.1158,
+          0.19905,
+          0.7652,
+          0.01879
+        ],
+        [
+          0.1158,
+          0.22645,
+          0.76519,
+          0.01879
+        ],
+        [
+          0.1158,
+          0.25375,
+          0.76528,
+          0.01879
+        ],
+        [
+          0.1158,
+          0.28115,
+          0.76524,
+          0.01879
+        ],
+        [
+          0.1158,
+          0.30855,
+          0.76517,
+          0.01879
+        ],
+        [
+          0.1158,
+          0.33586,
+          0.34181,
+          0.01879
+        ]
+      ],
+      "point": null,
+      "text": "Voglio che smetti di fare questi incipit in cui metti i le section con i numeri e spieghi, non e' una roba da essere umano. sii piu conciso ma spiega in breve",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T13:36:13.384Z",
+      "section": "Design of the Study",
+      "updated": "2026-12-15T13:36:13.384Z",
+      "sentAt": "2026-12-15T13:38:30.833Z",
+      "claude": {
+        "text": "Fatto in tutta la tesi. Le aperture dei cap. 2–5 e di «Data» ed «Explaining the Models» ora sono una o due frasi senza numeri. «Structure of the Thesis» descrive il percorso senza «Chapter N». Tolti tutti i rimandi a Section/Chapter/Equation (circa 110) e quelli impliciti («the next section», «reviewed next», «the next chapter describes…»), con il contenuto scritto per esteso dove serviva. Restano solo i rimandi a tabelle e figure.",
+        "status": "done",
+        "at": "2026-12-15T14:20:00Z"
+      }
+    },
+    {
+      "id": "mxoqw85jxxvi0",
+      "page": 32,
+      "quote": "(Section 1.2",
+      "rects": [
+        [
+          0.45245,
+          0.49885,
+          0.09949,
+          0.01879
+        ]
+      ],
+      "point": null,
+      "text": "rimuovi",
+      "cat": "tagliare",
+      "status": "done",
+      "created": "2026-12-15T13:36:28.999Z",
+      "section": "Design of the Study › Design Rationale",
+      "updated": "2026-12-15T13:36:28.999Z",
+      "sentAt": "2026-12-15T13:38:30.833Z",
+      "claude": {
+        "text": "Tolto «(Section 1.2)», e con lui gli altri quattro rimandi tra parentesi dello stesso paragrafo.",
+        "status": "done",
+        "at": "2026-12-15T13:55:00Z"
+      }
+    },
+    {
+      "id": "mxoqyt3wj1z9c",
+      "page": 33,
+      "quote": "Having two groups also allows a second comparison, across feature sets, at the level of the feature families, sources and horizons of Section",
+      "rects": [
+        [
+          0.79149,
+          0.69165,
+          0.09229,
+          0.01879
+        ],
+        [
+          0.1158,
+          0.71896,
+          0.76522,
+          0.01879
+        ],
+        [
+          0.1158,
+          0.74635,
+          0.25223,
+          0.01879
+        ]
+      ],
+      "point": null,
+      "text": "rimuovi",
+      "cat": "tagliare",
+      "status": "done",
+      "created": "2026-12-15T13:38:29.468Z",
+      "section": "Design of the Study › Model Selection",
+      "updated": "2026-12-15T13:38:29.468Z",
+      "sentAt": "2026-12-15T13:38:30.833Z",
+      "claude": {
+        "text": "Frase rimossa. Nel cap. 3 non resta più nessun rimando a Section/Chapter/Equation (erano 30): dove serviva, il contenuto è scritto per esteso.",
+        "status": "done",
+        "at": "2026-12-15T13:55:00Z"
       }
     }
   ]
