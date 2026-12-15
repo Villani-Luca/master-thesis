@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pdf": "main.pdf",
-  "updated": "2026-12-15T13:42:42.418Z",
+  "updated": "2026-12-15T14:58:19.267Z",
   "notes": [
     {
       "id": "mxoosn3bmzize",
@@ -158,7 +158,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T12:38:22.421Z",
-      "section": "Introduction › Contributions",
+      "section": "Introduction › Structure of the Thesis",
       "updated": "2026-12-15T12:38:28.642Z",
       "sentAt": "2026-12-15T12:56:21.492Z",
       "claude": {
@@ -231,6 +231,28 @@
         "text": "Tabella 2.1: le citazioni vanno a capo sotto il nome del modello, la prima colonna è più larga e tutte le colonne sono allineate a sinistra senza sillabazione, quindi non si accavalla più nulla. Da verificare nel PDF ricompilato.",
         "status": "done",
         "at": "2026-12-15T13:55:00Z"
+      }
+    },
+    {
+      "id": "mxor9nseiska3",
+      "page": 12,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.15764,
+        0.27933
+      ],
+      "text": "tutte le reference le voglio di fianco la nome del modello. e il nome del modello centrale nella riga.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T13:46:55.790Z",
+      "section": "Background › Forecasting Models",
+      "updated": "2026-12-15T13:46:55.790Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Tabella 2.1: il riferimento ora sta accanto al nome («MASTER [23]») e il contenuto di ogni cella è centrato in verticale nella riga (colonne m{} al posto di p{}).",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
       }
     },
     {
@@ -401,6 +423,204 @@
         "text": "Frase rimossa. Nel cap. 3 non resta più nessun rimando a Section/Chapter/Equation (erano 30): dove serviva, il contenuto è scritto per esteso.",
         "status": "done",
         "at": "2026-12-15T13:55:00Z"
+      }
+    },
+    {
+      "id": "mxordp4e414hs",
+      "page": 45,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.75694,
+        0.20788
+      ],
+      "text": "vengono chiamate extended grid perche i training sono stati fatti su tutto ma per un problema di risorse (GPU) non siamo riusciti a fare XAI sugli universi dell'extend grid se non per qualche piccolo results",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T13:50:04.142Z",
+      "section": "Experiments › Data › Investment Universes",
+      "updated": "2026-12-15T13:50:04.142Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Universi: ora si spiega che l'extended grid è stato addestrato e valutato per intero, ma per le risorse GPU solo poche run dei due universi grandi sono state spiegate. Ho corretto anche il paragrafo sull'XAI del cap. 4, che diceva che tutte le 1242 run erano state spiegate: ora dice il core grid, e per gli universi grandi poche run sulla H200, escluse dai confronti. Tolto anche il TODO collegato nelle conclusioni.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxotk7qnlpxbk",
+      "page": 71,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.54792,
+        0.80641
+      ],
+      "text": "posiziona meglio le tabelle nelle pagine, senza tagliare il testo.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T14:51:07.439Z",
+      "section": "Results and Discussion › What Drives the Predictions?",
+      "updated": "2026-12-15T14:51:07.439Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Tutte le tabelle e le figure (34) ora sono [H]: restano nel punto del testo in cui sono scritte, tra due paragrafi, invece di finire in cima alla pagina a metà di una frase. Può restare un po' di spazio bianco in fondo a qualche pagina: segnalami quelle che danno fastidio.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxotl3xx3o8hy",
+      "page": 77,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.49931,
+        0.10431
+      ],
+      "text": "non interrompere il testo.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T14:51:49.173Z",
+      "section": "Results and Discussion › Do the Explanations Agree?",
+      "updated": "2026-12-15T14:51:49.173Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Risolto con il posizionamento [H] di tutte le tabelle e figure: la tabella 5.3 non spezza più il paragrafo.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxotnvrxca85u",
+      "page": 85,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.58403,
+        0.10753
+      ],
+      "text": "cerca di non andare nella nuova pagina con l'ultima riga della frase.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T14:53:58.557Z",
+      "section": "Results and Discussion › Periods and Regimes",
+      "updated": "2026-12-15T14:53:58.557Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Nel preambolo ho vietato le righe isolate (\\widowpenalty e \\clubpenalty = 10000): l'ultima riga di un paragrafo non può più finire da sola in cima a una pagina, e la prima da sola in fondo.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxoto53wiek0v",
+      "page": 86,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.22083,
+        0.78762
+      ],
+      "text": "nuova pagina",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T14:54:10.652Z",
+      "section": "Results and Discussion › Summary",
+      "updated": "2026-12-15T14:54:10.652Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Il Summary del cap. 5 ora inizia su una pagina nuova (\\clearpage). Se lo vuoi anche per i Summary dei cap. 3 e 4, dimmelo.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxotmainh53ev",
+      "page": 90,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.46042,
+        0.22884
+      ],
+      "text": "non lasciare la pagine vuota.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T14:52:44.351Z",
+      "section": "Additional Tables",
+      "updated": "2026-12-15T14:52:44.351Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Appendice: la tabella non salta più alla pagina dopo. Ogni tabella copre ora un solo orizzonte, a interlinea singola e in corpo piccolo, quindi sta sotto il titolo del capitolo.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxotok2p2wqc2",
+      "page": 91,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.47639,
+        0.77849
+      ],
+      "text": "tabella esce dalla pagina, dividiamola se serve",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T14:54:30.049Z",
+      "section": "Additional Tables",
+      "updated": "2026-12-15T14:54:30.049Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Divisa: la tabella della regressione ora sono tre tabelle, una per orizzonte (L = 1, 5, 20), ognuna su una pagina. Stessi dati, controllati riga per riga. Anche il generatore (code/scripts/compare_finbench.py) ora le scrive così.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxotmnby02q3y",
+      "page": 92,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.56111,
+        0.92503
+      ],
+      "text": "la tebella va fuori dalla pagina",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T14:53:00.958Z",
+      "section": "Additional Tables",
+      "updated": "2026-12-15T14:53:00.958Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Divisa anche questa: la tabella dei portafogli ora sono tre tabelle, una per orizzonte. Stessi dati, controllati riga per riga.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxotmzewa6onu",
+      "page": 93,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.59444,
+        0.15638
+      ],
+      "text": "mi rimuovi i ringraziamenti.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T14:53:16.616Z",
+      "section": "References",
+      "updated": "2026-12-15T14:53:16.616Z",
+      "sentAt": "2026-12-15T14:54:34.198Z",
+      "claude": {
+        "text": "Ringraziamenti tolti: il loro \\input è commentato in main.tex, così spariscono anche dall'indice.",
+        "status": "done",
+        "at": "2026-12-15T15:30:00Z"
       }
     }
   ]

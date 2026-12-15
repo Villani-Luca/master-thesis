@@ -21,7 +21,7 @@ All the data come from FinBench: the daily prices of the members of five stock i
 
 The data are those distributed with FinBench~\cite{pederzoli2026finbench}: daily prices and volumes of the constituents of five stock indexes between 2015 and 2024, the Alpha158 and Alpha360 features computed from them, the market features used by MASTER and MATCC, the relational inputs of HIST, DiscoverPLF and FinFormer, and the membership history of each index. Table~\ref{tab:data_universes} summarises the five universes.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \footnotesize
     \begin{adjustbox}{max width=\textwidth}
@@ -41,7 +41,7 @@ The data are those distributed with FinBench~\cite{pederzoli2026finbench}: daily
     \label{tab:data_universes}
 \end{table}
 
-The study focuses on three \emph{core} universes, chosen to differ in size and region: the DJI, with 30 large US companies; the NASDAQ-100, with about one hundred US companies dominated by the technology sector; and the EURO STOXX 50, with the fifty largest companies of the euro area. The two large universes, the S\&P 500 and the STOXX Europe 600, with about 500 and 600 members, are part of an extended grid that also covers the other horizons of FinBench.
+The study focuses on three \emph{core} universes, chosen to differ in size and region: the DJI, with 30 large US companies; the NASDAQ-100, with about one hundred US companies dominated by the technology sector; and the EURO STOXX 50, with the fifty largest companies of the euro area. The two large universes, the S\&P 500 and the STOXX Europe 600, with about 500 and 600 members, belong to an \emph{extended grid}, which also covers the other horizons of FinBench. Every run of the extended grid was trained and evaluated, but the GPU resources available were not enough to explain them all: the large universes cost several times more per day, and only a few of their runs were explained.
 
 FinBench builds the universe of each test year from the membership history: a model is trained, validated and tested on the stocks that are index members at the start of the test year. This rule has two consequences. First, it introduces a \emph{survivorship} effect, since the training years only contain stocks that were still in the index at a later date; this is a limitation shared with the benchmark. Second, the membership history of the two European indexes starts on 30 September 2020, so on 1 January 2020 no stock satisfies the rule and the 2020 test year is empty for the EURO STOXX 50 and the STOXX Europe 600. Their rolling grids therefore cover the test years 2021--2024 only.
 
@@ -53,7 +53,7 @@ The price files also contain past members of each index, so the number of ticker
 
 The experiments follow FinBench's rolling protocol. Each test year from 2020 to 2024 defines one \emph{rolling window}: the models are trained on four calendar years, validated on the following year, i.e.\ the year before the test year, and tested on the test year (Table~\ref{tab:data_windows}). The windows overlap, so the study period covers 2015--2024 and each year from 2019 onwards plays every role in turn. A model is trained from scratch for every window.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \small
     \begin{tabular}{@{}cccc@{}}
@@ -97,7 +97,7 @@ The two feature sets share almost no individual features, so the explanations of
     \item its \textbf{horizon}, i.e.\ how far back it looks: short (up to 5 days), medium (6--20 days) or long (21--60 days). A rolling feature over a window of $w$ days takes the horizon of $w$; an Alpha360 value of lag $k$ takes the horizon of $k + 1$, i.e.\ of the shortest Alpha158 window that contains that day.
 \end{itemize}
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \small
     \begin{tabular}{@{}llrrr@{}}
@@ -143,7 +143,7 @@ The target of every model is the forward return over the horizon $L$ on the adju
 
 The target is noisy. Once the erroneous prices are filtered out, the median five-day return of a year lies between $-0.2\%$ and $0.7\%$, while its 5th--95th percentile range is about $\pm 10$--$12\%$ in 2020 and $\pm 4$--$8\%$ in most other years. The share of positive returns lies between 48\% and 59\% (Figure~\ref{fig:data_labels}). The cross-sectional z-score removes the year-to-year changes of scale from the target, but not from the features, which still reflect the volatility of the period.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/results/data_labels.pdf}
     \caption{Distribution of the five-day forward return per year in the three core universes, after the data-quality filter: boxes span the quartiles, whiskers the 5th to 95th percentiles; solid line, median; dashed line, mean.}
@@ -156,7 +156,7 @@ The target is noisy. Once the erroneous prices are filtered out, the median five
 
 The study of extreme labels, i.e.\ prices that double or halve within five days, showed that most of them are genuine market moves, such as the crash of March 2020, but that some are errors in the data. Comparing the names in the membership files with the companies of the price listings revealed a second kind of error: tickers mapped to the wrong company. Table~\ref{tab:data_errors} lists the errors that reach the training or test data of a model.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \footnotesize
     \begin{adjustbox}{max width=\textwidth}
@@ -197,7 +197,7 @@ The filter removes between 0.07\% (EURO STOXX 50) and 0.9\% (STOXX Europe 600) o
 
 Many Alpha158 features are computed with the same operator over different windows, or with operators that are algebraically related, so the set is highly redundant. Grouping the 157 features by the absolute Spearman correlation computed on every Wednesday of the study period, with complete linkage at $|\rho| \geq 0.9$, gives 103--105 groups depending on the universe; 80--82 features fall into 27--29 groups of near-duplicates. Some features are exact rescalings of others: the share of up moves (SUMP), the share of down moves (SUMN) and their difference (SUMD) satisfy $\mathrm{SUMN} = 1 - \mathrm{SUMP}$ and $\mathrm{SUMD} = 2\,\mathrm{SUMP} - 1$, and the same holds for their volume counterparts (VSUMP, VSUMN, VSUMD), so 20 features add no information at all. Figure~\ref{fig:data_alpha158_corr} shows the resulting block structure.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{images/results/data_alpha158_corr.pdf}
     \caption{Absolute Spearman correlation between the 157 Alpha158 features of the NASDAQ-100, computed on every Wednesday of the study period. The features are in the order of the hierarchical clustering (complete linkage), so that groups of near-duplicates form dark blocks along the diagonal; the other universes look alike.}
@@ -212,7 +212,7 @@ This redundancy has two consequences for the rest of the thesis. Attribution met
 
 The annualised realised volatility of the market indexes, i.e.\ the standard deviation of daily index returns over 20 days scaled by $\sqrt{252}$, identifies the regimes of the study period. 2020, the year of the COVID-19 crash, is the most volatile year in every universe, with an average volatility of 28\% for the DJI, 27\% for the S\&P 500 and the EURO STOXX 50 and 23\% for the STOXX Europe 600, about twice that of a calm year. 2022, a bear market driven by rising interest rates, is the second most volatile year, and the most volatile for the NASDAQ-100 (32\%). 2017 is the calmest year everywhere (6.5\% for the DJI). The test years 2020 and 2022 are therefore the high-volatility regimes of the study (Figure~\ref{fig:data_volatility}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/results/data_volatility.pdf}
     \caption{Annualised 20-day realised volatility of the market indexes over the study period; shaded, the test years. Outside the 2020 crash the NASDAQ-100 is the most volatile US index; the two European indexes move together.}
@@ -227,7 +227,7 @@ A methodological choice underlies all the experiments: \emph{each model is train
 
 The consequence is that the six models differ not only in architecture but also in how they are trained and selected (Table~\ref{tab:fw_training}). Three selection rules use the validation set (lowest validation loss, best validation IC averaged per day, best validation IC pooled over all stock-days), while MASTER and MATCC keep the weights of their last epoch. HIST and DiscoverPLF additionally evaluate the average of the weights of the last five epochs rather than the weights of a single epoch.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \footnotesize
     \begin{adjustbox}{max width=\textwidth}
@@ -254,7 +254,7 @@ The consequence is that the six models differ not only in architecture but also 
 
 Reading the reference code of the six models, and running it on the actual data files, revealed several differences between the implementations and the papers or the benchmark's documentation. They are summarised in Table~\ref{tab:fw_issues}. Following the choice made for training, the issues that only affect how predictions are read out, or how the code runs, are fixed, while those that change what a model learns are kept and documented.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \footnotesize
     \begin{adjustbox}{max width=\textwidth}
@@ -285,7 +285,7 @@ Two of these issues deserve a comment. The \textbf{FactorVAE leakage} means that
 
 To make sure that the adapters stand for FinBench's models, each adapter was compared with FinBench's own code on the DJI, test year 2020, $(T, L) = (20, 5)$ and seed 42, with the data-quality filter turned off as in FinBench. FinBench's data code, model classes, training-step and evaluation functions were called on its own files, and both sides were driven with the same order of the training days and the same random state before each day. Three things were compared: the initial weights; the weights after one training epoch, of about one thousand trading days, starting from the same initial weights; and the test predictions and metrics, each side using its own evaluation code.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \small
     \begin{tabular}{@{}lccc@{}}
@@ -314,7 +314,7 @@ The 1242 runs of the extended grid were trained with the data-quality filter on 
 
 Training is seeded and runs on the same GPU are reproducible. Running several processes on one GPU or changing the number of CPU threads gives bit-identical weights and predictions, and the 117 runs of the RTX 5090, trained a second time two weeks later, are bit-identical in 99 cases: the same weights, the same training history epoch by epoch, the same test predictions. The exceptions are the 18 MATCC runs, which differ in the last digits from the second epoch on and end with test RankICs that differ by 0.008 on average (at most 0.024): some of the GPU kernels MATCC uses are not deterministic. Across GPU models, however, training is not reproducible even with the same code, data and seed. The runs of seeds 0 and 5 of the core grid were first trained on the RTX 5090 and, after those results were lost, again on the H200: for HIST, DiscoverPLF and FinFormer the two versions keep a different epoch in most runs and their test IC differs by up to 0.05, as much as a change of seed. The hardware is therefore one more source of the training randomness studied in this thesis; all the results reported here use the runs listed in the results store, and those of seeds 0 and 5 at the main horizon are the H200 ones.
 
-Table~\ref{tab:finbench_regression} compares the regression error of these runs with the results published by FinBench at the main horizon; Table~\ref{tab:finbench_regression_horizons} in the appendix does the same for the three horizons. Since FinBench's numbers are averages of its own runs, partly unseeded and, for FactorVAE, computed on leaky predictions, only the order of magnitude is expected to agree. At $L = 5$, 17 of the 30 model--universe pairs agree within 5\%, including HIST and DiscoverPLF almost everywhere. Four are better: MASTER on the DJI ($-21\%$) and on the EURO STOXX 50 ($-8\%$), FactorVAE on the DJI ($-8.5\%$), even though FinBench's FactorVAE predictions see the labels, and DiscoverPLF on the DJI ($-7\%$). Nine are worse: FinFormer in every universe ($+36\%$ to $+87\%$) and MATCC on the DJI ($+33\%$), the S\&P 500 ($+12\%$), the EURO STOXX 50 ($+10\%$) and the STOXX Europe 600 ($+6.5\%$). The other horizons give the same picture: 20 of 30 pairs within 5\% at $L = 1$ and 18 at $L = 20$, MASTER below FinBench's error and FinFormer above it at every horizon.
+Table~\ref{tab:finbench_regression} compares the regression error of these runs with the results published by FinBench at the main horizon; Tables~\ref{tab:finbench_regression_horizons_L1}--\ref{tab:finbench_regression_horizons_L20} in the appendix do the same for the three horizons. Since FinBench's numbers are averages of its own runs, partly unseeded and, for FactorVAE, computed on leaky predictions, only the order of magnitude is expected to agree. At $L = 5$, 17 of the 30 model--universe pairs agree within 5\%, including HIST and DiscoverPLF almost everywhere. Four are better: MASTER on the DJI ($-21\%$) and on the EURO STOXX 50 ($-8\%$), FactorVAE on the DJI ($-8.5\%$), even though FinBench's FactorVAE predictions see the labels, and DiscoverPLF on the DJI ($-7\%$). Nine are worse: FinFormer in every universe ($+36\%$ to $+87\%$) and MATCC on the DJI ($+33\%$), the S\&P 500 ($+12\%$), the EURO STOXX 50 ($+10\%$) and the STOXX Europe 600 ($+6.5\%$). The other horizons give the same picture: 20 of 30 pairs within 5\% at $L = 1$ and 18 at $L = 20$, MASTER below FinBench's error and FinFormer above it at every horizon.
 
 \input{tables/finbench_regression.tex}
 
@@ -351,7 +351,7 @@ The performance measures are those of FinBench's report, computed with the formu
 
 Table~\ref{tab:xm_cost} reports the cost of IG per explained day and target, measured on an NVIDIA RTX 5090 that was training other models at the same time. The cost grows linearly with the size of the cross-section: a NASDAQ-100 day costs about three times a DJI day. MASTER and MATCC take less than a second per day; the models whose per-stock gradients cannot be batched efficiently through their recurrent layers take seconds, DiscoverPLF the longest.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \small
     \begin{tabular}{@{}lrr@{}}
@@ -370,7 +370,7 @@ Table~\ref{tab:xm_cost} reports the cost of IG per explained day and target, mea
     \label{tab:xm_cost}
 \end{table}
 
-Every method is applied to every trained run: the 1242 runs of the grid (six models, five universes, three horizons, three seeds and every test year), on every rebalance date and for both targets. IG, Saliency, the exact Shapley values and LIME on the families and the permutation importance are computed for all the models, and the intrinsic weights for MASTER, MATCC and FinFormer. The three core universes were explained on the RTX 5090 and the two large ones, whose days cost several times more, on an NVIDIA H200. The two machines run the same code, and one run explained on both gives the same attributions. % TODO (PROGETTO.md R1 and section S): total GPU hours, and the agreement measured by check_xai.py on the H200.
+Every method is applied to every run of the core grid, on every rebalance date and for both targets. IG, Saliency, the exact Shapley values and LIME on the families and the permutation importance are computed for all the models, and the intrinsic weights for MASTER, MATCC and FinFormer. The three core universes were explained on the RTX 5090; of the two large ones, whose days cost several times more, only a few runs could be explained, on an NVIDIA H200, and they are not part of the comparisons. The two machines run the same code, and one run explained on both gives the same attributions. % TODO (PROGETTO.md R1 and section S): total GPU hours, and the agreement measured by check_xai.py on the H200.
 
 % ===========================================================================
 \section{Evaluating the Explanations}

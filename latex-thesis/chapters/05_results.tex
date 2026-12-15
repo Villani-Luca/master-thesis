@@ -22,7 +22,7 @@ All the models are evaluated on the test years of the rolling protocol with the 
 
 \paragraph{The universe matters more than the model.} Figure~\ref{fig:res_rankic} shows the mean RankIC of each model and test year. On the DJI every model's average RankIC is positive (0.015 to 0.031); on the S\&P 500 it is small and positive (0.001 to 0.010); on the NASDAQ-100 it ranges from $-0.033$ (FactorVAE) to $+0.010$; on the two European universes most models are at or below zero. The sign changes from year to year within most rows; 2022, the rate-driven bear market, is negative for 18 of the 30 model--universe pairs, and for all six models on the NASDAQ-100. No model wins consistently: the best model of a universe and year is FactorVAE, HIST or MATCC in five of the 23 cells each, MASTER in four, FinFormer in three and DiscoverPLF in one, and the best run of a cell reaches a RankIC between 0.009 and 0.096.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/results/res_rankic.pdf}
     \caption{Mean test RankIC over the three seeds, per model and test year, at $L = 5$. Blue: the scores rank the stocks in the right direction on average over the year; red: in the wrong direction. The European universes have no 2020 test year.}
@@ -35,7 +35,7 @@ All the models are evaluated on the test years of the rolling protocol with the 
 
 \paragraph{Shorter horizons carry more signal.} Figure~\ref{fig:res_horizons} compares the three horizons. With $L = 1$ the RankIC is positive in 68--84\% of the runs of every model but FactorVAE (46\%), and significantly so in a third of MASTER's runs and a quarter of MATCC's and FactorVAE's. With $L = 20$ the models predict nothing: the mean RankIC is at or below zero for all but DiscoverPLF, positive in 42--54\% of the runs, and almost never significant. The spread between seeds grows with the horizon (0.007, 0.010 and 0.015 for $L = 1$, 5 and 20), as does the spread between models, because a longer horizon leaves fewer independent periods in a test year.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/results/res_horizons.pdf}
     \caption{Mean test RankIC of each model at the three horizons, over universes, test years and seeds (69 runs per model and horizon); error bars: standard error of the mean.}
@@ -106,7 +106,7 @@ The global importance of a run is a vector over features or families. Two runs a
 
 \paragraph{The market decides the year.} In 2022, 28 of the 30 portfolios of seed 42 lose money, between $-47\%$ and $+4\%$; in 2023 all 30 gain. The yearly result follows the market far more than the model's choice of stocks. The portfolios also trade a lot: each weekly rebalance replaces 27\% to 90\% of the stocks held. The other horizons do not change the picture: the share of portfolios with a higher Sharpe ratio than the equal-weight benchmark is 39\% with daily rebalancing, 18\% with weekly and 24\% with monthly rebalancing, and on average the portfolios grow 0.3, 2.9 and 2.7 points a year less than the benchmark. With daily rebalancing both portfolios and benchmark earn only open-to-close returns, so their growth rates are not comparable with those of the other horizons or of the index.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/results/pf_equity.pdf}
     \caption{Growth of one unit invested in the top-$k$ portfolios of seed 42 at $L = 5$, in the equal-weight portfolio of all the candidate stocks (dashed) and in the index (dotted), for the DJI ($k = 5$) and the NASDAQ-100 ($k = 10$). All portfolios fall with the market in March 2020 and through 2022.}
@@ -121,7 +121,7 @@ The global importance of a run is a vector over features or families. Two runs a
 
 \input{tables/pf_fragility.tex}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{images/results/pf_fragility_scatter.pdf}
     \caption{For each model (color) and universe (marker), the share of the held positions whose margin to the top-$k$ boundary is smaller than the seed noise of their score, against the share of the portfolio that actually differs between two seeds ($L = 5$, three seeds). The dotted line is equality.}
@@ -156,6 +156,7 @@ Second, the differences within the Alpha360 group follow the order in which each
 The instability of the models therefore comes from the \textbf{data}: their signal is weak and is spread over redundant inputs. Training randomness, and in places the implementation, decide how it is divided among those inputs. The architecture matters far less than its prominence in the literature would suggest. The same holds for the decisions: the portfolio depends on the families that move the scores, these families carry no measurable skill, and a large share of the held positions sits closer to the top-$k$ boundary than the change another seed would make to the stock's score.
 
 % ===========================================================================
+\clearpage
 \section{Summary}
 \label{sec:res_summary}
 

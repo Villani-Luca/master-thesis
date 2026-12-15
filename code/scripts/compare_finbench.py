@@ -13,7 +13,8 @@ seeds, against finbench_table7.csv. Produce them first with
 
 Writes results/analysis/finbench_comparison_{regression,portfolio}.csv and the thesis tables
 latex-thesis/tables/finbench_{regression,portfolio}.tex (main horizon L = 5, for the body of the thesis) and
-finbench_{regression,portfolio}_horizons.tex (the three horizons, for the appendix). The portfolio tables keep
+finbench_{regression,portfolio}_horizons.tex (the three horizons, for the appendix: one single-spaced table per
+horizon, labelled <label>_L<horizon>, so that each fits on a page). The portfolio tables keep
 the universes of FinBench's Table 7 (DJI, NASDAQ-100, EURO STOXX 50).
 """
 
@@ -105,21 +106,27 @@ def horizon_row(table: pd.DataFrame, pred_len: int, columns: int) -> str:
     return f"\\multicolumn{{{columns}}}{{l}}{{\\textit{{Horizon $L={pred_len}$, lookback $T={seq_len}$}}}} \\\\"
 
 
-def table_tex(body: list[str], columns: str, header: list[str], caption: str, label: str) -> str:
+def table_tex(body: list[str], columns: str, header: list[str], caption: str, label: str,
+              compact: bool = False) -> str:
+    # [H]: the table stays where it is in the text instead of floating into the middle of a paragraph.
     return "\n".join([
-        "\\begin{table}[tb]", "\\centering", f"\\caption{{{caption}}}",
-        "\\begin{adjustbox}{max width=\\textwidth}", "{\\normalsize", "\\setlength{\\tabcolsep}{6pt}", "",
+        "\\begin{table}[H]", "\\centering", *(["\\linespread{1}\\selectfont"] if compact else []),
+        f"\\caption{{{caption}}}",
+        "\\begin{adjustbox}{max width=\\textwidth}", "{\\small" if compact else "{\\normalsize",
+        "\\setlength{\\tabcolsep}{6pt}", "",
         f"\\begin{{tabular}}{{{columns}}}", "\\toprule", *header, "\\midrule", *body, "\\bottomrule",
         "\\end{tabular}", "}", "\\end{adjustbox}", f"\\label{{{label}}}", "\\end{table}", ""])
 
 
-def regression_tex(table: pd.DataFrame, label: str = "tab:finbench_regression") -> str:
+def regression_tex(table: pd.DataFrame, label: str = "tab:finbench_regression", horizon_rows: bool = True,
+                   compact: bool = False, caption_prefix: str = "") -> str:
     body, horizon = [], None
     for (pred_len, universe), g in table.groupby(["pred_len", "universe"], sort=False):
         if body:
             body.append("\\midrule")
         if pred_len != horizon:
-            body.append(horizon_row(table, pred_len, 8))
+            if horizon_rows:
+                body.append(horizon_row(table, pred_len, 8))
             horizon = pred_len
         years = g["test_years"].iloc[0]
         name = UNIVERSE_NAMES[universe] + ("" if years == "2020-2024" else f"$^\\dagger$")
@@ -134,22 +141,24 @@ def regression_tex(table: pd.DataFrame, label: str = "tab:finbench_regression") 
               "\\multicolumn{3}{c}{\\textbf{MSE}} & \\multicolumn{3}{c}{\\textbf{MAE}} \\\\",
               "\\cmidrule(lr){3-5} \\cmidrule(lr){6-8}",
               " & & Ours & FinBench & $\\Delta$ & Ours & FinBench & $\\Delta$ \\\\"]
-    caption = ("Regression error of our runs and of FinBench~\\cite{pederzoli2026finbench} "
-               "at each horizon $L$ (with its lookback $T$), "
+    caption = (caption_prefix + "Regression error of our runs and of FinBench~\\cite{pederzoli2026finbench} "
+               + ("" if caption_prefix else "at each horizon $L$ (with its lookback $T$), ") +
                "averaged over the test years and the seeds 0, 5, 42; $\\pm$: standard deviation between seeds. "
                "$\\Delta$: our error relative to FinBench's; the lower error is in bold. "
                "$^\\dagger$Our SX5E and SXXP test years are 2021--2024 (constituent history starts in September 2020), "
                "FinBench's 2020--2024.")
-    return table_tex(body, "llrrrrrr", header, caption, label)
+    return table_tex(body, "llrrrrrr", header, caption, label, compact)
 
 
-def portfolio_tex(table: pd.DataFrame, label: str = "tab:finbench_portfolio") -> str:
+def portfolio_tex(table: pd.DataFrame, label: str = "tab:finbench_portfolio", horizon_rows: bool = True,
+                  compact: bool = False, caption_prefix: str = "") -> str:
     body, horizon = [], None
     for (pred_len, universe), g in table.groupby(["pred_len", "universe"], sort=False):
         if body:
             body.append("\\midrule")
         if pred_len != horizon:
-            body.append(horizon_row(table, pred_len, 4))
+            if horizon_rows:
+                body.append(horizon_row(table, pred_len, 4))
             horizon = pred_len
         years = g["test_years"].iloc[0]
         name = UNIVERSE_NAMES[universe] + ("" if years == "2020-2024" else f"$^\\dagger$")
@@ -158,12 +167,23 @@ def portfolio_tex(table: pd.DataFrame, label: str = "tab:finbench_portfolio") ->
         for r in g.itertuples():
             body.append(f" & {r.model} & {num(r.CAGR, 2)} {{\\scriptsize$\\pm${num(r.CAGR_sd, 2)}}} & {num(r.FB_CAGR, 2)} \\\\")
     header = ["\\textbf{Universe} & \\textbf{Model} & \\textbf{Ours} & \\textbf{FinBench} \\\\"]
-    caption = (f"CAGR of the long-only top-{PORTFOLIO_K} portfolios (equal weights, rebalanced every $L$ "
+    caption = (caption_prefix + f"CAGR of the long-only top-{PORTFOLIO_K} portfolios (equal weights, rebalanced every $L$ "
                "trading days, the model's horizon) of our runs and of FinBench~\\cite{pederzoli2026finbench} (Table 7), as a fraction; ours averaged "
                "over the seeds 0, 5, 42 ($\\pm$: standard deviation between seeds). Index: CAGR of the universe's "
                "index over the same days. --: not reported by FinBench. "
                "$^\\dagger$Our SX5E test years are 2021--2024, FinBench's 2020--2024.")
-    return table_tex(body, "llrr", header, caption, label)
+    return table_tex(body, "llrr", header, caption, label, compact)
+
+
+def per_horizon(table: pd.DataFrame, to_tex, label: str) -> str:
+    """One compact table per horizon, for the appendix: a single table of all three does not fit on a page."""
+    parts = []
+    for pred_len in sorted(table["pred_len"].unique()):
+        sub = table[table["pred_len"] == pred_len]
+        seq_len = sub["seq_len"].iloc[0]
+        parts.append(to_tex(sub, f"{label}_L{pred_len}", horizon_rows=False, compact=True,
+                            caption_prefix=f"Horizon $L={pred_len}$, lookback $T={seq_len}$. "))
+    return "\n".join(parts)
 
 
 def main() -> None:
@@ -171,7 +191,7 @@ def main() -> None:
     reg = ordered(regression())
     reg.to_csv(ANALYSIS / "finbench_comparison_regression.csv", index=False)
     (TABLES / "finbench_regression.tex").write_text(regression_tex(reg[reg["pred_len"] == MAIN_PRED_LEN]), encoding="utf-8")
-    (TABLES / "finbench_regression_horizons.tex").write_text(regression_tex(reg, "tab:finbench_regression_horizons"),
+    (TABLES / "finbench_regression_horizons.tex").write_text(per_horizon(reg, regression_tex, "tab:finbench_regression_horizons"),
                                                              encoding="utf-8")
     with pd.option_context("display.width", 200, "display.precision", 3):
         print(reg[["universe", "model", "pred_len", "seeds", "test_years", "MSE", "MSE_sd", "FB_MSE", "delta_MSE_pct",
@@ -185,7 +205,7 @@ def main() -> None:
     port = ordered(port)
     port.to_csv(ANALYSIS / "finbench_comparison_portfolio.csv", index=False)
     (TABLES / "finbench_portfolio.tex").write_text(portfolio_tex(port[port["pred_len"] == MAIN_PRED_LEN]), encoding="utf-8")
-    (TABLES / "finbench_portfolio_horizons.tex").write_text(portfolio_tex(port, "tab:finbench_portfolio_horizons"),
+    (TABLES / "finbench_portfolio_horizons.tex").write_text(per_horizon(port, portfolio_tex, "tab:finbench_portfolio_horizons"),
                                                             encoding="utf-8")
     with pd.option_context("display.width", 200, "display.precision", 3):
         print()

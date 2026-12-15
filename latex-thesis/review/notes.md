@@ -1,6 +1,6 @@
 # Note di revisione · main.pdf
 
-Aggiornate il 15/12/26, 14:42. 14 note, 0 aperte. Le pagine si riferiscono alla versione del PDF su cui è stata scritta la nota; il testo citato serve a ritrovare il punto nei .tex.
+Aggiornate il 15/12/26, 15:58. 24 note, 0 aperte. Le pagine si riferiscono alla versione del PDF su cui è stata scritta la nota; il testo citato serve a ritrovare il punto nei .tex.
 
 ## (prima dell’indice)
 
@@ -38,6 +38,8 @@ La list of figures non serve
 
 rimuovi.
 
+## Introduction › Structure of the Thesis
+
 ### #6 · p. 8 · Correzione · ✓ risolta
 
 _Nota su un punto della pagina (26% da sinistra, 13% dall’alto)._
@@ -66,15 +68,21 @@ _Nota su un punto della pagina (24% da sinistra, 25% dall’alto)._
 
 metti a posto la tabella, i punti si accavallano.
 
+### #10 · p. 12 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (16% da sinistra, 28% dall’alto)._
+
+tutte le reference le voglio di fianco la nome del modello. e il nome del modello centrale nella riga.
+
 ## Background › Forecasting Models › MASTER
 
-### #10 · p. 14 · Correzione · ✓ risolta
+### #11 · p. 14 · Correzione · ✓ risolta
 
 _Nota su un punto della pagina (44% da sinistra, 77% dall’alto)._
 
 puoi togliere l'ultima sentence
 
-### #11 · p. 15 · Correzione · ✓ risolta
+### #12 · p. 15 · Correzione · ✓ risolta
 
 _Nota su un punto della pagina (17% da sinistra, 18% dall’alto)._
 
@@ -82,7 +90,7 @@ in generale evitiamo tutti questi tipi di collegamenti, deve essere piu umano, v
 
 ## Design of the Study
 
-### #12 · p. 32 · Correzione · ✓ risolta
+### #13 · p. 32 · Correzione · ✓ risolta
 
 > ection 3.1 derives from the research questions the condition that every comparison must satisfy, and the outcomes that would tell a datadriven instability from a model-driven one. The remaining sections explain how the condition is met and how the models are explained. Section 3.2 motivates the choice of the six models, Section 3.3 presents the framework that trains, explains and evaluates them in the same way, Section 3.4 defines what is explained and with which methods, and Section 3.5 introduces the measures that connect the explanations to the allocation decisions
 
@@ -90,7 +98,7 @@ Voglio che smetti di fare questi incipit in cui metti i le section con i numeri 
 
 ## Design of the Study › Design Rationale
 
-### #13 · p. 32 · Tagliare · ✓ risolta
+### #14 · p. 32 · Tagliare · ✓ risolta
 
 > (Section 1.2
 
@@ -98,8 +106,76 @@ rimuovi
 
 ## Design of the Study › Model Selection
 
-### #14 · p. 33 · Tagliare · ✓ risolta
+### #15 · p. 33 · Tagliare · ✓ risolta
 
 > Having two groups also allows a second comparison, across feature sets, at the level of the feature families, sources and horizons of Section
 
 rimuovi
+
+## Experiments › Data › Investment Universes
+
+### #16 · p. 45 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (76% da sinistra, 21% dall’alto)._
+
+vengono chiamate extended grid perche i training sono stati fatti su tutto ma per un problema di risorse (GPU) non siamo riusciti a fare XAI sugli universi dell'extend grid se non per qualche piccolo results
+
+## Results and Discussion › What Drives the Predictions?
+
+### #17 · p. 71 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (55% da sinistra, 81% dall’alto)._
+
+posiziona meglio le tabelle nelle pagine, senza tagliare il testo.
+
+## Results and Discussion › Do the Explanations Agree?
+
+### #18 · p. 77 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (50% da sinistra, 10% dall’alto)._
+
+non interrompere il testo.
+
+## Results and Discussion › Periods and Regimes
+
+### #19 · p. 85 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (58% da sinistra, 11% dall’alto)._
+
+cerca di non andare nella nuova pagina con l'ultima riga della frase.
+
+## Results and Discussion › Summary
+
+### #20 · p. 86 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (22% da sinistra, 79% dall’alto)._
+
+nuova pagina
+
+## Additional Tables
+
+### #21 · p. 90 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (46% da sinistra, 23% dall’alto)._
+
+non lasciare la pagine vuota.
+
+### #22 · p. 91 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (48% da sinistra, 78% dall’alto)._
+
+tabella esce dalla pagina, dividiamola se serve
+
+### #23 · p. 92 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (56% da sinistra, 93% dall’alto)._
+
+la tebella va fuori dalla pagina
+
+## References
+
+### #24 · p. 93 · Correzione · ✓ risolta
+
+_Nota su un punto della pagina (59% da sinistra, 16% dall’alto)._
+
+mi rimuovi i ringraziamenti.

@@ -1,8 +1,9 @@
-\begin{table}[tb]
+\begin{table}[H]
 \centering
-\caption{Regression error of our runs and of FinBench~\cite{pederzoli2026finbench} at each horizon $L$ (with its lookback $T$), averaged over the test years and the seeds 0, 5, 42; $\pm$: standard deviation between seeds. $\Delta$: our error relative to FinBench's; the lower error is in bold. $^\dagger$Our SX5E and SXXP test years are 2021--2024 (constituent history starts in September 2020), FinBench's 2020--2024.}
+\linespread{1}\selectfont
+\caption{Horizon $L=1$, lookback $T=5$. Regression error of our runs and of FinBench~\cite{pederzoli2026finbench} averaged over the test years and the seeds 0, 5, 42; $\pm$: standard deviation between seeds. $\Delta$: our error relative to FinBench's; the lower error is in bold. $^\dagger$Our SX5E and SXXP test years are 2021--2024 (constituent history starts in September 2020), FinBench's 2020--2024.}
 \begin{adjustbox}{max width=\textwidth}
-{\normalsize
+{\small
 \setlength{\tabcolsep}{6pt}
 
 \begin{tabular}{llrrrrrr}
@@ -11,7 +12,6 @@
 \cmidrule(lr){3-5} \cmidrule(lr){6-8}
  & & Ours & FinBench & $\Delta$ & Ours & FinBench & $\Delta$ \\
 \midrule
-\multicolumn{8}{l}{\textit{Horizon $L=1$, lookback $T=5$}} \\
 \multirow{6}{*}{DJI} & MASTER & \textbf{0.973} {\scriptsize$\pm$0.001} & 1.254 & -22.4\% & \textbf{0.730} {\scriptsize$\pm$0.001} & 0.855 & -14.6\% \\
  & MATCC & 1.207 {\scriptsize$\pm$0.145} & \textbf{1.000} & +20.7\% & 0.812 {\scriptsize$\pm$0.047} & \textbf{0.759} & +7.0\% \\
  & FactorVAE & \textbf{0.876} {\scriptsize$\pm$0.002} & 0.939 & -6.7\% & \textbf{0.711} {\scriptsize$\pm$0.001} & 0.735 & -3.3\% \\
@@ -46,8 +46,27 @@
  & HIST & 0.998 {\scriptsize$\pm$0.001} & 0.998 & +0.0\% & 0.674 {\scriptsize$\pm$0.000} & \textbf{0.672} & +0.3\% \\
  & DiscoverPLF & 1.000 {\scriptsize$\pm$0.000} & \textbf{0.999} & +0.1\% & 0.675 {\scriptsize$\pm$0.000} & \textbf{0.674} & +0.1\% \\
  & FinFormer & 2.012 {\scriptsize$\pm$0.111} & \textbf{1.801} & +11.7\% & 1.011 {\scriptsize$\pm$0.028} & \textbf{0.899} & +12.5\% \\
+\bottomrule
+\end{tabular}
+}
+\end{adjustbox}
+\label{tab:finbench_regression_horizons_L1}
+\end{table}
+
+\begin{table}[H]
+\centering
+\linespread{1}\selectfont
+\caption{Horizon $L=5$, lookback $T=20$. Regression error of our runs and of FinBench~\cite{pederzoli2026finbench} averaged over the test years and the seeds 0, 5, 42; $\pm$: standard deviation between seeds. $\Delta$: our error relative to FinBench's; the lower error is in bold. $^\dagger$Our SX5E and SXXP test years are 2021--2024 (constituent history starts in September 2020), FinBench's 2020--2024.}
+\begin{adjustbox}{max width=\textwidth}
+{\small
+\setlength{\tabcolsep}{6pt}
+
+\begin{tabular}{llrrrrrr}
+\toprule
+\multirow{2}{*}{\textbf{Universe}} & \multirow{2}{*}{\textbf{Model}} & \multicolumn{3}{c}{\textbf{MSE}} & \multicolumn{3}{c}{\textbf{MAE}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+ & & Ours & FinBench & $\Delta$ & Ours & FinBench & $\Delta$ \\
 \midrule
-\multicolumn{8}{l}{\textit{Horizon $L=5$, lookback $T=20$}} \\
 \multirow{6}{*}{DJI} & MASTER & \textbf{0.980} {\scriptsize$\pm$0.001} & 1.249 & -21.5\% & \textbf{0.746} {\scriptsize$\pm$0.000} & 0.859 & -13.1\% \\
  & MATCC & 1.501 {\scriptsize$\pm$0.005} & \textbf{1.130} & +32.8\% & 0.945 {\scriptsize$\pm$0.003} & \textbf{0.818} & +15.5\% \\
  & FactorVAE & \textbf{0.888} {\scriptsize$\pm$0.003} & 0.971 & -8.5\% & \textbf{0.725} {\scriptsize$\pm$0.002} & 0.758 & -4.4\% \\
@@ -82,8 +101,27 @@
  & HIST & \textbf{1.005} {\scriptsize$\pm$0.008} & 1.008 & -0.3\% & 0.697 {\scriptsize$\pm$0.003} & \textbf{0.693} & +0.5\% \\
  & DiscoverPLF & 1.048 {\scriptsize$\pm$0.011} & \textbf{1.006} & +4.2\% & \textbf{0.714} {\scriptsize$\pm$0.004} & 0.717 & -0.4\% \\
  & FinFormer & 2.216 {\scriptsize$\pm$0.048} & \textbf{1.544} & +43.5\% & 1.094 {\scriptsize$\pm$0.015} & \textbf{0.889} & +23.1\% \\
+\bottomrule
+\end{tabular}
+}
+\end{adjustbox}
+\label{tab:finbench_regression_horizons_L5}
+\end{table}
+
+\begin{table}[H]
+\centering
+\linespread{1}\selectfont
+\caption{Horizon $L=20$, lookback $T=60$. Regression error of our runs and of FinBench~\cite{pederzoli2026finbench} averaged over the test years and the seeds 0, 5, 42; $\pm$: standard deviation between seeds. $\Delta$: our error relative to FinBench's; the lower error is in bold. $^\dagger$Our SX5E and SXXP test years are 2021--2024 (constituent history starts in September 2020), FinBench's 2020--2024.}
+\begin{adjustbox}{max width=\textwidth}
+{\small
+\setlength{\tabcolsep}{6pt}
+
+\begin{tabular}{llrrrrrr}
+\toprule
+\multirow{2}{*}{\textbf{Universe}} & \multirow{2}{*}{\textbf{Model}} & \multicolumn{3}{c}{\textbf{MSE}} & \multicolumn{3}{c}{\textbf{MAE}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+ & & Ours & FinBench & $\Delta$ & Ours & FinBench & $\Delta$ \\
 \midrule
-\multicolumn{8}{l}{\textit{Horizon $L=20$, lookback $T=60$}} \\
 \multirow{6}{*}{DJI} & MASTER & \textbf{0.997} {\scriptsize$\pm$0.002} & 1.281 & -22.2\% & \textbf{0.770} {\scriptsize$\pm$0.001} & 0.878 & -12.3\% \\
  & MATCC & 1.524 {\scriptsize$\pm$0.050} & \textbf{1.404} & +8.6\% & \textbf{0.968} {\scriptsize$\pm$0.019} & 0.971 & -0.3\% \\
  & FactorVAE & \textbf{0.894} {\scriptsize$\pm$0.005} & 0.996 & -10.2\% & \textbf{0.749} {\scriptsize$\pm$0.003} & 0.784 & -4.5\% \\
@@ -122,5 +160,5 @@
 \end{tabular}
 }
 \end{adjustbox}
-\label{tab:finbench_regression_horizons}
+\label{tab:finbench_regression_horizons_L20}
 \end{table}

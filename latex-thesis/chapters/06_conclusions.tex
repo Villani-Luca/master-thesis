@@ -26,7 +26,6 @@ This thesis set out to find whether the instability of deep stock-ranking models
 \label{sec:conc_limitations}
 
 The explanations describe what weak models rely on, not what drives stock returns, so the conclusions concern the models and their stability rather than the economics of the features. To keep the results comparable with FinBench, some properties of the reference implementations were kept: the non-chronological input order of the Alpha360 models, FactorVAE's label over the lookback, and selection rules that barely relate validation and test performance. The universes inherit a survivorship effect, the portfolios ignore transaction costs, and training is not reproducible across GPU models, so part of what is measured as seed variability is variability of the hardware. Finally, the attributions of MASTER, MATCC and HIST depend more on the architecture than on the trained weights, which limits what they say about what these models learned.
-% TODO: confirm the scope of the explanations when the S&P 500 and STOXX Europe 600 runs explained on the H200 are in (PROGETTO.md, section S).
 
 \section{Future Work}
 \label{sec:conc_future}

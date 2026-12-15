@@ -69,6 +69,56 @@
       "status": "done",
       "text": "Frase rimossa. Nel cap. 3 non resta più nessun rimando a Section/Chapter/Equation (erano 30): dove serviva, il contenuto è scritto per esteso.",
       "at": "2026-12-15T13:55:00Z"
+    },
+    "mxor9nseiska3": {
+      "status": "done",
+      "text": "Tabella 2.1: il riferimento ora sta accanto al nome («MASTER [23]») e il contenuto di ogni cella è centrato in verticale nella riga (colonne m{} al posto di p{}).",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxordp4e414hs": {
+      "status": "done",
+      "text": "Universi: ora si spiega che l'extended grid è stato addestrato e valutato per intero, ma per le risorse GPU solo poche run dei due universi grandi sono state spiegate. Ho corretto anche il paragrafo sull'XAI del cap. 4, che diceva che tutte le 1242 run erano state spiegate: ora dice il core grid, e per gli universi grandi poche run sulla H200, escluse dai confronti. Tolto anche il TODO collegato nelle conclusioni.",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxotk7qnlpxbk": {
+      "status": "done",
+      "text": "Tutte le tabelle e le figure (34) ora sono [H]: restano nel punto del testo in cui sono scritte, tra due paragrafi, invece di finire in cima alla pagina a metà di una frase. Può restare un po' di spazio bianco in fondo a qualche pagina: segnalami quelle che danno fastidio.",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxotl3xx3o8hy": {
+      "status": "done",
+      "text": "Risolto con il posizionamento [H] di tutte le tabelle e figure: la tabella 5.3 non spezza più il paragrafo.",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxotnvrxca85u": {
+      "status": "done",
+      "text": "Nel preambolo ho vietato le righe isolate (\\widowpenalty e \\clubpenalty = 10000): l'ultima riga di un paragrafo non può più finire da sola in cima a una pagina, e la prima da sola in fondo.",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxoto53wiek0v": {
+      "status": "done",
+      "text": "Il Summary del cap. 5 ora inizia su una pagina nuova (\\clearpage). Se lo vuoi anche per i Summary dei cap. 3 e 4, dimmelo.",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxotmainh53ev": {
+      "status": "done",
+      "text": "Appendice: la tabella non salta più alla pagina dopo. Ogni tabella copre ora un solo orizzonte, a interlinea singola e in corpo piccolo, quindi sta sotto il titolo del capitolo.",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxotok2p2wqc2": {
+      "status": "done",
+      "text": "Divisa: la tabella della regressione ora sono tre tabelle, una per orizzonte (L = 1, 5, 20), ognuna su una pagina. Stessi dati, controllati riga per riga. Anche il generatore (code/scripts/compare_finbench.py) ora le scrive così.",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxotmnby02q3y": {
+      "status": "done",
+      "text": "Divisa anche questa: la tabella dei portafogli ora sono tre tabelle, una per orizzonte. Stessi dati, controllati riga per riga.",
+      "at": "2026-12-15T15:30:00Z"
+    },
+    "mxotmzewa6onu": {
+      "status": "done",
+      "text": "Ringraziamenti tolti: il loro \\input è commentato in main.tex, così spariscono anche dall'indice.",
+      "at": "2026-12-15T15:30:00Z"
     }
   }
 }

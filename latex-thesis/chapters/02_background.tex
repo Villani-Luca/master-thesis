@@ -45,22 +45,22 @@ Comparing forecasting models is difficult because published results are often ob
 
 This thesis studies six recent regression models that forecast the cross-sectionally normalised return of each stock from alpha features. They form two groups of directly comparable models: MASTER, MATCC and FactorVAE use Alpha158, while HIST, DiscoverPLF and FinFormer use Alpha360. Table~\ref{tab:rw_models} summarises their main characteristics. A common trait is important for explainability: all six are \emph{cross-sectional}, i.e.\ they process all the stocks of a day jointly, so the prediction for one stock also depends on the inputs of the others. Each model is described first as its authors proposed it and then as FinBench implements it, since the FinBench version is the one trained in this thesis. In the schemas that accompany the descriptions, shaded blocks are those that mix the stocks of a day.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \footnotesize
     \setlength{\tabcolsep}{4pt}
     \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}m{2.7cm}>{\raggedright\arraybackslash}m{1.5cm}>{\raggedright\arraybackslash}m{1.9cm}>{\raggedright\arraybackslash}m{3.0cm}>{\raggedright\arraybackslash}m{2.0cm}>{\raggedright\arraybackslash}m{3.1cm}@{}}
         \toprule
         \textbf{Model} & \textbf{Features} & \textbf{Temporal encoder} & \textbf{Cross-sectional mechanism} & \textbf{Loss} & \textbf{Built-in interpretable signals} \\
         \midrule
-        MASTER\newline\cite{li2024master} & Alpha158 + market & Transformer & inter-stock attention per time step & MSE & market-guided feature gate; attention maps \\
-        MATCC\newline\cite{cao2024matcc} & Alpha158 + market & RWKV & inter-stock attention per time step & MSE & trend vs.\ fluctuation components; attention maps \\
-        FactorVAE\newline\cite{duan2022factorvae} & Alpha158 & GRU & shared latent factors (global attention) & likelihood + KL & $\hat{y} = \alpha + \beta^{\top} z$; predicted variance \\
+        MASTER~\cite{li2024master} & Alpha158 + market & Transformer & inter-stock attention per time step & MSE & market-guided feature gate; attention maps \\
+        MATCC~\cite{cao2024matcc} & Alpha158 + market & RWKV & inter-stock attention per time step & MSE & trend vs.\ fluctuation components; attention maps \\
+        FactorVAE~\cite{duan2022factorvae} & Alpha158 & GRU & shared latent factors (global attention) & likelihood + KL & $\hat{y} = \alpha + \beta^{\top} z$; predicted variance \\
         \midrule
-        HIST\newline\cite{xu2021hist} & Alpha360 & GRU & predefined and hidden concept graphs & MSE & shared vs.\ individual contributions \\
-        DiscoverPLF\newline\cite{hou2024discovering} & Alpha360 & latent-factor VAE & concept graphs (HIST-based) & reconstruction + prediction + KL & weights of the latent signal components \\
-        FinFormer\newline\cite{zu2023finformer} & Alpha360 & GRU & static and dynamic spatial attention & CCC & spatio-temporal fusion gate; attention maps \\
+        HIST~\cite{xu2021hist} & Alpha360 & GRU & predefined and hidden concept graphs & MSE & shared vs.\ individual contributions \\
+        DiscoverPLF~\cite{hou2024discovering} & Alpha360 & latent-factor VAE & concept graphs (HIST-based) & reconstruction + prediction + KL & weights of the latent signal components \\
+        FinFormer~\cite{zu2023finformer} & Alpha360 & GRU & static and dynamic spatial attention & CCC & spatio-temporal fusion gate; attention maps \\
         \bottomrule
     \end{tabular}
     \end{adjustbox}
@@ -122,7 +122,7 @@ and a linear layer maps $\mathbf{e}_i$ to the score $s_i$.
 
 \paragraph{Built-in signals.} The gate coefficients $\alpha(\mathbf{m}_t)$ are a learned, market-dependent importance of each Alpha158 feature, one vector per day, and the three attention layers expose which days and which stocks each representation draws on.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[node distance=3.5mm]
         \node[mdlin] (x) {Alpha158 window of stock $i$: $T \times 157$};
@@ -162,7 +162,7 @@ where $\mathbf{k}_u$, $\mathbf{v}_u$ and the receptance $\mathbf{r}_\tau$ are li
 
 \paragraph{Built-in signals.} The model has no per-feature gate, so the importance of the features can only be estimated post hoc. It exposes the inter-stock and temporal attention weights, the relative size of its trend and fluctuation branches, and the market trend vector added to the inputs.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[node distance=3.5mm]
         \node[mdlin] (x) {Alpha158 window of stock $i$: $T \times 157$};
@@ -209,7 +209,7 @@ The \emph{factor predictor} estimates the prior factors from the representations
 
 \paragraph{Built-in signals.} The mean prediction decomposes exactly into the idiosyncratic part $\mu_\alpha(\mathbf{e}_i)$ and one contribution $\beta_{i,k}\mu_{\text{prior},k}$ per factor, and the predicted standard deviation is an estimate of the risk of each stock. The factors themselves have no predefined meaning, so the decomposition tells how much of a prediction is shared with other stocks, but not through which inputs.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}
         \node[mdlin, text width=4.4cm] (x) at (0, 0) {Alpha158 window of stock $i$: $T \times 157$};
@@ -245,7 +245,7 @@ HIST~\cite{xu2021hist} models the information that stocks share through \emph{co
 
 \paragraph{Built-in signals.} The decomposition of each prediction into a predefined-concept, a hidden-concept and an individual contribution is a direct measure of how much of a forecast comes from information shared with other stocks, and the attention weights between stocks and concepts show which concepts a stock draws on.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[node distance=5mm]
         \node[mdlin, text width=4.6cm] (x) {Alpha360 vector of stock $i$\\read as 60 steps $\times$ 6 values};
@@ -282,7 +282,7 @@ DiscoverPLF~\cite{hou2024discovering} is a general method for time series foreca
 
 \paragraph{Built-in signals.} The component weights $\pi_{i,k}$ say, for each stock and day, which temporal scale the prediction relies on, and the HIST modules provide the decomposition into shared and individual contributions. The latent factors themselves have no predefined meaning.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[node distance=5mm]
         \node[mdlin, text width=5.2cm] (x) {Alpha360 vector of stock $i$\\read as 6 series $\times$ 60 days};
@@ -326,7 +326,7 @@ where $\rho$ is their Pearson correlation: the CCC rewards predictions that are 
 
 \paragraph{Built-in signals.} The fusion gate $\mathbf{z}_i$ measures, for each stock and day, how much the prediction relies on the other stocks rather than on the stock's own history, and the static and dynamic attention maps show which stocks it relies on.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}
         \node[mdlin, text width=4.6cm] (x) at (0, 0) {Alpha360 vector of stock $i$\\read as 60 steps $\times$ 6 values};

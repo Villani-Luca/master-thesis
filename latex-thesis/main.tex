@@ -165,6 +165,11 @@
 % Number subsubsections too: the Data section of Chapter 4 has three levels.
 \setcounter{secnumdepth}{3}
 
+% Never leave the first or the last line of a paragraph alone at the bottom or top of a page.
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
 \begin{document}
 
     \begin{titlepage}
@@ -233,7 +238,8 @@
     % Template examples (tables, figures, code listings), kept for reference:
     % \input{chapters/03_third_chapter.tex}
 
-    \input{chapters/99_acknowledgements}
+    % Acknowledgements removed at the user's request:
+    % \input{chapters/99_acknowledgements}
     
     \clearpage 
     

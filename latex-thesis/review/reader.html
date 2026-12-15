@@ -549,6 +549,7 @@ viewer.addEventListener('scroll', () => {
 function drawMarks() {
   for (const p of S.pages) { if (p.hl) p.hl.innerHTML = ''; if (p.mk) p.mk.innerHTML = ''; }
   S.notes.forEach((n, i) => {
+    if (!shownOnPdf(n)) return;
     const p = S.pages[n.page - 1]; if (!p?.el) return;
     const W = p.el.offsetWidth || p.w * S.scale, H = p.el.offsetHeight || p.h * S.scale;
     const cls = (n.status === 'done' ? ' done' : '') + (n.id === S.activeId ? ' active' : '');
@@ -583,9 +584,11 @@ function drawMarks() {
     }
   }
 }
+/* le note risolte compaiono sul PDF solo se le chiedi: filtro "Tutte" o "Risolte" nel pannello */
+function shownOnPdf(n) { return n.status !== 'done' || S.filter !== 'open'; }
 /* la nota (non risolta per prima) il cui evidenziato contiene il punto (coordinate normalizzate) */
 function noteAt(page, x, y) {
-  const hits = S.notes.filter((n) => n.page === page && (n.rects || []).some(([rx, ry, rw, rh]) =>
+  const hits = S.notes.filter((n) => n.page === page && shownOnPdf(n) && (n.rects || []).some(([rx, ry, rw, rh]) =>
     x >= rx - 0.002 && x <= rx + rw + 0.002 && y >= ry - 0.002 && y <= ry + rh + 0.002));
   return hits.find((n) => n.status !== 'done') || hits[0] || null;
 }
@@ -741,7 +744,7 @@ function sortNotes() {
 function setFilter(f) {
   S.filter = f;
   document.querySelectorAll('#filter button').forEach((b) => b.classList.toggle('on', b.dataset.f === f));
-  renderNotes();
+  renderNotes(); drawMarks();
 }
 function visible(n) {
   if (S.filter === 'open' && n.status === 'done') return false;
