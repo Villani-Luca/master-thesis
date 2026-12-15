@@ -72,7 +72,7 @@
 % Centre a model schema on its main column (x = 0), whatever hangs on its sides: the bounding box is
 % widened symmetrically. Put it at the end of the tikzpicture.
 \newcommand{\centreschema}{\path let \p1 = (current bounding box.east), \p2 = (current bounding box.west),
-    \n1 = {max(abs(\x1), abs(\x2))} in ({-\n1 pt}, 0) -- ({\n1 pt}, 0);}
+    \n1 = {max(abs(\x1), abs(\x2))} in (-\n1, 0) -- (\n1, 0);}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 
