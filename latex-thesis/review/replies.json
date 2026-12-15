@@ -1,0 +1,44 @@
+{
+  "replies": {
+    "mxoosn3bmzize": {
+      "status": "done",
+      "text": "Frontespizio: «Student ID 200412» → «Matr. 200412».",
+      "at": "2026-12-15T13:05:00Z"
+    },
+    "mxoordjviwjde": {
+      "status": "done",
+      "text": "Dedica inserita (00_dedication.tex), con «cari». Se preferisci «amati» basta cambiare una parola.",
+      "at": "2026-12-15T13:05:00Z"
+    },
+    "mxoot4fn7ahod": {
+      "status": "done",
+      "text": "List of Figures tolta da main.tex.",
+      "at": "2026-12-15T13:05:00Z"
+    },
+    "mxoothw58q2w3": {
+      "status": "done",
+      "text": "List of Code tolta da main.tex.",
+      "at": "2026-12-15T13:05:00Z"
+    },
+    "mxop3nzf5fpig": {
+      "status": "open",
+      "text": "Non applicata alla lettera. Le run dei seed 0 e 5 e i due universi grandi sono stati fatti sulla H200, e il contributo 4 (riproducibilità tra GPU diverse) nasce dal confronto RTX 5090 / H200. Scrivere RTX 5090 dappertutto descriverebbe esperimenti diversi da quelli fatti. Per ora: RTX 5090 scritta per esteso (32 GB GDDR7) alla prima menzione nel cap. 4. Scegli: (a) tengo la H200 dove c'è; (b) tolgo la H200 dal testo e anche il risultato sulla riproducibilità tra GPU.",
+      "at": "2026-12-15T13:05:00Z"
+    },
+    "mxop4ob0qem3j": {
+      "status": "done",
+      "text": "Paragrafo iniziale del Background ridotto a una frase, senza l'elenco «Section 2.1 describes…».",
+      "at": "2026-12-15T13:05:00Z"
+    },
+    "mxop631b7rwsx": {
+      "status": "done",
+      "text": "Tolta l'ultima frase della sottosezione FinBench («This thesis adopts the FinBench protocol…»).",
+      "at": "2026-12-15T13:05:00Z"
+    },
+    "mxop6tmyispf8": {
+      "status": "done",
+      "text": "Background: tolti tutti i 16 rimandi a Section/Chapter/Equation, con il contenuto scritto per esteso dove serviva. I rimandi a figure e tabelle restano (li chiede il README del template). Nei cap. 3–6 ne restano ~110: li tolgo anche lì?",
+      "at": "2026-12-15T13:05:00Z"
+    }
+  }
+}

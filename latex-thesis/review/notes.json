@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "pdf": "main.pdf",
+  "updated": "2026-12-15T12:56:39.201Z",
+  "notes": [
+    {
+      "id": "mxoosn3bmzize",
+      "page": 1,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.77222,
+        0.68352
+      ],
+      "text": "Matr.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T12:37:42.503Z",
+      "section": "",
+      "updated": "2026-12-15T12:37:47.770Z",
+      "sentAt": "2026-12-15T12:56:21.492Z",
+      "claude": {
+        "text": "Frontespizio: «Student ID 200412» → «Matr. 200412».",
+        "status": "done",
+        "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxoordjviwjde",
+      "page": 2,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.36458,
+        0.09844
+      ],
+      "text": "Voglio dedicare questo traguardo a tutti i miei cari/amati che non possono essere qui con me oggi ma che so che mi sono vicini.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T12:36:43.483Z",
+      "section": "",
+      "updated": "2026-12-15T12:37:22.532Z",
+      "sentAt": "2026-12-15T12:56:21.492Z",
+      "claude": {
+        "text": "Dedica inserita (00_dedication.tex), con «cari». Se preferisci «amati» basta cambiare una parola.",
+        "status": "done",
+        "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxoot4fn7ahod",
+      "page": 6,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.27986,
+        0.12475
+      ],
+      "text": "La list of figures non serve",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T12:38:04.979Z",
+      "section": "",
+      "updated": "2026-12-15T12:38:13.900Z",
+      "sentAt": "2026-12-15T12:56:21.492Z",
+      "claude": {
+        "text": "List of Figures tolta da main.tex.",
+        "status": "done",
+        "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxoothw58q2w3",
+      "page": 8,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.26319,
+        0.12636
+      ],
+      "text": "La list of code non serve",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T12:38:22.421Z",
+      "section": "",
+      "updated": "2026-12-15T12:38:28.642Z",
+      "sentAt": "2026-12-15T12:56:21.492Z",
+      "claude": {
+        "text": "List of Code tolta da main.tex.",
+        "status": "done",
+        "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxop3nzf5fpig",
+      "page": 11,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.69583,
+        0.09555
+      ],
+      "text": "all the GPU in the thesis needs to be RTX 5090 32gb DDDR7",
+      "cat": "correzione",
+      "status": "open",
+      "created": "2026-12-15T12:46:16.875Z",
+      "section": "Introduction › Contributions",
+      "updated": "2026-12-15T12:46:42.852Z",
+      "sentAt": "2026-12-15T12:56:21.492Z",
+      "claude": {
+        "text": "Non applicata alla lettera. Le run dei seed 0 e 5 e i due universi grandi sono stati fatti sulla H200, e il contributo 4 (riproducibilità tra GPU diverse) nasce dal confronto RTX 5090 / H200. Scrivere RTX 5090 dappertutto descriverebbe esperimenti diversi da quelli fatti. Per ora: RTX 5090 scritta per esteso (32 GB GDDR7) alla prima menzione nel cap. 4. Scegli: (a) tengo la H200 dove c'è; (b) tolgo la H200 dal testo e anche il risultato sulla riproducibilità tra GPU.",
+        "status": "open",
+        "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxop4ob0qem3j",
+      "page": 12,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.34514,
+        0.23511
+      ],
+      "text": "da Section 2.1 etc puoi eliminare, deve essere poco AI, voglio che sia piu simile ad un umano e non serve mettere tutte le descrizioni di tutti i punti.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T12:47:03.948Z",
+      "section": "Background",
+      "updated": "2026-12-15T12:47:40.190Z",
+      "sentAt": "2026-12-15T12:56:21.492Z",
+      "claude": {
+        "text": "Paragrafo iniziale del Background ridotto a una frase, senza l'elenco «Section 2.1 describes…».",
+        "status": "done",
+        "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxop631b7rwsx",
+      "page": 14,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.44028,
+        0.76598
+      ],
+      "text": "puoi togliere l'ultima sentence",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T12:48:09.695Z",
+      "section": "Background › Machine Learning for Stock Forecasting › Benchmarking: FinBench",
+      "updated": "2026-12-15T12:48:17.344Z",
+      "sentAt": "2026-12-15T12:56:21.492Z",
+      "claude": {
+        "text": "Tolta l'ultima frase della sottosezione FinBench («This thesis adopts the FinBench protocol…»).",
+        "status": "done",
+        "at": "2026-12-15T13:05:00Z"
+      }
+    },
+    {
+      "id": "mxop6tmyispf8",
+      "page": 15,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.16875,
+        0.18162
+      ],
+      "text": "in generale evitiamo tutti questi tipi di collegamenti, deve essere piu umano, va bene mettere i riferimenti alla bibliografia ma per il resto cerchiamo di scrivere tutto.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T12:48:44.170Z",
+      "section": "Background › Forecasting Models",
+      "updated": "2026-12-15T12:49:18.652Z",
+      "sentAt": "2026-12-15T12:56:21.492Z",
+      "claude": {
+        "text": "Background: tolti tutti i 16 rimandi a Section/Chapter/Equation, con il contenuto scritto per esteso dove serviva. I rimandi a figure e tabelle restano (li chiede il README del template). Nei cap. 3–6 ne restano ~110: li tolgo anche lì?",
+        "status": "done",
+        "at": "2026-12-15T13:05:00Z"
+      }
+    }
+  ]
+}
