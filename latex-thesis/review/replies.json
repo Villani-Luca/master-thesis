@@ -119,6 +119,56 @@
       "status": "done",
       "text": "Ringraziamenti tolti: il loro \\input è commentato in main.tex, così spariscono anche dall'indice.",
       "at": "2026-12-15T15:30:00Z"
+    },
+    "mxou9dj0ijax2": {
+      "status": "done",
+      "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxou9irgixzkx": {
+      "status": "done",
+      "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxou9nklox6f6": {
+      "status": "done",
+      "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxou9somyu6wk": {
+      "status": "done",
+      "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxou9vjx2yl8k": {
+      "status": "done",
+      "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxou9zeqmbltg": {
+      "status": "done",
+      "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxoub8gaey64h": {
+      "status": "done",
+      "text": "Il grafico ora è all'85% della larghezza del testo, e le figure sono a interlinea singola: dovrebbe entrare nella pagina prima. È già centrato; se sembra spostato è per il margine bianco dentro l'immagine. Verifica nel PDF ricompilato.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxoubhkruwpty": {
+      "status": "done",
+      "text": "La matrice di correlazione ora è al 62% della larghezza del testo (prima 80%), quindi dovrebbe entrare nella pagina prima. Verifica nel PDF ricompilato.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxouby1shgtw0": {
+      "status": "done",
+      "text": "Tabella 4.7 più leggibile: testo allineato a sinistra senza spazi tirati né sillabazione («DiscoverPLF» non si spezza più), corpo un po' più grande, righe più ariose, una linea tra un modello e l'altro e un po' di spazio tra le voci dello stesso modello.",
+      "at": "2026-12-15T15:45:00Z"
+    },
+    "mxoucavtay9t7": {
+      "status": "done",
+      "text": "La tabella 4.9 ora è a interlinea singola, come tutte le tabelle, e sta nella pagina.",
+      "at": "2026-12-15T15:45:00Z"
     }
   }
 }

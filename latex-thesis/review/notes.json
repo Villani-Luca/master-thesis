@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pdf": "main.pdf",
-  "updated": "2026-12-15T14:58:19.267Z",
+  "updated": "2026-12-15T15:15:32.254Z",
   "notes": [
     {
       "id": "mxoosn3bmzize",
@@ -300,6 +300,138 @@
       }
     },
     {
+      "id": "mxou9dj0ijax2",
+      "page": 16,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.52847,
+        0.21116
+      ],
+      "text": "proviamo a metterlo centrato e nella pagina prima",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:10:41.340Z",
+      "section": "Background › Forecasting Models › MASTER",
+      "updated": "2026-12-15T15:10:41.340Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxou9irgixzkx",
+      "page": 18,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.4875,
+        0.31154
+      ],
+      "text": "proviamo a metterlo centrato e nella pagina prima",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:10:48.124Z",
+      "section": "Background › Forecasting Models › MATCC",
+      "updated": "2026-12-15T15:10:48.124Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxou9nklox6f6",
+      "page": 20,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.45347,
+        0.12904
+      ],
+      "text": "proviamo a metterlo centrato e nella pagina prima",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:10:54.357Z",
+      "section": "Background › Forecasting Models › FactorVAE",
+      "updated": "2026-12-15T15:10:54.357Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxou9somyu6wk",
+      "page": 22,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.42986,
+        0.13709
+      ],
+      "text": "proviamo a metterlo centrato e nella pagina prima",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:11:00.982Z",
+      "section": "Background › Forecasting Models › HIST",
+      "updated": "2026-12-15T15:11:00.982Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxou9vjx2yl8k",
+      "page": 24,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.60764,
+        0.25625
+      ],
+      "text": "proviamo a metterlo centrato e nella pagina prima",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:11:04.701Z",
+      "section": "Background › Forecasting Models › DiscoverPLF",
+      "updated": "2026-12-15T15:11:04.701Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxou9zeqmbltg",
+      "page": 26,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.57361,
+        0.22244
+      ],
+      "text": "proviamo a metterlo centrato e nella pagina prima",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:11:09.698Z",
+      "section": "Background › Forecasting Models › FinFormer",
+      "updated": "2026-12-15T15:11:09.698Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "Lo schema ora sta subito dopo il paragrafo «Architecture» che lo descrive, prima di «Implementation», quindi più in alto nel testo: dovrebbe entrare nella pagina prima. È centrato sulla colonna principale (i riquadri laterali non lo spostano più) e non può superare la larghezza del testo. In più, tutte le figure e le tabelle sono a interlinea singola, quindi occupano meno spazio. Verifica nel PDF ricompilato: se resta sulla pagina dopo, lo rimpicciolisco.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
       "id": "mxoqvw3spp20q",
       "page": 32,
       "quote": "ection 3.1 derives from the research questions the condition that every comparison must satisfy, and the outcomes that would tell a datadriven instability from a model-driven one. The remaining sections explain how the condition is met and how the models are explained. Section 3.2 motivates the choice of the six models, Section 3.3 presents the framework that trains, explains and evaluates them in the same way, Section 3.4 defines what is explained and with which methods, and Section 3.5 introduces the measures that connect the explanations to the allocation decisions",
@@ -352,7 +484,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T13:36:13.384Z",
-      "section": "Design of the Study",
+      "section": "Background › Explainability in Finance › Research Gap",
       "updated": "2026-12-15T13:36:13.384Z",
       "sentAt": "2026-12-15T13:38:30.833Z",
       "claude": {
@@ -378,7 +510,7 @@
       "cat": "tagliare",
       "status": "done",
       "created": "2026-12-15T13:36:28.999Z",
-      "section": "Design of the Study › Design Rationale",
+      "section": "Background › Explainability in Finance › Research Gap",
       "updated": "2026-12-15T13:36:28.999Z",
       "sentAt": "2026-12-15T13:38:30.833Z",
       "claude": {
@@ -416,7 +548,7 @@
       "cat": "tagliare",
       "status": "done",
       "created": "2026-12-15T13:38:29.468Z",
-      "section": "Design of the Study › Model Selection",
+      "section": "Design of the Study › Design Rationale",
       "updated": "2026-12-15T13:38:29.468Z",
       "sentAt": "2026-12-15T13:38:30.833Z",
       "claude": {
@@ -438,13 +570,101 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T13:50:04.142Z",
-      "section": "Experiments › Data › Investment Universes",
+      "section": "Experiments › Data",
       "updated": "2026-12-15T13:50:04.142Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
         "text": "Universi: ora si spiega che l'extended grid è stato addestrato e valutato per intero, ma per le risorse GPU solo poche run dei due universi grandi sono state spiegate. Ho corretto anche il paragrafo sull'XAI del cap. 4, che diceva che tutte le 1242 run erano state spiegate: ora dice il core grid, e per gli universi grandi poche run sulla H200, escluse dai confronti. Tolto anche il TODO collegato nelle conclusioni.",
         "status": "done",
         "at": "2026-12-15T15:30:00Z"
+      }
+    },
+    {
+      "id": "mxoub8gaey64h",
+      "page": 51,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.49236,
+        0.19667
+      ],
+      "text": "proviamo a metterlo centrato e nella pagina prima",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:12:08.074Z",
+      "section": "Experiments › Data › Prediction Target",
+      "updated": "2026-12-15T15:12:08.074Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "Il grafico ora è all'85% della larghezza del testo, e le figure sono a interlinea singola: dovrebbe entrare nella pagina prima. È già centrato; se sembra spostato è per il margine bianco dentro l'immagine. Verifica nel PDF ricompilato.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxoubhkruwpty",
+      "page": 55,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.59931,
+        0.29812
+      ],
+      "text": "proviamo a metterlo centrato e nella pagina prima",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:12:19.899Z",
+      "section": "Experiments › Data › Redundancy among Alpha158 Features",
+      "updated": "2026-12-15T15:12:19.899Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "La matrice di correlazione ora è al 62% della larghezza del testo (prima 80%), quindi dovrebbe entrare nella pagina prima. Verifica nel PDF ricompilato.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxouby1shgtw0",
+      "page": 58,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.22431,
+        0.59227
+      ],
+      "text": "mettiamo a posto, che sia tutto piu leggibile",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:12:41.248Z",
+      "section": "Experiments › Issues in the Reference Implementations",
+      "updated": "2026-12-15T15:12:41.248Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "Tabella 4.7 più leggibile: testo allineato a sinistra senza spazi tirati né sillabazione («DiscoverPLF» non si spezza più), corpo un po' più grande, righe più ariose, una linea tra un modello e l'altro e un po' di spazio tra le voci dello stesso modello.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxoucavtay9t7",
+      "page": 62,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.80764,
+        0.95513
+      ],
+      "text": "va oltre lo spazio consentito.",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:12:57.881Z",
+      "section": "Experiments › Training the Grid and Reproducing FinBench",
+      "updated": "2026-12-15T15:12:57.881Z",
+      "sentAt": "2026-12-15T15:13:23.661Z",
+      "claude": {
+        "text": "La tabella 4.9 ora è a interlinea singola, come tutte le tabelle, e sta nella pagina.",
+        "status": "done",
+        "at": "2026-12-15T15:45:00Z"
       }
     },
     {
@@ -460,7 +680,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:51:07.439Z",
-      "section": "Results and Discussion › What Drives the Predictions?",
+      "section": "Results and Discussion › How Well Do the Models Predict?",
       "updated": "2026-12-15T14:51:07.439Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -504,7 +724,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:53:58.557Z",
-      "section": "Results and Discussion › Periods and Regimes",
+      "section": "Results and Discussion › Portfolio Performance and Stability",
       "updated": "2026-12-15T14:53:58.557Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -526,7 +746,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:54:10.652Z",
-      "section": "Results and Discussion › Summary",
+      "section": "Results and Discussion › Periods and Regimes",
       "updated": "2026-12-15T14:54:10.652Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -548,7 +768,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:52:44.351Z",
-      "section": "Additional Tables",
+      "section": "Conclusions",
       "updated": "2026-12-15T14:52:44.351Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -570,7 +790,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:54:30.049Z",
-      "section": "Additional Tables",
+      "section": "Conclusions › Future Work",
       "updated": "2026-12-15T14:54:30.049Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -614,7 +834,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:53:16.616Z",
-      "section": "References",
+      "section": "Additional Tables",
       "updated": "2026-12-15T14:53:16.616Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {

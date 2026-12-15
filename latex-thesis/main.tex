@@ -64,6 +64,15 @@
     mdlarr/.style={-{Stealth[length=2mm]}, thick},
 }
 \usepackage{booktabs} % for \toprule, \midrule, \bottomrule in tables
+\usepackage{etoolbox}
+% Tables and figures are set with single line spacing: they are easier to read and take less room,
+% so that they fit where they are placed instead of jumping to the next page.
+\AtBeginEnvironment{table}{\linespread{1}\selectfont}
+\AtBeginEnvironment{figure}{\linespread{1}\selectfont}
+% Centre a model schema on its main column (x = 0), whatever hangs on its sides: the bounding box is
+% widened symmetrically. Put it at the end of the tikzpicture.
+\newcommand{\centreschema}{\path let \p1 = (current bounding box.east), \p2 = (current bounding box.west),
+    \n1 = {max(abs(\x1), abs(\x2))} in ({-\n1 pt}, 0) -- ({\n1 pt}, 0);}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 

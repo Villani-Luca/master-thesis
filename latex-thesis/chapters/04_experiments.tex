@@ -145,7 +145,7 @@ The target is noisy. Once the erroneous prices are filtered out, the median five
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{images/results/data_labels.pdf}
+    \includegraphics[width=0.85\textwidth]{images/results/data_labels.pdf}
     \caption{Distribution of the five-day forward return per year in the three core universes, after the data-quality filter: boxes span the quartiles, whiskers the 5th to 95th percentiles; solid line, median; dashed line, mean.}
     \label{fig:data_labels}
 \end{figure}
@@ -199,7 +199,7 @@ Many Alpha158 features are computed with the same operator over different window
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/results/data_alpha158_corr.pdf}
+    \includegraphics[width=0.62\textwidth]{images/results/data_alpha158_corr.pdf}
     \caption{Absolute Spearman correlation between the 157 Alpha158 features of the NASDAQ-100, computed on every Wednesday of the study period. The features are in the order of the hierarchical clustering (complete linkage), so that groups of near-duplicates form dark blocks along the diagonal; the other universes look alike.}
     \label{fig:data_alpha158_corr}
 \end{figure}
@@ -214,7 +214,7 @@ The annualised realised volatility of the market indexes, i.e.\ the standard dev
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{images/results/data_volatility.pdf}
+    \includegraphics[width=0.85\textwidth]{images/results/data_volatility.pdf}
     \caption{Annualised 20-day realised volatility of the market indexes over the study period; shaded, the test years. Outside the 2020 crash the NASDAQ-100 is the most volatile US index; the two European indexes move together.}
     \label{fig:data_volatility}
 \end{figure}
@@ -256,19 +256,27 @@ Reading the reference code of the six models, and running it on the actual data 
 
 \begin{table}[H]
     \centering
-    \footnotesize
+    \small
     \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{@{}p{2.1cm}p{7.6cm}p{3.2cm}@{}}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
         \toprule
         \textbf{Model} & \textbf{Issue} & \textbf{Treatment} \\
         \midrule
         FactorVAE & Test predictions are the reconstruction from the posterior factors, which the encoder infers from the true future returns (label leakage). & fixed: prediction from the prior path \\
+        \addlinespace[3pt]
         FactorVAE & Predictions are random samples of the predicted distribution, even in evaluation mode. & fixed: mean of the distribution \\
+        \addlinespace[3pt]
         FactorVAE & The label is computed over the lookback $T$ instead of the horizon $L$, i.e.\ a 20-day return for $(T, L) = (20, 5)$. & kept, stated wherever FactorVAE is compared \\
+        \addlinespace[3pt]
         FactorVAE & The first two features (KMID, KLEN) are not normalised. & kept \\
+        \midrule
         HIST, DiscoverPLF, FinFormer & The Alpha360 columns are stored lag by lag, while the models reshape them as if they were stored series by series, so the recurrent layers do not read the days in chronological order. & kept; attributions computed on the original 360 columns \\
+        \midrule
         MASTER, MATCC, FinFormer & Training runs are not seeded, so the published runs cannot be repeated. & seeded \\
+        \midrule
         HIST, DiscoverPLF & The forward pass fails on a CPU. & fixed (no effect on GPU) \\
+        \midrule
         MATCC & The market file is read from two different paths. & fixed \\
         \bottomrule
     \end{tabular}

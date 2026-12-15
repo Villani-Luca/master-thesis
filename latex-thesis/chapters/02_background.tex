@@ -118,12 +118,9 @@ where $\beta$ is a temperature. Since the softmax sums to one, the coefficients 
 \end{equation}
 and a linear layer maps $\mathbf{e}_i$ to the score $s_i$.
 
-\paragraph{Implementation.} In FinBench the inputs are the 157 Alpha158 features of each stock, followed by the market features of the universe: 63 for the US universes and 42 for the European ones, statistics of the index price and volume over past windows, of which the gate reads the values on the last day of the window. The model has an embedding dimension of 256, four heads in the intra-stock layer and two in the inter-stock layer, dropout 0.5 and a gate temperature $\beta = 5$. The training labels are the forward returns with the 2.5\% most extreme values on each side removed and the rest standardised across the stocks of the day; the loss is the mean squared error.
-
-\paragraph{Built-in signals.} The gate coefficients $\alpha(\mathbf{m}_t)$ are a learned, market-dependent importance of each Alpha158 feature, one vector per day, and the three attention layers expose which days and which stocks each representation draws on.
-
 \begin{figure}[H]
     \centering
+    \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}[node distance=3.5mm]
         \node[mdlin] (x) {Alpha158 window of stock $i$: $T \times 157$};
         \node[mdlblk, below=of x] (gate) {Market-guided gate\\$\tilde{\mathbf{x}}_{i,\tau} = \alpha(\mathbf{m}_t) \odot \mathbf{x}_{i,\tau}$};
@@ -140,10 +137,17 @@ and a linear layer maps $\mathbf{e}_i$ to the score $s_i$.
         \draw[mdlarr] (intra) -- (inter);
         \draw[mdlarr] (inter) -- (temp);
         \draw[mdlarr] (temp) -- (out);
+        \centreschema
     \end{tikzpicture}
+    \end{adjustbox}
     \caption{MASTER as implemented in FinBench. The market status rescales the features of all stocks before encoding; the shaded block mixes the stocks of the day.}
     \label{fig:rw_master}
 \end{figure}
+
+\paragraph{Implementation.} In FinBench the inputs are the 157 Alpha158 features of each stock, followed by the market features of the universe: 63 for the US universes and 42 for the European ones, statistics of the index price and volume over past windows, of which the gate reads the values on the last day of the window. The model has an embedding dimension of 256, four heads in the intra-stock layer and two in the inter-stock layer, dropout 0.5 and a gate temperature $\beta = 5$. The training labels are the forward returns with the 2.5\% most extreme values on each side removed and the rest standardised across the stocks of the day; the loss is the mean squared error.
+
+\paragraph{Built-in signals.} The gate coefficients $\alpha(\mathbf{m}_t)$ are a learned, market-dependent importance of each Alpha158 feature, one vector per day, and the three attention layers expose which days and which stocks each representation draws on.
+
 
 % ---------------------------------------------------------------------------
 \subsection{MATCC}
@@ -158,12 +162,9 @@ MATCC~\cite{cao2024matcc} adopts the problem formulation of MASTER and changes t
 \end{equation}
 where $\mathbf{k}_u$, $\mathbf{v}_u$ and the receptance $\mathbf{r}_\tau$ are linear projections of the input, and $w_{\tau, u}$ a learned weight, initialised to decay with the distance $\tau - u$ between the two days, followed by a \emph{channel-mixing} feed-forward layer. Unlike the attention of MASTER, each day can only draw on the days before it. Inter-stock attention at each step, a temporal aggregation that uses the last day as query, as in MASTER, and a linear predictor complete the model.
 
-\paragraph{Implementation.} FinBench's MATCC uses the same inputs, labels and loss as MASTER, with an embedding dimension of 256, a moving-average window of three days and two heads in the inter-stock attention. It is trained for 70 epochs with weight decay and a schedule of the learning rate that combines a warm-up with cosine restarts.
-
-\paragraph{Built-in signals.} The model has no per-feature gate, so the importance of the features can only be estimated post hoc. It exposes the inter-stock and temporal attention weights, the relative size of its trend and fluctuation branches, and the market trend vector added to the inputs.
-
 \begin{figure}[H]
     \centering
+    \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}[node distance=3.5mm]
         \node[mdlin] (x) {Alpha158 window of stock $i$: $T \times 157$};
         \node[mdlblk, below=of x] (guide) {Market trend guidance\\$\tilde{\mathbf{x}}_{i,\tau} = \mathbf{x}_{i,\tau} + \mathbf{g}_t$};
@@ -182,10 +183,17 @@ where $\mathbf{k}_u$, $\mathbf{v}_u$ and the receptance $\mathbf{r}_\tau$ are li
         \draw[mdlarr] (rwkv) -- (inter);
         \draw[mdlarr] (inter) -- (temp);
         \draw[mdlarr] (temp) -- (out);
+        \centreschema
     \end{tikzpicture}
+    \end{adjustbox}
     \caption{MATCC as implemented in FinBench. The market trend is added to the features instead of rescaling them, and an RWKV block replaces MASTER's intra-stock Transformer.}
     \label{fig:rw_matcc}
 \end{figure}
+
+\paragraph{Implementation.} FinBench's MATCC uses the same inputs, labels and loss as MASTER, with an embedding dimension of 256, a moving-average window of three days and two heads in the inter-stock attention. It is trained for 70 epochs with weight decay and a schedule of the learning rate that combines a warm-up with cosine restarts.
+
+\paragraph{Built-in signals.} The model has no per-feature gate, so the importance of the features can only be estimated post hoc. It exposes the inter-stock and temporal attention weights, the relative size of its trend and fluctuation branches, and the market trend vector added to the inputs.
+
 
 % ---------------------------------------------------------------------------
 \subsection{FactorVAE}
@@ -205,12 +213,9 @@ In a \emph{dynamic} factor model the exposures $\beta_{i,k}$ and the factors $z_
 \end{equation}
 The \emph{factor predictor} estimates the prior factors from the representations alone: each of its $K$ heads has a learned query that attends over all the stocks of the day, and a small network maps the $K$ summaries to the prior means and standard deviations $(\boldsymbol{\mu}_{\text{prior}}, \boldsymbol{\sigma}_{\text{prior}})$. The training loss is the reconstruction error of the returns, computed with the posterior factors, plus the KL divergence between the posterior and the prior factors, as in the evidence lower bound of a VAE. At inference time the factors come from the predictor, and the prediction of stock $i$ is the mean of the Gaussian return computed with the prior factors, $\mu_\alpha(\mathbf{e}_i) + \boldsymbol{\beta}_i^{\top} \boldsymbol{\mu}_{\text{prior}}$.
 
-\paragraph{Implementation.} FinBench's FactorVAE uses a latent dimension of 64, $K = 96$ factors and $M = 128$ portfolios, and replaces the log-likelihood of the original paper with the mean squared error of the reconstruction. Two details of its evaluation code matter for this thesis: the published test predictions are computed with the posterior factors, which see the labels, and they are random samples rather than means. Both are corrected in this thesis, where the test predictions are the mean of the distribution obtained with the prior factors.
-
-\paragraph{Built-in signals.} The mean prediction decomposes exactly into the idiosyncratic part $\mu_\alpha(\mathbf{e}_i)$ and one contribution $\beta_{i,k}\mu_{\text{prior},k}$ per factor, and the predicted standard deviation is an estimate of the risk of each stock. The factors themselves have no predefined meaning, so the decomposition tells how much of a prediction is shared with other stocks, but not through which inputs.
-
 \begin{figure}[H]
     \centering
+    \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}
         \node[mdlin, text width=4.4cm] (x) at (0, 0) {Alpha158 window of stock $i$: $T \times 157$};
         \node[mdlblk, text width=4.4cm] (ext) at (0, -1.5) {Feature extractor\\layer norm, linear, GRU $\rightarrow \mathbf{e}_i$};
@@ -228,10 +233,17 @@ The \emph{factor predictor} estimates the prior factors from the representations
         \draw[mdlarr, dashed] (enc.south) |- node[pos=0.75, above, font=\scriptsize] {training} (dec.east);
         \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, dotted, thick] (pred.east) -- node[pos=0.25, above, font=\scriptsize] {KL} (enc.west);
         \draw[mdlarr] (dec) -- (out);
+        \centreschema
     \end{tikzpicture}
+    \end{adjustbox}
     \caption{FactorVAE. In training the factors come from the encoder, which sees the future returns, and the predictor is pulled towards them by the KL term; at inference the factors come from the predictor. Shaded blocks mix the stocks of the day.}
     \label{fig:rw_factorvae}
 \end{figure}
+
+\paragraph{Implementation.} FinBench's FactorVAE uses a latent dimension of 64, $K = 96$ factors and $M = 128$ portfolios, and replaces the log-likelihood of the original paper with the mean squared error of the reconstruction. Two details of its evaluation code matter for this thesis: the published test predictions are computed with the posterior factors, which see the labels, and they are random samples rather than means. Both are corrected in this thesis, where the test predictions are the mean of the distribution obtained with the prior factors.
+
+\paragraph{Built-in signals.} The mean prediction decomposes exactly into the idiosyncratic part $\mu_\alpha(\mathbf{e}_i)$ and one contribution $\beta_{i,k}\mu_{\text{prior},k}$ per factor, and the predicted standard deviation is an estimate of the risk of each stock. The factors themselves have no predefined meaning, so the decomposition tells how much of a prediction is shared with other stocks, but not through which inputs.
+
 
 % ---------------------------------------------------------------------------
 \subsection{HIST}
@@ -241,12 +253,9 @@ HIST~\cite{xu2021hist} models the information that stocks share through \emph{co
 
 \paragraph{Architecture.} A two-layer GRU encodes the input of each stock into a vector $\mathbf{x}_i$. Three modules follow in a chain (Figure~\ref{fig:rw_hist}). The \emph{predefined concept module} starts from a stock-to-concept membership matrix: the initial representation of each concept is the average of its members' vectors weighted by their market capitalisation. Each concept is then refined by attending over all the stocks of the day, and each stock receives the concepts it is most similar to, with weights given by a softmax over the cosine similarities between $\mathbf{x}_i$ and the concept representations. The result, the information stock $i$ shares through predefined concepts, passes through a \emph{forecast} layer, which contributes to the prediction, and a \emph{backcast} layer, which is subtracted from $\mathbf{x}_i$. On the residual, the \emph{hidden concept module} treats every stock as a candidate concept, links each stock to its most similar other stocks by cosine similarity, and repeats the same aggregation, forecast and backcast. The \emph{individual module} maps what remains, $\mathbf{x}_i$ minus both backcasts, to a third forecast. In the original paper the three forecasts are summed.
 
-\paragraph{Implementation.} FinBench's HIST reads the 360 Alpha360 values of each stock as a sequence of 60 steps of six values, uses a hidden dimension of 64, links each stock to its single most similar stock in the hidden concept module, and takes its predefined concepts from FinBench's concept matrix, which combines the GICS sector and industry of each company with relations between companies recorded in Wikidata. Instead of summing three scalar forecasts, it sums the three forecast vectors and applies one linear layer; since the layer is linear, the prediction still decomposes exactly into three contributions. The model is trained with the mean squared error on the standardised labels. The order in which the implementation arranges the 360 inputs into the 60 steps does not follow the calendar, so the recurrent layers do not read the days in chronological order.
-
-\paragraph{Built-in signals.} The decomposition of each prediction into a predefined-concept, a hidden-concept and an individual contribution is a direct measure of how much of a forecast comes from information shared with other stocks, and the attention weights between stocks and concepts show which concepts a stock draws on.
-
 \begin{figure}[H]
     \centering
+    \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}[node distance=5mm]
         \node[mdlin, text width=4.6cm] (x) {Alpha360 vector of stock $i$\\read as 60 steps $\times$ 6 values};
         \node[mdlblk, text width=4.6cm, below=of x] (gru) {Two-layer GRU $\rightarrow \mathbf{x}_i$};
@@ -265,10 +274,17 @@ HIST~\cite{xu2021hist} models the information that stocks share through \emph{co
         \draw[mdlarr] (hid.east) -- node[above, font=\scriptsize] {forecast} (sum.west);
         \draw[mdlarr] (ind.east) -| node[pos=0.25, below, font=\scriptsize] {forecast} (sum.south);
         \draw[mdlarr] (sum) -- (out);
+        \centreschema
     \end{tikzpicture}
+    \end{adjustbox}
     \caption{HIST. Each module removes from the stock representation the information it explains (backcast) and contributes one forecast; the prediction is the sum of the three. Shaded blocks mix the stocks of the day.}
     \label{fig:rw_hist}
 \end{figure}
+
+\paragraph{Implementation.} FinBench's HIST reads the 360 Alpha360 values of each stock as a sequence of 60 steps of six values, uses a hidden dimension of 64, links each stock to its single most similar stock in the hidden concept module, and takes its predefined concepts from FinBench's concept matrix, which combines the GICS sector and industry of each company with relations between companies recorded in Wikidata. Instead of summing three scalar forecasts, it sums the three forecast vectors and applies one linear layer; since the layer is linear, the prediction still decomposes exactly into three contributions. The model is trained with the mean squared error on the standardised labels. The order in which the implementation arranges the 360 inputs into the 60 steps does not follow the calendar, so the recurrent layers do not read the days in chronological order.
+
+\paragraph{Built-in signals.} The decomposition of each prediction into a predefined-concept, a hidden-concept and an individual contribution is a direct measure of how much of a forecast comes from information shared with other stocks, and the attention weights between stocks and concepts show which concepts a stock draws on.
+
 
 % ---------------------------------------------------------------------------
 \subsection{DiscoverPLF}
@@ -278,12 +294,9 @@ DiscoverPLF~\cite{hou2024discovering} is a general method for time series foreca
 
 \paragraph{Architecture.} Figure~\ref{fig:rw_discoverplf} shows the model used for stocks. The input of each stock, six price and volume series over 60 days, enters three causal convolutional encoders with dilations 1, 2 and 5, one per signal component, which look at the series at three temporal scales. Each encoder outputs, for every day, the mean and variance of a latent vector; in training the latents are sampled with the reparameterisation trick, at inference they are set to their means. A \emph{decoder} maps the latents of each component back to the six input series, and an attention between the reconstructions and the actual inputs weighs the three components on each day; the weighted reconstruction enters the evidence lower bound of a VAE, and the daily weights, averaged over the window, give one weight $\pi_{i,k}$ per stock and component. The \emph{latent dynamics} of each component are modelled by a GRU that reads the component's latents every $d_k$ days, $d_k$ being its dilation; its states, mapped back to the input series, must match the inputs of the next day it reads, which enforces predictability. A second GRU summarises the sequence, extended with the last state of the first, into a representation $\mathbf{r}_i^{(k)}$. The three representations are combined with the component weights, $\mathbf{r}_i = \sum_k \pi_{i,k} \mathbf{r}_i^{(k)}$, and passed to the concept modules of HIST, which produce the score.
 
-\paragraph{Implementation.} FinBench's DiscoverPLF keeps the combination with HIST used in the stock experiments of the paper, with a latent dimension of 128 and the same concept data as HIST. The loss is the mean squared error of the prediction plus 0.05 times the sum of the reconstruction error, the KL divergence, weighted by a coefficient that grows during training, and the error of the latent dynamics in predicting the next inputs. As for HIST, the 360 inputs are arranged into the 60 days in an order that does not follow the calendar.
-
-\paragraph{Built-in signals.} The component weights $\pi_{i,k}$ say, for each stock and day, which temporal scale the prediction relies on, and the HIST modules provide the decomposition into shared and individual contributions. The latent factors themselves have no predefined meaning.
-
 \begin{figure}[H]
     \centering
+    \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}[node distance=5mm]
         \node[mdlin, text width=5.2cm] (x) {Alpha360 vector of stock $i$\\read as 6 series $\times$ 60 days};
         \node[mdlblk, text width=5.2cm, below=of x] (enc) {Three causal convolutional encoders\\dilations 1, 2, 5 $\rightarrow$ latent factors of three signal components};
@@ -299,10 +312,17 @@ DiscoverPLF~\cite{hou2024discovering} is a general method for time series foreca
         \draw[mdlarr] (dyn) -- (comb);
         \draw[mdlarr] (comb) -- (hist);
         \draw[mdlarr] (hist) -- (out);
+        \centreschema
     \end{tikzpicture}
+    \end{adjustbox}
     \caption{DiscoverPLF as implemented in FinBench, combined with the concept modules of HIST. The decoder and the prediction of the next latent also provide the auxiliary losses of training. The shaded block mixes the stocks of the day.}
     \label{fig:rw_discoverplf}
 \end{figure}
+
+\paragraph{Implementation.} FinBench's DiscoverPLF keeps the combination with HIST used in the stock experiments of the paper, with a latent dimension of 128 and the same concept data as HIST. The loss is the mean squared error of the prediction plus 0.05 times the sum of the reconstruction error, the KL divergence, weighted by a coefficient that grows during training, and the error of the latent dynamics in predicting the next inputs. As for HIST, the 360 inputs are arranged into the 60 days in an order that does not follow the calendar.
+
+\paragraph{Built-in signals.} The component weights $\pi_{i,k}$ say, for each stock and day, which temporal scale the prediction relies on, and the HIST modules provide the decomposition into shared and individual contributions. The latent factors themselves have no predefined meaning.
+
 
 % ---------------------------------------------------------------------------
 \subsection{FinFormer}
@@ -322,12 +342,9 @@ and a linear layer with a LeakyReLU activation and a linear predictor map $\math
 \end{equation}
 where $\rho$ is their Pearson correlation: the CCC rewards predictions that are correlated with the labels and match their mean and variance, and it equals one only when the two coincide.
 
-\paragraph{Implementation.} FinBench's FinFormer has a hidden dimension of 64, one sparse static--dynamic layer with four heads in its dynamic part, and a static graph that links the stocks of the same GICS sector: FinBench builds it from the first eleven relations of its sector and industry file, which are the eleven GICS sectors, or the sectors followed by the first industries in a universe that does not cover all of them. Its implementation sorts the 360 Alpha360 columns alphabetically before reshaping them into 60 steps of six values, so that the steps do not correspond to days.
-
-\paragraph{Built-in signals.} The fusion gate $\mathbf{z}_i$ measures, for each stock and day, how much the prediction relies on the other stocks rather than on the stock's own history, and the static and dynamic attention maps show which stocks it relies on.
-
 \begin{figure}[H]
     \centering
+    \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}
         \node[mdlin, text width=4.6cm] (x) at (0, 0) {Alpha360 vector of stock $i$\\read as 60 steps $\times$ 6 values};
         \node[mdlblk, text width=4.6cm] (emb) at (0, -1.4) {Linear embedding};
@@ -345,10 +362,17 @@ where $\rho$ is their Pearson correlation: the CCC rewards predictions that are 
         \draw[mdlarr] (te.south) |- (fus.west);
         \draw[mdlarr] (agg.south) |- (fus.east);
         \draw[mdlarr] (fus) -- (out);
+        \centreschema
     \end{tikzpicture}
+    \end{adjustbox}
     \caption{FinFormer as implemented in FinBench. A temporal and a spatial branch are fused by a gate per stock and day; the shaded block mixes the stocks of the day.}
     \label{fig:rw_finformer}
 \end{figure}
+
+\paragraph{Implementation.} FinBench's FinFormer has a hidden dimension of 64, one sparse static--dynamic layer with four heads in its dynamic part, and a static graph that links the stocks of the same GICS sector: FinBench builds it from the first eleven relations of its sector and industry file, which are the eleven GICS sectors, or the sectors followed by the first industries in a universe that does not cover all of them. Its implementation sorts the 360 Alpha360 columns alphabetically before reshaping them into 60 steps of six values, so that the steps do not correspond to days.
+
+\paragraph{Built-in signals.} The fusion gate $\mathbf{z}_i$ measures, for each stock and day, how much the prediction relies on the other stocks rather than on the stock's own history, and the static and dynamic attention maps show which stocks it relies on.
+
 
 % ---------------------------------------------------------------------------
 \subsection{Summary of the Models}
