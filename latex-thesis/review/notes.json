@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pdf": "main.pdf",
-  "updated": "2026-12-15T15:15:32.254Z",
+  "updated": "2026-12-15T15:44:10.032Z",
   "notes": [
     {
       "id": "mxoosn3bmzize",
@@ -312,7 +312,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:10:41.340Z",
-      "section": "Background › Forecasting Models › MASTER",
+      "section": "Background › Forecasting Models › MATCC",
       "updated": "2026-12-15T15:10:41.340Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
@@ -334,7 +334,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:10:48.124Z",
-      "section": "Background › Forecasting Models › MATCC",
+      "section": "Background › Forecasting Models › FactorVAE",
       "updated": "2026-12-15T15:10:48.124Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
@@ -356,7 +356,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:10:54.357Z",
-      "section": "Background › Forecasting Models › FactorVAE",
+      "section": "Background › Forecasting Models › HIST",
       "updated": "2026-12-15T15:10:54.357Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
@@ -378,7 +378,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:11:00.982Z",
-      "section": "Background › Forecasting Models › HIST",
+      "section": "Background › Forecasting Models › DiscoverPLF",
       "updated": "2026-12-15T15:11:00.982Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
@@ -400,7 +400,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:11:04.701Z",
-      "section": "Background › Forecasting Models › DiscoverPLF",
+      "section": "Background › Forecasting Models › FinFormer",
       "updated": "2026-12-15T15:11:04.701Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
@@ -422,7 +422,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:11:09.698Z",
-      "section": "Background › Forecasting Models › FinFormer",
+      "section": "Background › Explainable Artificial Intelligence › Perturbation-Based and Surrogate Methods",
       "updated": "2026-12-15T15:11:09.698Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
@@ -484,7 +484,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T13:36:13.384Z",
-      "section": "Background › Explainability in Finance › Research Gap",
+      "section": "Design of the Study",
       "updated": "2026-12-15T13:36:13.384Z",
       "sentAt": "2026-12-15T13:38:30.833Z",
       "claude": {
@@ -510,7 +510,7 @@
       "cat": "tagliare",
       "status": "done",
       "created": "2026-12-15T13:36:28.999Z",
-      "section": "Background › Explainability in Finance › Research Gap",
+      "section": "Design of the Study › Design Rationale",
       "updated": "2026-12-15T13:36:28.999Z",
       "sentAt": "2026-12-15T13:38:30.833Z",
       "claude": {
@@ -548,7 +548,7 @@
       "cat": "tagliare",
       "status": "done",
       "created": "2026-12-15T13:38:29.468Z",
-      "section": "Design of the Study › Design Rationale",
+      "section": "Design of the Study › Model Selection",
       "updated": "2026-12-15T13:38:29.468Z",
       "sentAt": "2026-12-15T13:38:30.833Z",
       "claude": {
@@ -570,7 +570,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T13:50:04.142Z",
-      "section": "Experiments › Data",
+      "section": "Experiments › Data › Investment Universes",
       "updated": "2026-12-15T13:50:04.142Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -592,7 +592,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:12:08.074Z",
-      "section": "Experiments › Data › Prediction Target",
+      "section": "Experiments › Data › Data Quality",
       "updated": "2026-12-15T15:12:08.074Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
@@ -614,13 +614,119 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:12:19.899Z",
-      "section": "Experiments › Data › Redundancy among Alpha158 Features",
+      "section": "Experiments › Issues in the Reference Implementations",
       "updated": "2026-12-15T15:12:19.899Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
         "text": "La matrice di correlazione ora è al 62% della larghezza del testo (prima 80%), quindi dovrebbe entrare nella pagina prima. Verifica nel PDF ricompilato.",
         "status": "done",
         "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxovdo4pxzy09",
+      "page": 57,
+      "quote": "ompares the regression error of these runs with the results published by FinBench at the main horizon; Tables A.1–A.3 in the appendix do the same for the three horizons. Since FinBench’s numbers are averages of its own runs, partly unseeded and, for FactorVAE, computed on leaky predictions, only the order of magnitude is expected to agree. At 𝐿 = 5, 17 of the 30 model–universe pairs agree within 5%, including HIST and DiscoverPLF almost everywhere. Fou",
+      "rects": [
+        [
+          0.22837,
+          0.77746,
+          0.65327,
+          0.01818
+        ],
+        [
+          0.1158,
+          0.80476,
+          0.76819,
+          0.01818
+        ],
+        [
+          0.1158,
+          0.83215,
+          0.76577,
+          0.01818
+        ],
+        [
+          0.1158,
+          0.85744,
+          0.76813,
+          0.0202
+        ],
+        [
+          0.1158,
+          0.88685,
+          0.7588,
+          0.01818
+        ]
+      ],
+      "point": null,
+      "text": "questa roba qui deve essere tutta unita con la tabella nella pagina. non definiamola table 4.9 ma in the table below, se proprio",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:42:01.321Z",
+      "section": "Experiments › Training the Grid and Reproducing FinBench",
+      "updated": "2026-12-15T15:42:01.321Z",
+      "sentAt": "2026-12-15T15:43:11.114Z",
+      "claude": {
+        "text": "Riorganizzato. Una frase introduce la tabella («The table below compares the regression error…»), la tabella segue subito, poi viene la discussione («Since FinBench's numbers…»). Nel testo non si dice più «Table 4.9»: il rimando che resta è solo quello alle tabelle dell'appendice. Stesso trattamento per la tabella dei portafogli che segue («The portfolios agree as well. The table below…»).",
+        "status": "done",
+        "at": "2026-12-15T15:55:00Z"
+      }
+    },
+    {
+      "id": "mxovdxblsc9mh",
+      "page": 58,
+      "quote": "are better: MASTER on the DJI (−21%) and on the EURO STOXX 50 (−8%), FactorVAE on the DJI (−8.5%), even though FinBench’s FactorVAE predictions see the labels, and DiscoverPLF on the DJI (−7%). Nine are worse: FinFormer in every universe (+36% to +87%) and MATCC on the DJI (+33%), the S&P 500 (+12%), the EURO STOXX 50 (+10%) and the STOXX Europe 600 (+6.5%). The other horizons give the same picture: 20 of 30 pairs within 5% at 𝐿 = 1 and 18 at 𝐿 = 20, MASTER below FinBench’s error and FinFormer above it at every horizon",
+      "rects": [
+        [
+          0.1158,
+          0.09116,
+          0.76786,
+          0.01818
+        ],
+        [
+          0.1158,
+          0.11855,
+          0.76593,
+          0.01818
+        ],
+        [
+          0.1158,
+          0.14596,
+          0.76793,
+          0.01818
+        ],
+        [
+          0.1158,
+          0.17327,
+          0.76776,
+          0.01818
+        ],
+        [
+          0.1158,
+          0.19864,
+          0.76815,
+          0.0202
+        ],
+        [
+          0.11669,
+          0.22594,
+          0.64767,
+          0.0202
+        ]
+      ],
+      "point": null,
+      "text": "fa riferimento al commento 25",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:42:13.233Z",
+      "section": "Experiments › Training the Grid and Reproducing FinBench",
+      "updated": "2026-12-15T15:42:13.233Z",
+      "sentAt": "2026-12-15T15:43:11.114Z",
+      "claude": {
+        "text": "Vedi la nota sullo stesso passaggio: tabella e testo ora sono uniti, con «the table below».",
+        "status": "done",
+        "at": "2026-12-15T15:55:00Z"
       }
     },
     {
@@ -636,13 +742,35 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:12:41.248Z",
-      "section": "Experiments › Issues in the Reference Implementations",
+      "section": "Experiments › Training the Grid and Reproducing FinBench",
       "updated": "2026-12-15T15:12:41.248Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
         "text": "Tabella 4.7 più leggibile: testo allineato a sinistra senza spazi tirati né sillabazione («DiscoverPLF» non si spezza più), corpo un po' più grande, righe più ariose, una linea tra un modello e l'altro e un po' di spazio tra le voci dello stesso modello.",
         "status": "done",
         "at": "2026-12-15T15:45:00Z"
+      }
+    },
+    {
+      "id": "mxove531qt32a",
+      "page": 59,
+      "quote": "",
+      "rects": [],
+      "point": [
+        0.41765,
+        0.32517
+      ],
+      "text": "fa riferimento al commento 25",
+      "cat": "correzione",
+      "status": "done",
+      "created": "2026-12-15T15:42:23.293Z",
+      "section": "Experiments › Training the Grid and Reproducing FinBench",
+      "updated": "2026-12-15T15:42:23.293Z",
+      "sentAt": "2026-12-15T15:43:11.114Z",
+      "claude": {
+        "text": "Vedi la nota sullo stesso passaggio: tabella e testo ora sono uniti, con «the table below».",
+        "status": "done",
+        "at": "2026-12-15T15:55:00Z"
       }
     },
     {
@@ -658,7 +786,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T15:12:57.881Z",
-      "section": "Experiments › Training the Grid and Reproducing FinBench",
+      "section": "Experiments › From Scores to a Portfolio",
       "updated": "2026-12-15T15:12:57.881Z",
       "sentAt": "2026-12-15T15:13:23.661Z",
       "claude": {
@@ -680,7 +808,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:51:07.439Z",
-      "section": "Results and Discussion › How Well Do the Models Predict?",
+      "section": "Results and Discussion › What Drives the Predictions?",
       "updated": "2026-12-15T14:51:07.439Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -702,7 +830,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:51:49.173Z",
-      "section": "Results and Discussion › Do the Explanations Agree?",
+      "section": "Results and Discussion › Portfolio Performance and Stability",
       "updated": "2026-12-15T14:51:49.173Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -724,7 +852,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:53:58.557Z",
-      "section": "Results and Discussion › Portfolio Performance and Stability",
+      "section": "Conclusions",
       "updated": "2026-12-15T14:53:58.557Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -746,7 +874,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:54:10.652Z",
-      "section": "Results and Discussion › Periods and Regimes",
+      "section": "Conclusions › Future Work",
       "updated": "2026-12-15T14:54:10.652Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -768,7 +896,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:52:44.351Z",
-      "section": "Conclusions",
+      "section": "Additional Tables",
       "updated": "2026-12-15T14:52:44.351Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -790,7 +918,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:54:30.049Z",
-      "section": "Conclusions › Future Work",
+      "section": "Additional Tables",
       "updated": "2026-12-15T14:54:30.049Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -812,7 +940,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:53:00.958Z",
-      "section": "Additional Tables",
+      "section": "References",
       "updated": "2026-12-15T14:53:00.958Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {
@@ -834,7 +962,7 @@
       "cat": "correzione",
       "status": "done",
       "created": "2026-12-15T14:53:16.616Z",
-      "section": "Additional Tables",
+      "section": "References",
       "updated": "2026-12-15T14:53:16.616Z",
       "sentAt": "2026-12-15T14:54:34.198Z",
       "claude": {

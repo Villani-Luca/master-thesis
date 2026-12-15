@@ -169,6 +169,21 @@
       "status": "done",
       "text": "La tabella 4.9 ora è a interlinea singola, come tutte le tabelle, e sta nella pagina.",
       "at": "2026-12-15T15:45:00Z"
+    },
+    "mxovdo4pxzy09": {
+      "status": "done",
+      "at": "2026-12-15T15:55:00Z",
+      "text": "Riorganizzato. Una frase introduce la tabella («The table below compares the regression error…»), la tabella segue subito, poi viene la discussione («Since FinBench's numbers…»). Nel testo non si dice più «Table 4.9»: il rimando che resta è solo quello alle tabelle dell'appendice. Stesso trattamento per la tabella dei portafogli che segue («The portfolios agree as well. The table below…»)."
+    },
+    "mxovdxblsc9mh": {
+      "status": "done",
+      "at": "2026-12-15T15:55:00Z",
+      "text": "Vedi la nota sullo stesso passaggio: tabella e testo ora sono uniti, con «the table below»."
+    },
+    "mxove531qt32a": {
+      "status": "done",
+      "at": "2026-12-15T15:55:00Z",
+      "text": "Vedi la nota sullo stesso passaggio: tabella e testo ora sono uniti, con «the table below»."
     }
   }
 }
