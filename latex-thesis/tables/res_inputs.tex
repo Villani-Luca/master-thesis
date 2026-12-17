@@ -1,5 +1,6 @@
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
+\caption{What the models rely on: IG of the score, core universes, $L = 5$, mean over the 42 runs of each model (\%). Families: net share of each family (market inputs left out); the Alpha360 set has three families. Days: gross share of the attribution received by the last trading day, the last five trading days and the first five trading days of the window, which is 20 days for the Alpha158 models and 60 for the Alpha360 models (uniform: 5\%, 25\% and 25\%, and 1.7\%, 8.3\% and 8.3\%). For FactorVAE, $L = 5$ is the nominal horizon: its label covers $T = 20$ days (Section~\ref{sec:data_target}).}
 \small
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -16,12 +17,11 @@ price-volume & 9 & 13 & 11 & -- & -- & -- \\
 candle & 8 & 8 & 8 & 1 & 4 & 4 \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Days of the window (gross share)}} \\
-most recent day & 10 & 11 & 8 & 0 & 1 & 1 \\
-most recent 5 days & 52 & 31 & 35 & 1 & 4 & 7 \\
-oldest 5 days & 18 & 28 & 22 & 17 & 13 & 13 \\
+last trading day & 10 & 11 & 8 & 0 & 1 & 1 \\
+last 5 trading days & 52 & 31 & 35 & 1 & 4 & 7 \\
+first 5 trading days & 18 & 28 & 22 & 17 & 13 & 13 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{What the models rely on: IG of the score, core universes, $L = 5$, mean over the 42 runs of each model (\%). Families: net share of each family (market inputs left out); the Alpha360 set has three families. Days: gross share of the attribution received by the most recent day, the most recent five days and the oldest five days of the window, which is 20 days for the Alpha158 models and 60 for the Alpha360 models (uniform: 5\%, 25\% and 25\%, and 1.7\%, 8.3\% and 8.3\%).}
 \label{tab:res_inputs}
 \end{table}

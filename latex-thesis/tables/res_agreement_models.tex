@@ -1,5 +1,6 @@
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
+\caption{Skill and stability of each model's explanations, core universes, $L = 5$. Mean test RankIC of the 42 runs; mean Spearman correlation between the feature importances (IG of the score, market inputs left out) of the run and of the same run with another seed, of another model of its feature group (same seed, universe and year), and of the next test year with the same seed. Above the line the Alpha158 group, below it the Alpha360 group. For FactorVAE, $L = 5$ is the nominal horizon: its label covers $T = 20$ days (Section~\ref{sec:data_target}).}
 \small
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lrrrr@{}}
@@ -18,6 +19,5 @@ FinFormer & +0.009 & 0.33 & 0.08 & 0.34 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{Skill and stability of each model's explanations, core universes, $L = 5$. Mean test RankIC of the 42 runs; mean Spearman correlation between the feature importances (IG of the score, market inputs left out) of the run and of the same run with another seed, of another model of its feature group (same seed, universe and year), and of the next test year with the same seed. Above the line the Alpha158 group, below it the Alpha360 group.}
 \label{tab:res_agreement_models}
 \end{table}

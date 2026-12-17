@@ -1,5 +1,6 @@
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
+\caption{Fragility of the allocation decisions at $L = 5$. \emph{Fragile}: share (\%) of the held positions whose margin to the top-$k$ boundary is smaller than the seed noise of the stock's score on that day (standard deviation of its daily z-score across the three seeds). \emph{Changed}: share (\%) of the portfolio that differs between two seeds, averaged over pairs of seeds and rebalances. For FactorVAE, $L = 5$ is the nominal horizon: its label covers $T = 20$ days (Section~\ref{sec:data_target}).}
 \small
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -17,6 +18,5 @@ FinFormer & 76 & 69 & 67 & 53 & 63 & 55 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption{Fragility of the allocation decisions at $L = 5$. \emph{Fragile}: share (\%) of the held positions whose margin to the top-$k$ boundary is smaller than the seed noise of the stock's score on that day (standard deviation of its daily z-score across the three seeds). \emph{Changed}: share (\%) of the portfolio that differs between two seeds, averaged over pairs of seeds and rebalances.}
 \label{tab:pf_fragility}
 \end{table}

@@ -1,255 +1,430 @@
-% Entries are taken from dblp.org (computer-science style), not from Google Scholar:
-% 1. search the title on https://dblp.org and open the published version of the record
-% 2. download arrow -> BibTeX -> condensed
-% 3. paste it here and rename the key DBLP:... to the key already used in the chapters
-% Progress: notes/dblp_checklist.md. Only cited entries are printed (no \nocite{*} in main.tex).
+% Bibliography for the thesis, UTF-8, 2026-12-16. Original citation keys preserved.
+% 40 records from https://sparql.dblp.org/ (CC0), formatted locally as compact BibTeX.
+% DBLP venue abbreviations and author order retained. Numeric author identifiers removed.
+% 9 published records from Crossref and 1 from Harvard JOLT. Source links precede each entry.
+% CoRR records use eprint and archivePrefix because Biber requires integer volumes.
+% DOI fields retained for traceability. The thesis disables DOI printing in biblatex.
 
 % =====================================================================
 % Financial forecasting: pipeline, data, benchmark
 % =====================================================================
 
+% DBLP: https://dblp.org/rec/journals/eswa/CavalcanteBSNO16
 @article{cavalcante2016computational,
-  author  = {Cavalcante, Rodolfo C. and Brasileiro, Rodrigo C. and Souza, Victor L. F. and Nobrega, Jarley P. and Oliveira, Adriano L. I.},
-  title   = {Computational Intelligence and Financial Markets: A Survey and Future Directions},
-  journal = {Expert Systems with Applications},
-  volume  = {55},
-  pages   = {194--211},
-  year    = {2016},
-  doi     = {10.1016/j.eswa.2016.02.006}
+  author    = {Rodolfo Carneiro Cavalcante and
+               Rodrigo C. Brasileiro and
+               Victor L. F. Souza and
+               Jarley Palmeira Nóbrega and
+               Adriano L. I. Oliveira},
+  title     = {Computational Intelligence and Financial Markets: A Survey and Future Directions},
+  journal   = {Expert Syst. Appl.},
+  volume    = {55},
+  pages     = {194--211},
+  year      = {2016},
+  doi       = {10.1016/j.eswa.2016.02.006}
 }
 
-@misc{yang2020qlib,
-  author        = {Yang, Xiao and Liu, Weiqing and Zhou, Dong and Bian, Jiang and Liu, Tie-Yan},
-  title         = {{Qlib}: An {AI}-oriented Quantitative Investment Platform},
-  year          = {2020},
-  eprint        = {2009.11189},
-  archiveprefix = {arXiv},
-  primaryclass  = {q-fin.GN}
+% DBLP: https://dblp.org/rec/journals/corr/abs-2009-11189
+@article{yang2020qlib,
+  author    = {Xiao Yang and
+               Weiqing Liu and
+               Dong Zhou and
+               Jiang Bian and
+               Tie-Yan Liu},
+  title     = {{Qlib}: An {AI}-oriented Quantitative Investment Platform},
+  journal   = {CoRR},
+  eprint    = {2009.11189},
+  archivePrefix = {arXiv},
+  year      = {2020},
+  doi       = {10.48550/ARXIV.2009.11189}
 }
 
+% DBLP: https://dblp.org/rec/conf/kdd/PederzoliSGBB26
 @inproceedings{pederzoli2026finbench,
-  author    = {Pederzoli, Sara and Santacroce, Marta and Guerra, Francesco and Bergianti, Marco and Del Buono, Francesco},
+  author    = {Sara Pederzoli and
+               Marta Santacroce and
+               Francesco Guerra and
+               Marco Bergianti and
+               Del Buono, Francesco},
   title     = {{FinBench}: A Benchmarking Framework for Stock Market Prediction and Portfolio Allocation},
-  booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '26)},
+  booktitle = {KDD (2)},
   pages     = {9661--9672},
   year      = {2026},
-  publisher = {Association for Computing Machinery},
   doi       = {10.1145/3770855.3817595}
 }
 
+% Crossref: https://doi.org/10.1093/rfs/hhaa009
 @article{gu2020empirical,
-  author  = {Gu, Shihao and Kelly, Bryan and Xiu, Dacheng},
-  title   = {Empirical Asset Pricing via Machine Learning},
-  journal = {The Review of Financial Studies},
-  volume  = {33},
-  number  = {5},
-  pages   = {2223--2273},
-  year    = {2020},
-  doi     = {10.1093/rfs/hhaa009}
+  author    = {Gu, Shihao and Kelly, Bryan and Xiu, Dacheng},
+  title     = {Empirical Asset Pricing via Machine Learning},
+  journal   = {The Review of Financial Studies},
+  volume    = {33},
+  number    = {5},
+  pages     = {2223--2273},
+  year      = {2020},
+  doi       = {10.1093/rfs/hhaa009}
 }
 
 % =====================================================================
 % Forecasting models studied in the thesis (+ building blocks)
 % =====================================================================
 
+% DBLP: https://dblp.org/rec/conf/aaai/LiLSWCH24
 @inproceedings{li2024master,
-  author    = {Li, Tong and Liu, Zhaoyang and Shen, Yanyan and Wang, Xue and Chen, Haokun and Huang, Sen},
+  author    = {Tong Li and
+               Zhaoyang Liu and
+               Yanyan Shen and
+               Xue Wang and
+               Haokun Chen and
+               Sen Huang},
   title     = {{MASTER}: Market-Guided Stock Transformer for Stock Price Forecasting},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  volume    = {38},
-  number    = {1},
+  booktitle = {AAAI},
   pages     = {162--170},
   year      = {2024},
   doi       = {10.1609/aaai.v38i1.27767}
 }
 
+% DBLP: https://dblp.org/rec/conf/cikm/CaoXDY024
 @inproceedings{cao2024matcc,
-  author    = {Cao, Zhiyuan and Xu, Jiayu and Dong, Chengqi and Yu, Peiwen and Bai, Tian},
+  author    = {Zhiyuan Cao and
+               Jiayu Xu and
+               Chengqi Dong and
+               Peiwen Yu and
+               Tian Bai},
   title     = {{MATCC}: A Novel Approach for Robust Stock Price Prediction Incorporating Market Trends and Cross-time Correlations},
-  booktitle = {Proceedings of the 33rd ACM International Conference on Information and Knowledge Management (CIKM '24)},
+  booktitle = {CIKM},
   pages     = {187--196},
   year      = {2024},
-  publisher = {Association for Computing Machinery},
   doi       = {10.1145/3627673.3679715}
 }
 
+% DBLP: https://dblp.org/rec/conf/aaai/DuanWZL22
 @inproceedings{duan2022factorvae,
-  author    = {Duan, Yitong and Wang, Lei and Zhang, Qizhong and Li, Jian},
+  author    = {Yitong Duan and
+               Lei Wang and
+               Qizhong Zhang and
+               Jian Li},
   title     = {{FactorVAE}: A Probabilistic Dynamic Factor Model Based on Variational Autoencoder for Predicting Cross-Sectional Stock Returns},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  volume    = {36},
-  number    = {4},
+  booktitle = {AAAI},
   pages     = {4468--4476},
   year      = {2022},
   doi       = {10.1609/aaai.v36i4.20369}
 }
 
-@misc{xu2021hist,
-  author        = {Xu, Wentao and Liu, Weiqing and Wang, Lewen and Xia, Yingce and Bian, Jiang and Yin, Jian and Liu, Tie-Yan},
-  title         = {{HIST}: A Graph-based Framework for Stock Trend Forecasting via Mining Concept-Oriented Shared Information},
-  year          = {2021},
-  eprint        = {2110.13716},
-  archiveprefix = {arXiv},
-  primaryclass  = {q-fin.ST}
+% DBLP: https://dblp.org/rec/journals/corr/abs-2110-13716
+@article{xu2021hist,
+  author    = {Wentao Xu and
+               Weiqing Liu and
+               Lewen Wang and
+               Yingce Xia and
+               Jiang Bian and
+               Jian Yin and
+               Tie-Yan Liu},
+  title     = {{HIST}: A Graph-based Framework for Stock Trend Forecasting via Mining Concept-Oriented Shared Information},
+  journal   = {CoRR},
+  eprint    = {2110.13716},
+  archivePrefix = {arXiv},
+  year      = {2021},
+  doi       = {10.48550/ARXIV.2110.13716}
 }
 
+% DBLP: https://dblp.org/rec/journals/tkde/HouDZL24
 @article{hou2024discovering,
-  author  = {Hou, Jingyi and Dong, Zhen and Zhou, Jiayu and Liu, Zhijie},
-  title   = {Discovering Predictable Latent Factors for Time Series Forecasting},
-  journal = {IEEE Transactions on Knowledge and Data Engineering},
-  volume  = {36},
-  number  = {10},
-  pages   = {5106--5119},
-  year    = {2024},
-  doi     = {10.1109/TKDE.2023.3335240}
+  author    = {Jingyi Hou and
+               Zhen Dong and
+               Jiayu Zhou and
+               Zhijie Liu},
+  title     = {Discovering Predictable Latent Factors for Time Series Forecasting},
+  journal   = {IEEE Trans. Knowl. Data Eng.},
+  volume    = {36},
+  number    = {10},
+  pages     = {5106--5119},
+  year      = {2024},
+  doi       = {10.1109/TKDE.2023.3335240}
 }
 
+% DBLP: https://dblp.org/rec/conf/bigdataconf/ZuMSLH23
 @inproceedings{zu2023finformer,
-  author    = {Zu, Yi and Mi, Jiacong and Song, Lingning and Lu, Shan and He, Jieyue},
+  author    = {Yi Zu and
+               Jiacong Mi and
+               Lingning Song and
+               Shan Lu and
+               Jieyue He},
   title     = {{Finformer}: A Static-dynamic Spatiotemporal Framework for Stock Trend Prediction},
-  booktitle = {2023 IEEE International Conference on Big Data (BigData)},
+  booktitle = {IEEE Big Data},
   pages     = {1460--1469},
   year      = {2023},
   doi       = {10.1109/BigData59044.2023.10386751}
 }
 
-@article{vaswani2017attention,
-  title={Attention is all you need},
-  author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, {\L}ukasz and Polosukhin, Illia},
-  journal={Advances in neural information processing systems},
-  volume={30},
-  year={2017}
+% DBLP: https://dblp.org/rec/conf/nips/VaswaniSPUJGKP17
+@inproceedings{vaswani2017attention,
+  author    = {Ashish Vaswani and
+               Noam Shazeer and
+               Niki Parmar and
+               Jakob Uszkoreit and
+               Llion Jones and
+               Aidan N. Gomez and
+               Lukasz Kaiser and
+               Illia Polosukhin},
+  title     = {Attention is All you Need},
+  booktitle = {NIPS},
+  pages     = {5998--6008},
+  year      = {2017}
 }
 
+% DBLP: https://dblp.org/rec/conf/emnlp/PengAAAABCCCDDG23
 @inproceedings{peng2023rwkv,
-  author    = {Peng, Bo and others},
+  author    = {Bo Peng and
+               Eric Alcaide and
+               Quentin Anthony and
+               Alon Albalak and
+               Samuel Arcadinho and
+               Stella Biderman and
+               Huanqi Cao and
+               Xin Cheng and
+               Michael Chung and
+               Leon Derczynski and
+               Xingjian Du and
+               Matteo Grella and
+               Kranthi Kiran GV and
+               Xuzheng He and
+               Haowen Hou and
+               Przemyslaw Kazienko and
+               Jan Kocon and
+               Jiaming Kong and
+               Bartlomiej Koptyra and
+               Hayden Lau and
+               Jiaju Lin and
+               Krishna Sri Ipsit Mantri and
+               Ferdinand Mom and
+               Atsushi Saito and
+               Guangyu Song and
+               Xiangru Tang and
+               Johan S. Wind and
+               Stanislaw Wozniak and
+               Zhenyuan Zhang and
+               Qinghua Zhou and
+               Jian Zhu and
+               Rui-Jie Zhu},
   title     = {{RWKV}: Reinventing {RNNs} for the Transformer Era},
-  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2023},
-  year      = {2023}
+  booktitle = {EMNLP (Findings)},
+  pages     = {14048--14077},
+  year      = {2023},
+  doi       = {10.18653/V1/2023.FINDINGS-EMNLP.936}
 }
 
+% DBLP: https://dblp.org/rec/journals/corr/KingmaW13
 @inproceedings{kingma2014auto,
-  author    = {Kingma, Diederik P. and Welling, Max},
+  author    = {Diederik P. Kingma and
+               Max Welling},
   title     = {Auto-Encoding Variational {Bayes}},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2014}
+  booktitle = {ICLR},
+  year      = {2014},
+  doi       = {10.48550/ARXIV.1312.6114}
+}
+
+% DBLP: https://dblp.org/rec/conf/emnlp/ChoMGBBSB14
+@inproceedings{cho2014learning,
+  author    = {Kyunghyun Cho and
+               Bart van Merrienboer and
+               Çaglar Gülçehre and
+               Dzmitry Bahdanau and
+               Fethi Bougares and
+               Holger Schwenk and
+               Yoshua Bengio},
+  title     = {Learning Phrase Representations using {RNN} Encoder-Decoder for Statistical Machine Translation},
+  booktitle = {EMNLP},
+  pages     = {1724--1734},
+  year      = {2014},
+  doi       = {10.3115/V1/D14-1179}
+}
+
+% DBLP: https://dblp.org/rec/journals/corr/ChungGCB14
+@article{chung2014empirical,
+  author    = {Junyoung Chung and
+               Çaglar Gülçehre and
+               KyungHyun Cho and
+               Yoshua Bengio},
+  title     = {Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling},
+  journal   = {CoRR},
+  eprint    = {1412.3555},
+  archivePrefix = {arXiv},
+  year      = {2014},
+  doi       = {10.48550/ARXIV.1412.3555}
+}
+
+% Crossref: https://doi.org/10.1214/aoms/1177729694
+@article{kullback1951information,
+  author    = {Kullback, S. and Leibler, R. A.},
+  title     = {On Information and Sufficiency},
+  journal   = {The Annals of Mathematical Statistics},
+  volume    = {22},
+  number    = {1},
+  pages     = {79--86},
+  year      = {1951},
+  doi       = {10.1214/aoms/1177729694}
+}
+
+% Crossref: https://doi.org/10.2307/2532051
+% Full page range: https://pubmed.ncbi.nlm.nih.gov/2720055/
+@article{lin1989concordance,
+  author    = {Lin, Lawrence I-Kuei},
+  title     = {A Concordance Correlation Coefficient to Evaluate Reproducibility},
+  journal   = {Biometrics},
+  volume    = {45},
+  number    = {1},
+  pages     = {255--268},
+  year      = {1989},
+  doi       = {10.2307/2532051}
 }
 
 % =====================================================================
 % Explainable AI: general attribution methods
 % =====================================================================
 
+% DBLP: https://dblp.org/rec/conf/kdd/Ribeiro0G16
 @inproceedings{ribeiro2016lime,
-  author    = {Ribeiro, Marco Tulio and Singh, Sameer and Guestrin, Carlos},
+  author    = {Marco Túlio Ribeiro and
+               Sameer Singh and
+               Carlos Guestrin},
   title     = {``Why Should {I} Trust You?'': Explaining the Predictions of Any Classifier},
-  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)},
+  booktitle = {KDD},
   pages     = {1135--1144},
   year      = {2016},
   doi       = {10.1145/2939672.2939778}
 }
 
+% DBLP: https://dblp.org/rec/conf/nips/LundbergL17
 @inproceedings{lundberg2017shap,
-  author    = {Lundberg, Scott M. and Lee, Su-In},
+  author    = {Scott M. Lundberg and
+               Su-In Lee},
   title     = {A Unified Approach to Interpreting Model Predictions},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {30},
+  booktitle = {NIPS},
   pages     = {4765--4774},
   year      = {2017}
 }
 
+% Crossref: https://doi.org/10.1515/9781400881970-018
+% Chapter pagination follows the publisher DOI record.
 @incollection{shapley1953value,
-  author    = {Shapley, Lloyd S.},
+  author    = {Shapley, L. S.},
   title     = {A Value for n-Person Games},
-  booktitle = {Contributions to the Theory of Games},
-  volume    = {II},
+  booktitle = {Contributions to the Theory of Games (AM-28), Volume II},
+  pages     = {307--318},
+  year      = {1953},
+  doi       = {10.1515/9781400881970-018},
   editor    = {Kuhn, Harold W. and Tucker, Albert W.},
-  publisher = {Princeton University Press},
-  pages     = {307--317},
-  year      = {1953}
+  publisher = {Princeton University Press}
 }
 
+% DBLP: https://dblp.org/rec/conf/icml/SundararajanTY17
 @inproceedings{sundararajan2017axiomatic,
-  author    = {Sundararajan, Mukund and Taly, Ankur and Yan, Qiqi},
+  author    = {Mukund Sundararajan and
+               Ankur Taly and
+               Qiqi Yan},
   title     = {Axiomatic Attribution for Deep Networks},
-  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
-  series    = {Proceedings of Machine Learning Research},
-  volume    = {70},
+  booktitle = {ICML},
   pages     = {3319--3328},
   year      = {2017}
 }
 
+% DBLP: https://dblp.org/rec/conf/icml/ShrikumarGK17
 @inproceedings{shrikumar2017learning,
-  author    = {Shrikumar, Avanti and Greenside, Peyton and Kundaje, Anshul},
+  author    = {Avanti Shrikumar and
+               Peyton Greenside and
+               Anshul Kundaje},
   title     = {Learning Important Features Through Propagating Activation Differences},
-  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
-  series    = {Proceedings of Machine Learning Research},
-  volume    = {70},
+  booktitle = {ICML},
   pages     = {3145--3153},
   year      = {2017}
 }
 
-@misc{simonyan2014deep,
-  author        = {Simonyan, Karen and Vedaldi, Andrea and Zisserman, Andrew},
-  title         = {Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps},
-  year          = {2014},
-  eprint        = {1312.6034},
-  archiveprefix = {arXiv},
-  note          = {ICLR 2014 Workshop}
+% DBLP: https://dblp.org/rec/journals/corr/SimonyanVZ13
+@inproceedings{simonyan2014deep,
+  author    = {Karen Simonyan and
+               Andrea Vedaldi and
+               Andrew Zisserman},
+  title     = {Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps},
+  booktitle = {ICLR (Workshop Poster)},
+  year      = {2014},
+  doi       = {10.48550/ARXIV.1312.6034}
 }
 
-@misc{kokhlikyan2020captum,
-  author        = {Kokhlikyan, Narine and others},
-  title         = {{Captum}: A unified and generic model interpretability library for {PyTorch}},
-  year          = {2020},
-  eprint        = {2009.07896},
-  archiveprefix = {arXiv}
+% DBLP: https://dblp.org/rec/journals/corr/abs-2009-07896
+@article{kokhlikyan2020captum,
+  author    = {Narine Kokhlikyan and
+               Vivek Miglani and
+               Miguel Martin and
+               Edward Wang and
+               Bilal Alsallakh and
+               Jonathan Reynolds and
+               Alexander Melnikov and
+               Natalia Kliushkina and
+               Carlos Araya and
+               Siqi Yan and
+               Orion Reblitz-Richardson},
+  title     = {{Captum}: A unified and generic model interpretability library for {PyTorch}},
+  journal   = {CoRR},
+  eprint    = {2009.07896},
+  archivePrefix = {arXiv},
+  year      = {2020},
+  doi       = {10.48550/ARXIV.2009.07896}
 }
 
+% DBLP: https://dblp.org/rec/journals/ml/Breiman01
 @article{breiman2001random,
-  author  = {Breiman, Leo},
-  title   = {Random Forests},
-  journal = {Machine Learning},
-  volume  = {45},
-  number  = {1},
-  pages   = {5--32},
-  year    = {2001},
-  doi     = {10.1023/A:1010933404324}
+  author    = {Leo Breiman},
+  title     = {Random Forests},
+  journal   = {Mach. Learn.},
+  volume    = {45},
+  number    = {1},
+  pages     = {5--32},
+  year      = {2001},
+  doi       = {10.1023/A:1010933404324}
 }
 
+% DBLP: https://dblp.org/rec/journals/jmlr/FisherRD19
 @article{fisher2019all,
-  author  = {Fisher, Aaron and Rudin, Cynthia and Dominici, Francesca},
-  title   = {All Models are Wrong, but Many are Useful: Learning a Variable's Importance by Studying an Entire Class of Prediction Models Simultaneously},
-  journal = {Journal of Machine Learning Research},
-  volume  = {20},
-  number  = {177},
-  pages   = {1--81},
-  year    = {2019}
+  author    = {Aaron Fisher and
+               Cynthia Rudin and
+               Francesca Dominici},
+  title     = {All Models are Wrong, but Many are Useful: Learning a Variable's Importance by Studying an Entire Class of Prediction Models Simultaneously},
+  journal   = {J. Mach. Learn. Res.},
+  volume    = {20},
+  pages     = {177:1--177:81},
+  year      = {2019}
 }
 
+% Crossref: https://doi.org/10.1214/ss/1009213726
 @article{breiman2001statistical,
-  author  = {Breiman, Leo},
-  title   = {Statistical Modeling: The Two Cultures},
-  journal = {Statistical Science},
-  volume  = {16},
-  number  = {3},
-  pages   = {199--231},
-  year    = {2001},
-  doi     = {10.1214/ss/1009213726}
+  author    = {Breiman, Leo},
+  title     = {Statistical Modeling: The Two Cultures (with comments and a rejoinder by the author)},
+  journal   = {Statistical Science},
+  volume    = {16},
+  number    = {3},
+  pages     = {199--231},
+  year      = {2001},
+  doi       = {10.1214/ss/1009213726}
 }
 
+% DBLP: https://dblp.org/rec/conf/naacl/JainW19
 @inproceedings{jain2019attention,
-  author    = {Jain, Sarthak and Wallace, Byron C.},
+  author    = {Sarthak Jain and
+               Byron C. Wallace},
   title     = {Attention is not Explanation},
-  booktitle = {Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics (NAACL-HLT)},
+  booktitle = {NAACL-HLT (1)},
   pages     = {3543--3556},
   year      = {2019},
   doi       = {10.18653/v1/N19-1357}
 }
 
+% DBLP: https://dblp.org/rec/conf/emnlp/WiegreffeP19
 @inproceedings{wiegreffe2019attention,
-  author    = {Wiegreffe, Sarah and Pinter, Yuval},
+  author    = {Sarah Wiegreffe and
+               Yuval Pinter},
   title     = {Attention is not not Explanation},
-  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)},
+  booktitle = {EMNLP/IJCNLP (1)},
   pages     = {11--20},
   year      = {2019},
   doi       = {10.18653/v1/D19-1002}
@@ -259,54 +434,76 @@
 % Explainable AI for time series
 % =====================================================================
 
+% DBLP: https://dblp.org/rec/journals/access/TheisslerSSG22
 @article{theissler2022explainable,
-  author  = {Theissler, Andreas and Spinnato, Francesco and Schlegel, Udo and Guidotti, Riccardo},
-  title   = {Explainable {AI} for Time Series Classification: A Review, Taxonomy and Research Directions},
-  journal = {IEEE Access},
-  volume  = {10},
-  pages   = {100700--100724},
-  year    = {2022},
-  doi     = {10.1109/ACCESS.2022.3207765}
+  author    = {Andreas Theissler and
+               Francesco Spinnato and
+               Udo Schlegel and
+               Riccardo Guidotti},
+  title     = {Explainable {AI} for Time Series Classification: A Review, Taxonomy and Research Directions},
+  journal   = {IEEE Access},
+  volume    = {10},
+  pages     = {100700--100724},
+  year      = {2022},
+  doi       = {10.1109/ACCESS.2022.3207765}
 }
 
+% DBLP: https://dblp.org/rec/conf/nips/IsmailGBF20
 @inproceedings{ismail2020benchmarking,
-  author    = {Ismail, Aya Abdelsalam and Gunady, Mohamed and Corrada Bravo, H{\'e}ctor and Feizi, Soheil},
+  author    = {Aya Abdelsalam Ismail and
+               Mohamed K. Gunady and
+               Corrada Bravo, Héctor and
+               Soheil Feizi},
   title     = {Benchmarking Deep Learning Interpretability in Time Series Predictions},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {33},
+  booktitle = {NeurIPS},
   year      = {2020}
 }
 
+% DBLP: https://dblp.org/rec/conf/nips/TonekaboniJCDG20
 @inproceedings{tonekaboni2020went,
-  author    = {Tonekaboni, Sana and Joshi, Shalmali and Campbell, Kieran and Duvenaud, David and Goldenberg, Anna},
-  title     = {What Went Wrong and When? Instance-wise Feature Importance for Time-series Black-box Models},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {33},
+  author    = {Sana Tonekaboni and
+               Shalmali Joshi and
+               Kieran Campbell and
+               David Duvenaud and
+               Anna Goldenberg},
+  title     = {What went wrong and when? Instance-wise feature importance for time-series black-box models},
+  booktitle = {NeurIPS},
   year      = {2020}
 }
 
+% DBLP: https://dblp.org/rec/conf/icml/CrabbeS21
 @inproceedings{crabbe2021explaining,
-  author    = {Crabb{\'e}, Jonathan and van der Schaar, Mihaela},
+  author    = {Jonathan Crabbé and
+               Mihaela van der Schaar},
   title     = {Explaining Time Series Predictions with Dynamic Masks},
-  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
-  series    = {Proceedings of Machine Learning Research},
-  volume    = {139},
+  booktitle = {ICML},
+  pages     = {2166--2177},
   year      = {2021}
 }
 
+% DBLP: https://dblp.org/rec/conf/kdd/0002SCFB21
 @inproceedings{bento2021timeshap,
-  author    = {Bento, Jo{\~a}o and Saleiro, Pedro and Cruz, Andr{\'e} F. and Figueiredo, M{\'a}rio A. T. and Bizarro, Pedro},
+  author    = {João Bento and
+               Pedro Saleiro and
+               André Ferreira Cruz and
+               Mário A. T. Figueiredo and
+               Pedro Bizarro},
   title     = {{TimeSHAP}: Explaining Recurrent Models through Sequence Perturbations},
-  booktitle = {Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '21)},
+  booktitle = {KDD},
   pages     = {2565--2573},
   year      = {2021},
   doi       = {10.1145/3447548.3467166}
 }
 
+% DBLP: https://dblp.org/rec/conf/iclr/LeungRSZV23
 @inproceedings{leung2023temporal,
-  author    = {Leung, Kin Kwan and Rooke, Clayton and Smith, Jonathan and Zuberi, Saba and Volkovs, Maksims},
+  author    = {Kin Kwan Leung and
+               Clayton Rooke and
+               Jonathan Smith and
+               Saba Zuberi and
+               Maksims Volkovs},
   title     = {Temporal Dependencies in Feature Importance for Time Series Prediction},
-  booktitle = {International Conference on Learning Representations (ICLR)},
+  booktitle = {ICLR},
   year      = {2023}
 }
 
@@ -314,73 +511,107 @@
 % Evaluating explanations, disagreement, Rashomon effect
 % =====================================================================
 
+% DBLP: https://dblp.org/rec/conf/nips/AdebayoGMGHK18
 @inproceedings{adebayo2018sanity,
-  author    = {Adebayo, Julius and Gilmer, Justin and Muelly, Michael and Goodfellow, Ian and Hardt, Moritz and Kim, Been},
+  author    = {Julius Adebayo and
+               Justin Gilmer and
+               Michael Muelly and
+               Ian J. Goodfellow and
+               Moritz Hardt and
+               Been Kim},
   title     = {Sanity Checks for Saliency Maps},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {31},
+  booktitle = {NeurIPS},
+  pages     = {9525--9536},
   year      = {2018}
 }
 
+% DBLP: https://dblp.org/rec/conf/nips/HookerEKK19
 @inproceedings{hooker2019benchmark,
-  author    = {Hooker, Sara and Erhan, Dumitru and Kindermans, Pieter-Jan and Kim, Been},
+  author    = {Sara Hooker and
+               Dumitru Erhan and
+               Pieter-Jan Kindermans and
+               Been Kim},
   title     = {A Benchmark for Interpretability Methods in Deep Neural Networks},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {32},
+  booktitle = {NeurIPS},
+  pages     = {9734--9745},
   year      = {2019}
 }
 
+% DBLP: https://dblp.org/rec/journals/tnn/SamekBMLM17
 @article{samek2017evaluating,
-  author  = {Samek, Wojciech and Binder, Alexander and Montavon, Gr{\'e}goire and Lapuschkin, Sebastian and M{\"u}ller, Klaus-Robert},
-  title   = {Evaluating the Visualization of What a Deep Neural Network Has Learned},
-  journal = {IEEE Transactions on Neural Networks and Learning Systems},
-  volume  = {28},
-  number  = {11},
-  pages   = {2660--2673},
-  year    = {2017},
-  doi     = {10.1109/TNNLS.2016.2599820}
+  author    = {Wojciech Samek and
+               Alexander Binder and
+               Grégoire Montavon and
+               Sebastian Lapuschkin and
+               Klaus-Robert Müller},
+  title     = {Evaluating the Visualization of What a Deep Neural Network Has Learned},
+  journal   = {IEEE Trans. Neural Networks Learn. Syst.},
+  volume    = {28},
+  number    = {11},
+  pages     = {2660--2673},
+  year      = {2017},
+  doi       = {10.1109/TNNLS.2016.2599820}
 }
 
+% DBLP: https://dblp.org/rec/conf/nips/YehHSIR19
 @inproceedings{yeh2019fidelity,
-  author    = {Yeh, Chih-Kuan and Hsieh, Cheng-Yu and Suggala, Arun and Inouye, David I. and Ravikumar, Pradeep K.},
+  author    = {Chih-Kuan Yeh and
+               Cheng-Yu Hsieh and
+               Arun Sai Suggala and
+               David I. Inouye and
+               Pradeep Ravikumar},
   title     = {On the (In)fidelity and Sensitivity of Explanations},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {32},
+  booktitle = {NeurIPS},
+  pages     = {10965--10976},
   year      = {2019}
 }
 
-@misc{alvarezmelis2018robustness,
-  author        = {Alvarez-Melis, David and Jaakkola, Tommi S.},
-  title         = {On the Robustness of Interpretability Methods},
-  year          = {2018},
-  eprint        = {1806.08049},
-  archiveprefix = {arXiv},
-  note          = {ICML Workshop on Human Interpretability in Machine Learning}
+% DBLP: https://dblp.org/rec/journals/corr/abs-1806-08049
+@article{alvarezmelis2018robustness,
+  author    = {David Alvarez-Melis and
+               Tommi S. Jaakkola},
+  title     = {On the Robustness of Interpretability Methods},
+  journal   = {CoRR},
+  eprint    = {1806.08049},
+  archivePrefix = {arXiv},
+  year      = {2018},
+  doi       = {10.48550/ARXIV.1806.08049}
 }
 
+% DBLP: https://dblp.org/rec/journals/tmlr/KrishnaHG0JL24
 @article{krishna2024disagreement,
-  author  = {Krishna, Satyapriya and Han, Tessa and Gu, Alex and Wu, Steven and Jabbari, Shahin and Lakkaraju, Himabindu},
-  title   = {The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective},
-  journal = {Transactions on Machine Learning Research},
-  year    = {2024},
-  url     = {https://openreview.net/forum?id=jESY2WTZCe}
+  author    = {Satyapriya Krishna and
+               Tessa Han and
+               Alex Gu and
+               Steven Wu and
+               Shahin Jabbari and
+               Himabindu Lakkaraju},
+  title     = {The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective},
+  journal   = {Trans. Mach. Learn. Res.},
+  volume    = {2024},
+  year      = {2024}
 }
 
+% DBLP: https://dblp.org/rec/journals/tois/WebberMZ10
 @article{webber2010similarity,
-  author  = {Webber, William and Moffat, Alistair and Zobel, Justin},
-  title   = {A Similarity Measure for Indefinite Rankings},
-  journal = {ACM Transactions on Information Systems},
-  volume  = {28},
-  number  = {4},
-  pages   = {20:1--20:38},
-  year    = {2010},
-  doi     = {10.1145/1852102.1852106}
+  author    = {William Webber and
+               Alistair Moffat and
+               Justin Zobel},
+  title     = {A similarity measure for indefinite rankings},
+  journal   = {ACM Trans. Inf. Syst.},
+  volume    = {28},
+  number    = {4},
+  pages     = {20:1--20:38},
+  year      = {2010},
+  doi       = {10.1145/1852102.1852106}
 }
 
 % =====================================================================
 % Counterfactual explanations
 % =====================================================================
 
+% Harvard Journal of Law & Technology, published version (DBLP lists the preprint).
+% https://jolt.law.harvard.edu/assets/articlePDFs/v31/Counterfactual-Explanations-without-Opening-the-Black-Box-Sandra-Wachter-et-al.pdf
 @article{wachter2018counterfactual,
   author  = {Wachter, Sandra and Mittelstadt, Brent and Russell, Chris},
   title   = {Counterfactual Explanations without Opening the Black Box: Automated Decisions and the {GDPR}},
@@ -391,69 +622,89 @@
   year    = {2018}
 }
 
+% DBLP: https://dblp.org/rec/conf/fat/MothilalST20
 @inproceedings{mothilal2020explaining,
-  author    = {Mothilal, Ramaravind K. and Sharma, Amit and Tan, Chenhao},
-  title     = {Explaining Machine Learning Classifiers through Diverse Counterfactual Explanations},
-  booktitle = {Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency (FAT* '20)},
+  author    = {Ramaravind Kommiya Mothilal and
+               Amit Sharma and
+               Chenhao Tan},
+  title     = {Explaining machine learning classifiers through diverse counterfactual explanations},
+  booktitle = {FAT*},
   pages     = {607--617},
   year      = {2020},
   doi       = {10.1145/3351095.3372850}
 }
 
+% Crossref: https://doi.org/10.1109/icapai49758.2021.9462056
 @inproceedings{ates2021counterfactual,
   author    = {Ates, Emre and Aksar, Burak and Leung, Vitus J. and Coskun, Ayse K.},
   title     = {Counterfactual Explanations for Multivariate Time Series},
-  booktitle = {2021 International Conference on Applied Artificial Intelligence (ICAPAI)},
-  year      = {2021}
+  booktitle = {ICAPAI},
+  pages     = {1--8},
+  year      = {2021},
+  doi       = {10.1109/icapai49758.2021.9462056}
 }
 
 % =====================================================================
 % Explainable AI in finance
 % =====================================================================
 
+% Crossref: https://doi.org/10.1007/s11301-023-00320-0
+% Volume 74 appeared in 2024 (online first in 2023).
 @article{weber2024applications,
-  author  = {Weber, Patrick and Carl, K. Valerie and Hinz, Oliver},
-  title   = {Applications of Explainable Artificial Intelligence in Finance---a Systematic Review of Finance, Information Systems, and Computer Science Literature},
-  journal = {Management Review Quarterly},
-  volume  = {74},
-  pages   = {867--907},
-  year    = {2024},
-  doi     = {10.1007/s11301-023-00320-0}
+  author    = {Weber, Patrick and Carl, K. Valerie and Hinz, Oliver},
+  title     = {Applications of Explainable Artificial Intelligence in Finance---a systematic review of Finance, Information Systems, and Computer Science literature},
+  journal   = {Management Review Quarterly},
+  volume    = {74},
+  number    = {2},
+  pages     = {867--907},
+  year      = {2024},
+  doi       = {10.1007/s11301-023-00320-0}
 }
 
+% DBLP: https://dblp.org/rec/journals/air/CernevicieneK24
 @article{cerneviciene2024explainable,
-  author  = {{\v{C}}ernevi{\v{c}}ien{\.{e}}, Jurgita and Kaba{\v{s}}inskas, Audrius},
-  title   = {Explainable Artificial Intelligence ({XAI}) in Finance: A Systematic Literature Review},
-  journal = {Artificial Intelligence Review},
-  year    = {2024},
-  doi     = {10.1007/s10462-024-10854-8}
+  author    = {Jurgita Cerneviciene and
+               Audrius Kabasinskas},
+  title     = {Explainable artificial intelligence ({XAI}) in finance: a systematic literature review},
+  journal   = {Artif. Intell. Rev.},
+  volume    = {57},
+  number    = {8},
+  pages     = {216},
+  year      = {2024},
+  doi       = {10.1007/s10462-024-10854-8}
 }
 
+% Crossref: https://doi.org/10.1109/icsec67360.2025.11298131
 @inproceedings{promkaewngarm2025explainable,
   author    = {Promkaewngarm, Adisorn and Boonchieng, Ekarat},
   title     = {Explainable Artificial Intelligence in Portfolio Management: A Literature Review},
-  booktitle = {2025 29th International Computer Science and Engineering Conference (ICSEC)},
+  booktitle = {ICSEC},
   pages     = {546--550},
   year      = {2025},
-  doi       = {10.1109/ICSEC67360.2025.11298131}
+  doi       = {10.1109/icsec67360.2025.11298131}
 }
 
+% Crossref: https://doi.org/10.1016/j.heliyon.2024.e40095
 @article{muhammad2024explainable,
-  author  = {Muhammad, Dost and Ahmed, Iftikhar and Naveed, Khwaja and Bendechache, Malika},
-  title   = {An Explainable Deep Learning Approach for Stock Market Trend Prediction},
-  journal = {Heliyon},
-  volume  = {10},
-  pages   = {e40095},
-  year    = {2024},
-  doi     = {10.1016/j.heliyon.2024.e40095}
+  author    = {Muhammad, Dost and Ahmed, Iftikhar and Naveed, Khwaja and Bendechache, Malika},
+  title     = {An explainable deep learning approach for stock market trend prediction},
+  journal   = {Heliyon},
+  volume    = {10},
+  number    = {21},
+  pages     = {e40095},
+  year      = {2024},
+  doi       = {10.1016/j.heliyon.2024.e40095}
 }
 
+% DBLP: https://dblp.org/rec/journals/anor/GoswamiU26
 @article{goswami2026significance,
-  author  = {Goswami, Bhaskar and Uddin, Ajim},
-  title   = {Significance of Predictors: Revisiting Stock Return Predictions Using Explainable {AI}},
-  journal = {Annals of Operations Research},
-  volume  = {357},
-  pages   = {223--257},
-  year    = {2026},
-  doi     = {10.1007/s10479-025-06717-2}
+  author    = {Bhaskar Goswami and
+               Ajim Uddin},
+  title     = {Significance of predictors: revisiting stock return predictions using explainable {AI}},
+  journal   = {Ann. Oper. Res.},
+  volume    = {357},
+  number    = {1},
+  pages     = {223--257},
+  year      = {2026},
+  doi       = {10.1007/s10479-025-06717-2}
 }

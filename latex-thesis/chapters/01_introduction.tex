@@ -1,7 +1,8 @@
 % ---------------------------------------------------------------------------
 % Chapter 1 - Introduction (target: 2 pages)
 % Rewritten 2026-12-07 to the required length from the draft of 2026-10-27/11-05 (git history).
-% The detailed approach moved to Chapter 3 (Design); the short answers to the RQs are in Chapter 6.
+% Revised 2026-12-16 after the supervisor's notes (research questions split into six, structure in the text).
+% The detailed approach is in Chapter 3 (Design); the RQs are answered in Chapter 5 and summarised in Chapter 6.
 % ---------------------------------------------------------------------------
 
 \chapter{Introduction}
@@ -10,38 +11,35 @@
 \section{Motivation}
 \label{sec:intro_motivation}
 
-Deep learning models for stock forecasting have grown steadily more complex. Recent architectures combine recurrent or Transformer encoders over the history of each stock with attention across stocks, latent factor models and graphs of predefined relations, and they are trained on hundreds of engineered features. Their results are usually reported as small improvements of ranking metrics on a given market and period. Yet the signal they try to extract is weak: in the data of this thesis the share of stocks whose five-day return is positive lies between 48\% and 59\%, so predicting that a stock will rise is barely better than a coin toss.
+Deep learning models for stock forecasting have grown steadily more complex. The architectures proposed between 2021 and 2024 combine recurrent or Transformer encoders over the history of each stock with attention across stocks, latent factor models and graphs of predefined relations, and they are trained on hundreds of engineered features. Their results are usually reported as small improvements of ranking metrics on a given market and period. The signal the models try to extract is weak. In the data of this thesis the share of stocks whose five-day return is positive lies between 48\% and 59\%, which describes the distribution of the signs of the returns rather than what can be predicted. The ability of the models to rank the stocks is better measured by the RankIC, the Spearman rank correlation between the predicted scores and the realised returns across the stocks of a day, and it is small: at the nominal five-day horizon, the mean RankIC of each of the six models studied here lies between $-0.008$ and $+0.008$.
 
-The weakness of the signal has two consequences. The first concerns \emph{allocation}. Forecasts are used to rank stocks, and a long-only top-$k$ portfolio holds the $k$ stocks with the highest predicted return. When the predictions carry little information, the composition of the portfolio depends on small differences between scores: two training runs of the same model that differ only in the random seed share between 4\% and 49\% of the stocks they hold, often not much more than two different architectures. The second concerns \emph{trust}. If a model's decisions change with its random initialisation, it is not clear what the model has learned, nor whether two models with similar scores rely on the same information.
+The weakness of the signal has two consequences. The first concerns \emph{allocation}. Forecasts are used to rank stocks, and a long-only top-$k$ portfolio holds the $k$ stocks with the highest predicted return. When the predictions carry little information, the composition of the portfolio depends on small differences between scores. Across models and investment universes, the mean Jaccard similarity $|A \cap B| / |A \cup B|$ between the portfolios $A$ and $B$ built from two seeds of the same model ranges from 4\% to 49\%, often not much more than between two different models. The second concerns \emph{trust}. If a model's decisions change with its random initialisation, it is not clear what the model has learned, nor whether two models with similar scores rely on the same information. One reading of this instability is that the data carry too weak a signal for any model to fit it in a stable way; another is that it comes from the modelling choices, the architectures and the way they are trained. The thesis collects evidence on both readings, which it interprets rather than tests as competing causes.
 
-Explainable artificial intelligence (XAI) offers tools to answer these questions. Feature attribution methods such as SHAP, LIME and Integrated Gradients estimate how much each input contributes to a prediction. In finance they are mostly applied to one model at a time, and the reliability of the resulting explanations is rarely checked. This thesis applies them systematically to six recent architectures trained on identical data with an identical protocol, taken from the FinBench benchmark~\cite{pederzoli2026finbench}, so that their explanations can be compared with each other and related to the decisions of the portfolios built from their predictions.
+Explainable artificial intelligence (XAI) offers tools to answer these questions. Feature attribution methods such as SHAP, LIME and Integrated Gradients estimate how much each input contributes to a prediction. In finance they are mostly applied to one model at a time, and the reliability of the resulting explanations is rarely checked. This thesis applies them systematically to six models trained on the same data with the protocol of FinBench~\cite{pederzoli2026finbench}, so that their explanations can be compared with each other and related to the decisions of the portfolios built from their predictions. The implementation is available at \url{https://github.com/Villani-Luca/master-thesis}.
 
 \section{Research Questions}
 \label{sec:intro_questions}
 
-The central question of the thesis is whether the instability of stock forecasting models, and of the portfolios built on them, comes from the \textbf{data} or from the \textbf{model design}. It is broken down into five research questions:
-\begin{enumerate}[label=\textbf{RQ\arabic*}, leftmargin=*, noitemsep]
-    \item \label{rq:features} Which input features drive the predictions of each model, at the level of individual features, of feature families and of time horizons?
-    \item \label{rq:agreement} Do different architectures trained on the same data rely on the same features, and are their explanations stable across random seeds?
-    \item \label{rq:diagnosis} Is the instability data-driven, shared by all models because the inputs carry a weak and changing signal, or model-driven, due to architectures that reach similar accuracy through different internal logic?
-    \item \label{rq:periods} How do predictive performance and feature importance change across periods and market regimes, in particular in the high-volatility years 2020 and 2022?
-    \item \label{rq:allocation} How do attributions translate into allocation decisions, and how fragile is the composition of a top-$k$ portfolio with respect to small changes in the predictions?
+The thesis is organised around six research questions:
+\begin{enumerate}[label=\textbf{RQ\arabic*}, ref=RQ\arabic*, leftmargin=*, noitemsep]
+    \item \label{rq:features} Which input features contribute most to the predictions of each model?
+    \item \label{rq:agreement} Do different architectures trained on the same data rely on the same features?
+    \item \label{rq:diagnosis} To what extent does attribution instability vary across forecasting models?
+    \item \label{rq:periods} How stable are feature attributions across market regimes?
+    \item \label{rq:allocation} Which input features influence the selection of stocks in a top-$k$ portfolio?
+    \item \label{rq:fragility} How sensitive is portfolio composition to small changes in predicted scores?
 \end{enumerate}
+\ref{rq:diagnosis} is answered by comparing, for each model, the variability of its attributions across random seeds with the variability between models trained on the same data. For \ref{rq:periods}, the predictive performance of the models in the different regimes is reported as the context of the stability of their attributions.
 
 \section{Contributions}
 \label{sec:intro_contributions}
 
-The main contributions of this thesis are:
-\begin{enumerate}[noitemsep]
-    \item \textbf{A unified and verified framework} that wraps six heterogeneous stock-ranking models behind one interface and reproduces FinBench's training exactly.
-    \item \textbf{A systematic comparison of explanations} across architectures, seeds, periods and universes, based on attribution methods whose faithfulness is checked, and a decomposition of the variance of the attributions into the share due to each factor.
-    \item \textbf{A link between explanations and allocation}: the attribution of portfolio membership, the margins of held stocks from the top-$k$ boundary, and a measure of how many allocation decisions are within the reach of training randomness.
-    \item \textbf{Evidence on reproducibility}: training is bit-identical on the same GPU, except for one model with non-deterministic kernels, but across GPU models it differs as much as a change of seed.
+The main contributions of this thesis are the following.
+\begin{enumerate}
+    \item \textbf{A verified framework.} A single Python package, \texttt{xaifin}, builds the inputs of the six models, trains them, explains them and turns their predictions into portfolios with the same code for every model. An equivalence test against the code of FinBench~\cite{pederzoli2026finbench} shows that it reproduces the reference training: the initial weights are identical and the test predictions agree within $2 \cdot 10^{-6}$.
+    \item \textbf{An evaluation of the reliability of the explanations.} Deletion experiments and a comparison with randomly initialised networks check whether the attributions move the predictions and depend on the learned weights, before the attributions are used.
+    \item \textbf{An analysis of the stability of the attributions.} The variance of the attribution shares of the feature families is decomposed into the contributions of models, seeds, test years, universes and horizons, separating the variability due to the seed from that due to the differences between models.
+    \item \textbf{A measure of portfolio fragility.} The thesis explains the margin of each stock from the top-$k$ boundary and measures the share of held positions that are closer to the boundary than the change another seed makes to their score, relating it to the observed difference between the portfolios of different seeds.
 \end{enumerate}
-% TODO: the interactive application (former Chapter 8) is not part of the required structure; mention it here
-% as a fifth contribution only if it gets an appendix.
 
-\section{Structure of the Thesis}
-\label{sec:intro_structure}
-
-The thesis first reviews the forecasting task, the six models and the explainability literature, and then explains how the study is designed. The experiments come next: the data, the training of 1242 models and its verification against FinBench, the portfolio backtest and the checks on the explanations. The results are then reported and discussed, and the last chapter answers the research questions and discusses limitations and future work.
+The thesis is organised in six chapters. After this introduction, Chapter~\ref{ch:background} defines the forecasting problem, describes the six models considered in the analysis and reviews the methods that explain such models and the ways to evaluate their explanations. Chapter~\ref{ch:design} presents the design of the study: how the models are selected, the \texttt{xaifin} framework, how the attributions are computed and aggregated, and how the stability of the portfolios is measured. Chapter~\ref{ch:experiments} describes the data, the training of the models and its verification against FinBench, the construction of the portfolios and the checks applied to the explanations before they are used. Chapter~\ref{ch:results} reports and discusses the results and answers the research questions. Chapter~\ref{ch:conclusions} draws the results together and discusses the limitations of the study and the directions for future work.

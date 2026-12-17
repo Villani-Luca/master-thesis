@@ -16,7 +16,7 @@ dblp blocks automated downloads, so the entries have to be replaced by hand. For
 Entries marked **not in dblp?** are in venues dblp may not index (economics, statistics, law journals). If the
 search finds nothing, keep the current entry and check it against the publisher's page (DOI).
 
-All 46 entries are cited in the text (checked 2026-12-07), so `\nocite{*}` was removed from `main.tex`: from now on
+All the entries are cited in the text (46 checked on 2026-12-07; 50 after the four entries added on 2026-12-16, listed at the end), so `\nocite{*}` was removed from `main.tex`: from now on
 an entry that is not cited does not appear in the bibliography.
 
 ## Forecasting, data and benchmark
@@ -79,3 +79,13 @@ an entry that is not cited does not appear in the bibliography.
 - [ ] `promkaewngarm2025explainable` (ICSEC 2025): [Explainable Artificial Intelligence in Portfolio Management: A Literature Review](https://dblp.org/search?q=Explainable%20Artificial%20Intelligence%20in%20Portfolio%20Management)
 - [ ] `muhammad2024explainable` (Heliyon, **not in dblp?**): [An Explainable Deep Learning Approach for Stock Market Trend Prediction](https://dblp.org/search?q=An%20Explainable%20Deep%20Learning%20Approach%20for%20Stock%20Market%20Trend%20Prediction)
 - [ ] `goswami2026significance` (Annals of Operations Research): [Significance of Predictors: Revisiting Stock Return Predictions Using Explainable AI](https://dblp.org/search?q=Significance%20of%20Predictors%3A%20Revisiting%20Stock%20Return%20Predictions)
+
+## Added on 2026-12-16 (not yet verified on dblp)
+
+These entries were written by hand from the publications and have **not** been checked against a dblp record. Replace them
+as above when you download the records manually.
+
+- [ ] `cho2014learning` (EMNLP 2014): [Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation](https://dblp.org/search?q=Learning%20Phrase%20Representations%20using%20RNN%20Encoder-Decoder%20for%20Statistical%20Machine%20Translation)
+- [ ] `chung2014empirical` (arXiv): [Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling](https://dblp.org/search?q=Empirical%20Evaluation%20of%20Gated%20Recurrent%20Neural%20Networks%20on%20Sequence%20Modeling)
+- [ ] `kullback1951information` (Annals of Mathematical Statistics, **not in dblp?**): [On Information and Sufficiency](https://dblp.org/search?q=On%20Information%20and%20Sufficiency%20Kullback)
+- [ ] `lin1989concordance` (Biometrics, **not in dblp?**): [A Concordance Correlation Coefficient to Evaluate Reproducibility](https://dblp.org/search?q=A%20Concordance%20Correlation%20Coefficient%20to%20Evaluate%20Reproducibility)

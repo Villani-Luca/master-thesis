@@ -170,6 +170,13 @@
   }
   .note textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
   .note .moved { color: var(--danger); font-size: 11.5px; margin-top: 4px; }
+  .note .files { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+  .note .files li { display: flex; align-items: center; gap: 4px; font-size: 12.5px; min-width: 0; }
+  .note .files a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--accent); text-decoration: none; }
+  .note .files a:hover { text-decoration: underline; }
+  .note .files small { color: var(--muted); flex: none; }
+  .note .files .icon { padding: 0 4px; font-size: 11px; }
+  .note.dropping { outline: 2px dashed var(--accent); outline-offset: -2px; }
 
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; z-index: 60; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.show { opacity: .92; }
@@ -189,22 +196,30 @@
   </div>
   <div class="grp">Pag. <input id="pageIn" type="text" inputmode="numeric"> / <span id="pageCount">—</span></div>
   <div class="grp"><button id="pinBtn" title="Clic su un punto della pagina per lasciare una nota (P)">Nota in un punto</button></div>
+  <div class="grp">
+    <button id="attachBtn" hidden title="Nuova nota con un file allegato (appunti, PDF, immagini…) da far leggere a Claude. Per allegarlo a una nota esistente usa 📎 sulla nota, o trascina il file sulla nota.">Allega file…</button>
+    <input type="file" id="attachIn" multiple hidden>
+  </div>
   <div class="spacer"></div>
   <div class="grp">
+    <button id="pageReload" class="primary" hidden title="Il lettore è stato modificato: ricarica la pagina (le note sono salvate)" onclick="location.reload()">Lettore aggiornato · ricarica pagina</button>
     <button id="reloadBtn" class="primary" hidden title="main.pdf è stato ricompilato">PDF aggiornato · ricarica</button>
     <span id="saveState"></span>
-    <button id="sendBtn" class="primary" hidden title="Avvisa la sessione di Claude collegata che ci sono note da applicare">Invia a Claude</button>
+    <select id="sendTo" hidden title="A quale agente inviare le note aperte: ognuno lavora solo gli invii indirizzati a lui">
+      <option value="claude">Claude</option><option value="codex">Codex</option>
+    </select>
+    <button id="sendBtn" class="primary" hidden title="Avvisa l'agente scelto che ci sono note da applicare">Invia a Claude</button>
     <div class="menu" id="expMenu">
       <button id="expBtn">Esporta ▾</button>
       <div>
         <button data-act="md">Scarica note (.md)</button>
         <button data-act="copy">Copia note come Markdown</button>
         <button data-act="json">Scarica backup (.json)</button>
-        <button data-act="import">Importa backup (.json)…</button>
+        <button data-act="import">Importa note (.md o .json)…</button>
         <button data-act="clearDone">Elimina note risolte</button>
       </div>
     </div>
-    <input type="file" id="importIn" accept="application/json,.json" hidden>
+    <input type="file" id="importIn" accept=".md,.markdown,.txt,.json,text/markdown,text/plain,application/json" hidden>
   </div>
 </header>
 
@@ -215,7 +230,8 @@
       <strong style="color:var(--ink);font-size:16px">Trascina qui il PDF della tesi</strong><br>oppure usa <em>Apri PDF…</em><br><br>
       Evidenzia una frase col mouse e scrivi il commento nel riquadro che compare (o premi <strong>N</strong>); per figure e tabelle usa <em>Nota in un punto</em>.<br>
       Le note restano salvate in questo browser, anche se chiudi la pagina.<br>
-      Alla fine scegli <em>Esporta → Scarica note (.md)</em> e invia il file.
+      Alla fine scegli <em>Esporta → Scarica note (.md)</em> e invia il file.<br>
+      Per caricare un .md esportato: <em>Esporta → Importa note (.md o .json)…</em>, oppure trascinalo qui. Le note entrano tra le <em>Aperte</em>.
     </div></div>
   </div>
   <aside>
@@ -269,6 +285,9 @@ const S = {
   server: false, pinMode: false, pdfMtime: null, curPage: 1,
   pending: null,     // passaggio evidenziato (o punto) in attesa del commento
   repliesSig: '',    // ultima versione di replies.json applicata
+  deleted: new Set(),  // note eliminate: non devono tornare da un'altra scheda
+  serverUpdated: '',   // "updated" di notes.json già unito a questa scheda
+  readerMtime: null,   // versione di reader.html caricata
 };
 
 /* ================= utilità ================= */
@@ -290,7 +309,7 @@ function cleanQuote(s) {
 /* ================= persistenza ================= */
 const lsKey = () => 'thesis-review:' + (S.name || 'main.pdf');
 function payload() {
-  return { version: 1, pdf: S.name, updated: new Date().toISOString(), notes: S.notes };
+  return { version: 1, pdf: S.name, updated: new Date().toISOString(), notes: S.notes, deleted: [...S.deleted].slice(-2000) };
 }
 let saveTimer = null;
 function save() {
@@ -301,20 +320,66 @@ function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(putNotes, 500);
 }
+/* più schede aperte: prima di scrivere unisco quello che le altre hanno salvato, invece di sovrascriverlo */
+function mergeRemote(remote) {
+  if (!remote || !Array.isArray(remote.notes)) return false;
+  let changed = false;
+  for (const id of remote.deleted || []) {
+    if (S.deleted.has(id)) continue;
+    S.deleted.add(id);
+    if (S.notes.some((n) => n.id === id)) { S.notes = S.notes.filter((n) => n.id !== id); changed = true; }
+  }
+  const byId = new Map(S.notes.map((n) => [n.id, n]));
+  for (const r of remote.notes) {
+    if (!r?.id || S.deleted.has(r.id)) continue;
+    const l = byId.get(r.id);
+    if (!l) { S.notes.push(r); changed = true; }
+    else if ((r.updated || r.created || '') > (l.updated || l.created || '')) { Object.assign(l, r); changed = true; }
+  }
+  if (changed) sortNotes();
+  return changed;
+}
+async function fetchRemote() {
+  const r = await fetch('/api/notes', { cache: 'no-store' });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+let putting = false;
+async function syncRemote() {          // ogni 4 s: porta qui le note salvate da altre schede
+  if (putting) return;
+  let remote; try { remote = await fetchRemote(); } catch { return; }
+  if (putting || !remote?.updated || remote.updated === S.serverUpdated) return;
+  S.serverUpdated = remote.updated;
+  if (mergeRemote(remote)) {
+    try { localStorage.setItem(lsKey(), JSON.stringify(payload())); } catch {}
+    drawMarks(); renderNotes();
+  }
+}
 async function putNotes() {
   clearTimeout(saveTimer);
+  putting = true;
   try {
+    let merged = false;
+    try { merged = mergeRemote(await fetchRemote()); } catch {}
+    const body = { ...payload(), markdown: toMarkdown(S.notes) };
     const r = await fetch('/api/notes', {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...payload(), markdown: toMarkdown(S.notes) }),
+      body: JSON.stringify(body),
     });
     if (!r.ok) throw new Error(r.status);
+    S.serverUpdated = body.updated;
+    if (merged) renderNotesSoft();
     setSaveState('Salvate in review/notes.json');
     return true;
   } catch (e) {
     setSaveState('Errore di salvataggio sul server (copia nel browser ok)', true);
     return false;
-  }
+  } finally { putting = false; }
+}
+/* ridisegna il pannello solo se non si sta scrivendo in una nota */
+function renderNotesSoft() {
+  if (document.activeElement?.closest?.('#notes')) return;
+  drawMarks(); renderNotes();
 }
 function setSaveState(text, warn = false) {
   const el = $('#saveState'); el.textContent = text; el.classList.toggle('warn', warn);
@@ -328,6 +393,8 @@ async function loadNotes() {
   }
   const src = (remote?.notes?.length ? remote : null) || local || { notes: [] };
   S.notes = Array.isArray(src.notes) ? src.notes : [];
+  for (const id of remote?.deleted || src.deleted || []) S.deleted.add(id);
+  if (remote?.updated) S.serverUpdated = remote.updated;
   sortNotes();
   if (S.server && !remote?.notes?.length && S.notes.length) save();  // porta sul disco le note già nel browser
   else setSaveState(S.server ? 'Salvate in review/notes.json' : 'Salvate nel browser');
@@ -366,6 +433,86 @@ async function openPdf(src, name, keepPos = false) {
   buildPages();
   renderNotes();
   if (keep) restorePos(keep);
+  locateQuotes();
+}
+
+/* ================= ritrovare nel PDF il testo citato (note importate dal .md) =================
+   Il .md esportato ha pagina e testo citato ma non la posizione: la ricostruisco cercando il testo
+   nella pagina indicata e in quelle vicine (il PDF può essere cambiato), e salvo i rettangoli nella nota. */
+const textCache = new Map(); let textGen = -1;
+const SKIP = /[\s\-\u00AD\u2010\u2011]/;   // spazi e trattini di a capo: ignorati nel confronto
+function matchKey(str) { let k = ''; for (const ch of str) if (!SKIP.test(ch)) k += ch.toLowerCase(); return k; }
+async function pageText(num) {
+  if (textGen !== S.gen) { textCache.clear(); textGen = S.gen; }
+  if (textCache.has(num)) return textCache.get(num);
+  const page = await S.pdf.getPage(num);
+  const vp = page.getViewport({ scale: 1 });
+  const items = (await page.getTextContent()).items.filter((it) => typeof it.str === 'string');
+  let key = ''; const map = [];
+  items.forEach((it, k) => {
+    for (let c = 0; c < it.str.length; c++) {
+      const ch = it.str[c];
+      if (SKIP.test(ch)) continue;
+      for (const u of ch.toLowerCase()) { key += u; map.push([k, c]); }
+    }
+  });
+  const t = { vp, items, key, map };
+  textCache.set(num, t);
+  return t;
+}
+function rectsFor(t, from, to) {
+  const [k0, c0] = t.map[from], [k1, c1] = t.map[to];
+  const W = t.vp.width, H = t.vp.height, boxes = [];
+  for (let k = k0; k <= k1; k++) {
+    const it = t.items[k]; if (!it.str.length) continue;
+    const tx = pdfjsLib.Util.transform(t.vp.transform, it.transform);
+    const fh = Math.hypot(tx[2], tx[3]) || it.height || 10;
+    const len = it.str.length, w = it.width * t.vp.scale;
+    const a = k === k0 ? c0 : 0, b = k === k1 ? c1 + 1 : len;
+    boxes.push({ x1: tx[4] + w * a / len, x2: tx[4] + w * b / len, y1: tx[5] - fh * 0.82, y2: tx[5] + fh * 0.18 });
+  }
+  const lines = [];
+  for (const r of boxes) {
+    const L = lines.find((l) => Math.abs((l.y1 + l.y2) / 2 - (r.y1 + r.y2) / 2) < Math.min(l.y2 - l.y1, r.y2 - r.y1) * 0.6);
+    if (L) { L.x1 = Math.min(L.x1, r.x1); L.x2 = Math.max(L.x2, r.x2); L.y1 = Math.min(L.y1, r.y1); L.y2 = Math.max(L.y2, r.y2); }
+    else lines.push({ ...r });
+  }
+  return lines.filter((l) => l.x2 > l.x1).sort((a, b) => a.y1 - b.y1 || a.x1 - b.x1)
+    .map((l) => [l.x1 / W, l.y1 / H, (l.x2 - l.x1) / W, (l.y2 - l.y1) / H].map((v) => +v.toFixed(5)));
+}
+async function locateNote(n) {
+  const q = matchKey(n.quote || ''); if (!q) return false;
+  const N = S.pdf.numPages, order = [0, 1, -1, 2, -2, 3, -3].map((d) => n.page + d).filter((x) => x >= 1 && x <= N);
+  for (const num of order) {
+    const t = await pageText(num);
+    const i = t.key.indexOf(q);
+    if (i < 0) continue;
+    const rects = rectsFor(t, i, i + q.length - 1);
+    if (!rects.length) continue;
+    n.rects = rects; n.page = num; n.located = 'auto'; delete n.locateFailed;
+    if (S.outline.length) n.section = sectionFor(n.page, noteY(n));
+    n.updated = new Date().toISOString();
+    return true;
+  }
+  if (!n.locateFailed) { n.locateFailed = true; n.updated = new Date().toISOString(); }
+  return false;
+}
+let locating = false;
+async function locateQuotes() {
+  if (locating || !S.pdf) return;
+  locating = true;
+  const gen = S.gen; let found = 0, missed = 0;
+  try {
+    for (const n of S.notes) {
+      if (!n.quote || n.rects?.length || n.point) continue;
+      if (await locateNote(n)) found++; else missed++;
+      if (gen !== S.gen) return;
+    }
+  } catch (e) { console.warn('ricerca del testo citato', e); }
+  finally { locating = false; }
+  if (!found && !missed) return;
+  save(); drawMarks(); renderNotesSoft();
+  toast(`Testo citato ritrovato nel PDF per ${found} ${found === 1 ? 'nota' : 'note'}` + (missed ? ` · ${missed} non trovate` : ''));
 }
 
 async function openFromServer(keepPos = false) {
@@ -551,6 +698,7 @@ function drawMarks() {
   S.notes.forEach((n, i) => {
     if (!shownOnPdf(n)) return;
     const p = S.pages[n.page - 1]; if (!p?.el) return;
+    if (!n.point && !n.rects?.length) return;   // nota generale (es. solo un file allegato)
     const W = p.el.offsetWidth || p.w * S.scale, H = p.el.offsetHeight || p.h * S.scale;
     const cls = (n.status === 'done' ? ' done' : '') + (n.id === S.activeId ? ' active' : '');
     const color = `var(--c-${n.cat || 'correzione'})`;
@@ -751,7 +899,7 @@ function visible(n) {
   if (S.filter === 'done' && n.status !== 'done') return false;
   if (S.query) {
     const q = S.query.toLowerCase();
-    return [n.text, n.quote, n.section, CATS[n.cat]].some((s) => (s || '').toLowerCase().includes(q));
+    return [n.text, n.quote, n.section, CATS[n.cat], ...(n.files || []).map((f) => f.name)].some((s) => (s || '').toLowerCase().includes(q));
   }
   return true;
 }
@@ -766,7 +914,8 @@ function renderNotes() {
       ? '<li id="empty">Nessuna nota con questo filtro.</li>'
       : `<li id="empty">Evidenzia una frase nel PDF e premi <em>Commenta</em> (o <kbd>N</kbd>): scrivi il commento nel riquadro e salva con <kbd>Ctrl</kbd>+<kbd>Invio</kbd>.<br>
          Un clic su un passaggio già evidenziato riapre la sua nota.<br>
-         Con <kbd>P</kbd> o <em>Nota in un punto</em> lasci una nota su un punto qualsiasi, utile per figure e tabelle.<br><br>
+         Con <kbd>P</kbd> o <em>Nota in un punto</em> lasci una nota su un punto qualsiasi, utile per figure e tabelle.<br>
+         Con <em>Allega file…</em> (o trascinando un file sul PDF o su una nota) dai a Claude un file da leggere: appunti, note del relatore, immagini, tabelle.<br><br>
          Ogni nota registra pagina, sezione e testo citato: l’export in Markdown basta per ritrovare il punto nei file .tex.</li>`;
     return;
   }
@@ -781,13 +930,16 @@ function renderNotes() {
         <span class="num">#${i + 1}</span>
         <span class="where" title="Vai al punto nel PDF">p. ${n.page}</span>
         <select class="cat" title="Tipo di modifica">${Object.entries(CATS).map(([k, v]) => `<option value="${k}"${k === n.cat ? ' selected' : ''}>${v}</option>`).join('')}</select>
+        ${S.server ? '<button class="icon clip" title="Allega un file a questa nota (o trascinalo qui)">📎</button>' : ''}
         <button class="icon ok${n.status === 'done' ? ' done' : ''}" title="${n.status === 'done' ? 'Riapri' : 'Segna come risolta'}">✓</button>
         <button class="icon del" title="Elimina">✕</button>
       </div>
       ${n.section ? `<div class="sec">${esc(n.section)}</div>` : ''}
       ${n.quote ? `<blockquote title="Clic per espandere">${esc(n.quote)}</blockquote>` : ''}
-      <textarea rows="1" placeholder="${n.point ? 'Cosa va cambiato qui?' : 'Cosa cambiare in questo passaggio?'}">${esc(n.text)}</textarea>
-      ${n.claude?.text ? `<div class="claude"><b>Claude${n.claude.status === 'done' ? ' · applicata' : ''}:</b> ${esc(n.claude.text)}</div>` : ''}`;
+      ${n.locateFailed && !n.rects?.length && !n.point ? '<div class="moved">Testo citato non trovato nel PDF attuale (forse è già stato modificato): la nota resta sulla p. ' + n.page + '.</div>' : ''}
+      <textarea rows="1" placeholder="${n.point ? 'Cosa va cambiato qui?' : n.quote ? 'Cosa cambiare in questo passaggio?' : 'Cosa deve fare Claude con questo file?'}">${esc(n.text)}</textarea>
+      ${n.files?.length ? `<ul class="files">${n.files.map((f, k) => `<li>📄 <a href="/${esc(f.path)}" target="_blank" title="${esc(f.path)}">${esc(f.name)}</a><small>${fmtSize(f.size)}</small><button class="icon unfile" data-k="${k}" title="Togli l’allegato dalla nota">✕</button></li>`).join('')}</ul>` : ''}
+      ${n.claude?.text ? `<div class="claude"><b>${esc(n.claude.by || 'Claude')}${n.claude.status === 'done' ? ' · applicata' : ''}:</b> ${esc(n.claude.text)}</div>` : ''}`;
     const ta = li.querySelector('textarea');
     ta.addEventListener('input', () => { n.text = ta.value; n.updated = new Date().toISOString(); autosize(ta); save(); });
     ta.addEventListener('focus', () => { if (S.activeId !== n.id) activate(n.id, { scrollPdf: true }); });
@@ -796,13 +948,27 @@ function renderNotes() {
     const bq = li.querySelector('blockquote');
     if (bq) bq.addEventListener('click', () => { bq.classList.toggle('full'); activate(n.id, { scrollPdf: true }); });
     li.querySelector('.cat').addEventListener('change', (e) => { n.cat = e.target.value; n.updated = new Date().toISOString(); save(); drawMarks(); li.style.setProperty('--c', `var(--c-${n.cat})`); });
+    li.querySelector('.clip')?.addEventListener('click', () => pickFiles(n));
+    li.querySelectorAll('.unfile').forEach((b) => b.addEventListener('click', () => {
+      n.files.splice(+b.dataset.k, 1); if (!n.files.length) delete n.files;
+      n.updated = new Date().toISOString(); save(); renderNotes();
+    }));
+    if (S.server) {
+      li.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); li.classList.add('dropping'); } });
+      li.addEventListener('dragleave', () => li.classList.remove('dropping'));
+      li.addEventListener('drop', async (e) => {
+        e.preventDefault(); e.stopPropagation(); li.classList.remove('dropping');
+        const rest = await importExportedMds([...e.dataTransfer.files]);
+        if (rest.length) attachFiles(rest, n);
+      });
+    }
     li.querySelector('.ok').addEventListener('click', () => {
       n.status = n.status === 'done' ? 'open' : 'done'; n.updated = new Date().toISOString();
       save(); drawMarks(); renderNotes();
     });
     li.querySelector('.del').addEventListener('click', () => {
       if ((n.text || '').trim() && !confirm('Eliminare questa nota?')) return;
-      S.notes = S.notes.filter((x) => x.id !== n.id);
+      S.notes = S.notes.filter((x) => x.id !== n.id); S.deleted.add(n.id);
       if (S.activeId === n.id) S.activeId = null;
       save(); drawMarks(); renderNotes();
     });
@@ -823,6 +989,57 @@ function activate(id, { scrollList = false, scrollPdf = false, focus = false } =
   if (n && scrollPdf) goTo(n.page, Math.max(0, noteY(n) - 0.12), true);
 }
 
+/* ================= file allegati ================= */
+function fmtSize(b) { return !b ? '' : b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1024 / 1024).toFixed(1) + ' MB'; }
+function readB64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(',', 2)[1] || '');
+    r.onerror = () => rej(r.error);
+    r.readAsDataURL(file);
+  });
+}
+async function uploadFile(file) {
+  if (file.size > 25 * 1024 * 1024) throw new Error(`${file.name}: oltre 25 MB`);
+  const r = await fetch('/api/attach', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: file.name, type: file.type, data: await readB64(file) }),
+  });
+  if (!r.ok) throw new Error(`${file.name}: errore ${r.status}`);
+  const j = await r.json();
+  return { name: file.name, path: j.path, size: j.size, added: new Date().toISOString() };
+}
+/* allega i file a una nota; senza nota ne crea una generale sulla pagina corrente */
+async function attachFiles(files, note = null) {
+  files = [...files].filter((f) => f && f.size);
+  if (!files.length) return;
+  if (!S.server) return toast('Per allegare file avvia il server (apri-revisione.bat)');
+  toast(`Caricamento di ${files.length} ${files.length === 1 ? 'file' : 'file'}…`);
+  const done = [];
+  for (const f of files) {
+    try { done.push(await uploadFile(f)); } catch (e) { toast('Allegato non caricato: ' + e.message); }
+  }
+  if (!done.length) return;
+  if (note && S.notes.includes(note)) {
+    note.files = [...(note.files || []), ...done];
+    if (note.status === 'done') note.status = 'open';
+    note.updated = new Date().toISOString();
+    save(); drawMarks(); renderNotes(); activate(note.id, { scrollList: true });
+  } else {
+    addNote({ page: S.curPage || 1 }, { focus: true });
+    const n = S.notes.find((x) => x.id === S.activeId);
+    n.files = done; save(); renderNotes(); activate(n.id, { scrollList: true, focus: true });
+  }
+  toast(`${done.length === 1 ? 'File allegato' : done.length + ' file allegati'}: scrivi nella nota cosa farne`);
+}
+let pickTarget = null;
+function pickFiles(note = null) { pickTarget = note; $('#attachIn').click(); }
+$('#attachBtn').addEventListener('click', () => pickFiles(null));
+$('#attachIn').addEventListener('change', (e) => {
+  const files = [...e.target.files]; e.target.value = '';
+  attachFiles(files, pickTarget); pickTarget = null;
+});
+
 /* ================= export / import ================= */
 function toMarkdown(notes) {
   const fmtDate = new Date().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });
@@ -837,7 +1054,9 @@ function toMarkdown(notes) {
     md += `\n### #${i + 1} · p. ${n.page} · ${CATS[n.cat] || n.cat}${n.status === 'done' ? ' · ✓ risolta' : ''}\n\n`;
     if (n.quote) md += n.quote.split('\n').map((l) => '> ' + l).join('\n') + '\n\n';
     else if (n.point) md += `_Nota su un punto della pagina (${Math.round(n.point[0] * 100)}% da sinistra, ${Math.round(n.point[1] * 100)}% dall’alto)._\n\n`;
+    else if (n.files?.length) md += `_Nota generale (p. ${n.page}), con file allegati._\n\n`;
     md += (n.text || '').trim() ? n.text.trim() + '\n' : '_(nessun commento)_\n';
+    if (n.files?.length) md += `\nAllegati: ${n.files.map((f) => `[${f.name}](${f.path.replace(/^review\//, '')}) (\`latex-thesis/${f.path}\`)`).join(', ')}\n`;
   });
   return md;
 }
@@ -854,25 +1073,120 @@ $('#expMenu > div').addEventListener('click', async (e) => {
     const k = S.notes.filter((n) => n.status === 'done').length;
     if (!k) return toast('Nessuna nota risolta');
     if (!confirm(`Eliminare ${k} note risolte?`)) return;
+    for (const n of S.notes) if (n.status === 'done') S.deleted.add(n.id);
     S.notes = S.notes.filter((n) => n.status !== 'done'); save(); drawMarks(); renderNotes();
   }
 });
-$('#importIn').addEventListener('change', async (e) => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try {
-    const data = JSON.parse(await f.text());
-    const incoming = Array.isArray(data) ? data : data.notes;
-    if (!Array.isArray(incoming)) throw new Error('formato');
-    const byId = new Map(S.notes.map((n) => [n.id, n]));
-    let added = 0, updated = 0;
-    for (const n of incoming) {
-      if (!n || !n.id || !n.page) continue;
-      if (byId.has(n.id)) { Object.assign(byId.get(n.id), n); updated++; } else { S.notes.push(n); added++; }
+/* ---- import: backup .json oppure il .md esportato (Esporta → Scarica note) ---- */
+const normTxt = (t) => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+function parseMarkdown(md) {
+  const catByLabel = Object.fromEntries(Object.entries(CATS).map(([k, v]) => [v.toLowerCase(), k]));
+  const out = []; let section = '', cur = null;
+  const finish = (c) => {
+    const quote = [], text = []; let point = null, files = [];
+    for (const line of c.lines) {
+      let m;
+      if (/^>/.test(line)) { quote.push(line.replace(/^>\s?/, '')); continue; }
+      if ((m = line.match(/^_Nota su un punto della pagina \((\d+(?:\.\d+)?)% da sinistra, (\d+(?:\.\d+)?)% dall.alto\)\._\s*$/))) { point = [+m[1] / 100, +m[2] / 100]; continue; }
+      if (/^_Nota generale\b.*_\s*$/.test(line) || /^_\(nessun commento\)_\s*$/.test(line)) continue;
+      if (/^Allegati:\s*/.test(line)) {
+        for (const a of line.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+          const rel = a[2].replace(/^\.?\//, '');
+          files.push({ name: a[1], path: rel.startsWith('review/') ? rel : 'review/' + rel });
+        }
+        continue;
+      }
+      text.push(line);
     }
-    save(); drawMarks(); renderNotes();
-    toast(`Importate: ${added} nuove, ${updated} aggiornate`);
-  } catch { toast('File non valido'); }
+    out.push({
+      page: c.page, cat: c.cat, section: c.section, quote: quote.join('\n').trim(), point,
+      text: text.join('\n').replace(/^\s*\n+|\n+\s*$/g, '').trim(), files,
+    });
+  };
+  for (const line of String(md).replace(/\r\n?/g, '\n').split('\n')) {
+    let m;
+    if ((m = line.match(/^###\s*#?\s*\d*\s*·?\s*p(?:ag)?\.?\s*(\d+)\s*(.*)$/i))) {
+      if (cur) finish(cur);
+      const parts = m[2].split('·').map((x) => x.trim()).filter(Boolean);
+      const cat = parts.map((x) => catByLabel[x.toLowerCase()]).find(Boolean) || 'correzione';
+      cur = { page: +m[1], cat, section, lines: [] };
+      continue;
+    }
+    if ((m = line.match(/^##\s+(.+)$/))) {
+      if (cur) finish(cur); cur = null;
+      section = /^\(prima dell.indice\)$/.test(m[1].trim()) ? '' : m[1].trim();
+      continue;
+    }
+    if (cur) cur.lines.push(line);
+  }
+  if (cur) finish(cur);
+  return out.filter((n) => n.page > 0 && (n.text || n.quote || n.point || n.files.length));
+}
+/* le note del .md entrano come aperte; se una c'è già (stessa pagina, testo citato e commento) viene riaperta, non duplicata */
+function importMarkdown(md) {
+  const incoming = parseMarkdown(md);
+  if (!incoming.length) throw new Error('nessuna nota');
+  let added = 0, reopened = 0, same = 0;
+  const now = new Date().toISOString();
+  for (const m of incoming) {
+    const ex = S.notes.find((n) => n.page === m.page && normTxt(n.quote) === normTxt(m.quote) && normTxt(n.text) === normTxt(m.text));
+    if (ex) {
+      if (ex.status === 'done') { ex.status = 'open'; ex.updated = now; reopened++; } else same++;
+      continue;
+    }
+    const n = {
+      id: uid(), page: m.page, quote: m.quote, rects: [], point: m.point, text: m.text, cat: m.cat,
+      status: 'open', created: now, updated: now, imported: true,
+    };
+    if (m.files.length) n.files = m.files;
+    n.section = m.section || sectionFor(n.page, noteY(n));
+    S.notes.push(n); added++;
+  }
+  return { added, reopened, same };
+}
+function importJson(data) {
+  const incoming = Array.isArray(data) ? data : data.notes;
+  if (!Array.isArray(incoming)) throw new Error('formato');
+  const byId = new Map(S.notes.map((n) => [n.id, n]));
+  let added = 0, updated = 0;
+  for (const n of incoming) {
+    if (!n || !n.id || !n.page) continue;
+    if (byId.has(n.id)) { Object.assign(byId.get(n.id), n); updated++; } else { S.notes.push(n); added++; }
+  }
+  return { added, updated };
+}
+$('#importIn').addEventListener('change', (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f);
 });
+const isExportedMd = (txt) => /^\s*# Note di revisione\b/.test(txt);
+/* il .md esportato dal lettore (Esporta → Scarica note) si importa come note, non come allegato; restituisce gli altri file */
+async function importExportedMds(files) {
+  const rest = [];
+  for (const f of files) {
+    if (/\.(md|markdown|txt)$/i.test(f.name)) {
+      const txt = await f.text();
+      if (isExportedMd(txt)) { await importFile(f, txt); continue; }
+    }
+    rest.push(f);
+  }
+  return rest;
+}
+async function importFile(f, txt = null) {
+  txt ??= await f.text();
+  try {
+    if (/^\s*[\[{]/.test(txt)) {
+      const r = importJson(JSON.parse(txt));
+      save(); setFilter('all'); drawMarks();
+      toast(`Importate: ${r.added} nuove, ${r.updated} aggiornate`);
+    } else {
+      const r = importMarkdown(txt);
+      save(); setFilter('open'); drawMarks();
+      setTimeout(locateQuotes, 300);
+      const bits = [`${r.added} nuove`]; if (r.reopened) bits.push(`${r.reopened} riaperte`); if (r.same) bits.push(`${r.same} già aperte`);
+      toast(`Note da ${f.name}: ${bits.join(', ')} · le trovi in Aperte`);
+    }
+  } catch { toast('File non valido: serve il .md esportato dal lettore o un backup .json'); }
+}
 
 /* ================= controlli ================= */
 $('#openBtn').addEventListener('click', () => $('#fileIn').click());
@@ -903,18 +1217,34 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* drag & drop */
+const asideEl = document.querySelector('aside');
+asideEl.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); });
+asideEl.addEventListener('drop', async (e) => {
+  e.preventDefault();
+  const rest = await importExportedMds([...e.dataTransfer.files]);
+  if (rest.length) attachFiles(rest, null);
+});
 const drop = $('#drop');
 viewer.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
 viewer.addEventListener('dragleave', () => drop.classList.remove('over'));
-viewer.addEventListener('drop', (e) => {
+viewer.addEventListener('drop', async (e) => {
   e.preventDefault(); drop.classList.remove('over');
-  const f = [...e.dataTransfer.files].find((x) => /\.pdf$/i.test(x.name));
+  const files = await importExportedMds([...e.dataTransfer.files]);
+  if (!files.length) return;
+  // con il server attivo e un PDF già aperto, i file trascinati diventano allegati (anche i PDF)
+  if (S.server && S.pdf) { attachFiles(files, S.notes.find((n) => n.id === S.activeId && n.status !== 'done') || null); return; }
+  const f = files.find((x) => /\.pdf$/i.test(x.name));
   if (f) openFromFile(f).catch(err => toast('Impossibile aprire il PDF: ' + err.message));
 });
 
-/* ================= collegamento con Claude ================= */
+/* ================= collegamento con gli agenti (Claude, Codex) ================= */
+const sendTo = $('#sendTo');
+sendTo.value = localStorage.getItem('thesis-review:sendTo') || 'claude';
+const syncSendLabel = () => { $('#sendBtn').textContent = 'Invia a ' + sendTo.selectedOptions[0].text; };
+sendTo.addEventListener('change', () => { localStorage.setItem('thesis-review:sendTo', sendTo.value); syncSendLabel(); });
+syncSendLabel();
 $('#sendBtn').addEventListener('click', async () => {
-  const open = S.notes.filter((n) => n.status !== 'done' && ((n.text || '').trim() || n.quote));
+  const open = S.notes.filter((n) => n.status !== 'done' && ((n.text || '').trim() || n.quote || n.files?.length));
   if (!open.length) return toast('Nessuna nota aperta da inviare');
   const btn = $('#sendBtn'); btn.classList.add('busy');
   try {
@@ -924,10 +1254,10 @@ $('#sendBtn').addEventListener('click', async () => {
     if (!(await putNotes())) throw new Error('salvataggio');
     const r = await fetch('/api/send', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ at: now, open: open.length, ids: open.map((n) => n.id) }),
+      body: JSON.stringify({ at: now, open: open.length, ids: open.map((n) => n.id), to: sendTo.value }),
     });
     if (!r.ok) throw new Error(r.status);
-    toast(`${open.length} ${open.length === 1 ? 'nota inviata' : 'note inviate'} a Claude`);
+    toast(`${open.length} ${open.length === 1 ? 'nota inviata' : 'note inviate'} a ${sendTo.selectedOptions[0].text}`);
   } catch (e) {
     toast('Invio non riuscito: il server è ancora attivo?');
   } finally { btn.classList.remove('busy'); }
@@ -944,13 +1274,15 @@ async function pollReplies() {
   for (const n of S.notes) {
     const rep = data?.replies?.[n.id];
     if (!rep || n.claude?.at === rep.at) continue;
-    n.claude = { text: String(rep.text || ''), status: rep.status === 'done' ? 'done' : 'open', at: rep.at || '' };
+    n.claude = { text: String(rep.text || ''), status: rep.status === 'done' ? 'done' : 'open', at: rep.at || '', by: String(rep.by || 'Claude') };
     if (n.claude.status === 'done' && n.status !== 'done') { n.status = 'done'; closed++; }
+    n.updated = new Date().toISOString();
     changed++;
   }
   if (!changed) return;
   save(); drawMarks(); renderNotes();
-  toast(closed ? `Claude ha applicato ${closed} ${closed === 1 ? 'nota' : 'note'}` : 'Nuove risposte di Claude');
+  const who = [...new Set(S.notes.filter((n) => n.claude?.at && data?.replies?.[n.id]?.at === n.claude.at).map((n) => n.claude.by))].slice(0, 2).join(' e ') || "L'agente";
+  toast(closed ? `${who}: ${closed} ${closed === 1 ? 'nota applicata' : 'note applicate'}` : `Nuove risposte da ${who}`);
 }
 
 /* ================= avvio ================= */
@@ -958,15 +1290,19 @@ async function pollReplies() {
   S.server = await detectServer();
   renderNotes();
   if (S.server) {
-    $('#sendBtn').hidden = false;
+    $('#sendBtn').hidden = false; sendTo.hidden = false;
+    $('#attachBtn').hidden = false;
     try { await openFromServer(); }
     catch (e) { toast('main.pdf non trovato: compila la tesi o aprilo a mano'); }
     pollReplies();
     setInterval(pollReplies, 4000);
+    setInterval(syncRemote, 4000);
     setInterval(async () => {
       try {
-        const { mtime } = await (await fetch('/api/pdfinfo', { cache: 'no-store' })).json();
+        const { mtime, reader } = await (await fetch('/api/pdfinfo', { cache: 'no-store' })).json();
         if (mtime && S.pdfMtime && mtime !== S.pdfMtime) { S.pdfMtime = mtime; $('#reloadBtn').hidden = false; }
+        if (reader && S.readerMtime && reader !== S.readerMtime) $('#pageReload').hidden = false;
+        S.readerMtime ??= reader;
       } catch {}
     }, 4000);
   } else {

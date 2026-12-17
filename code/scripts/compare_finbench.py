@@ -108,9 +108,9 @@ def horizon_row(table: pd.DataFrame, pred_len: int, columns: int) -> str:
 
 def table_tex(body: list[str], columns: str, header: list[str], caption: str, label: str,
               compact: bool = False) -> str:
-    # [H]: the table stays where it is in the text instead of floating into the middle of a paragraph.
+    # [!htb] with the caption on top, as the supervisor asked for every table.
     return "\n".join([
-        "\\begin{table}[H]", "\\centering", *(["\\linespread{1}\\selectfont"] if compact else []),
+        "\\begin{table}[!htb]", "\\centering", *(["\\linespread{1}\\selectfont"] if compact else []),
         f"\\caption{{{caption}}}",
         "\\begin{adjustbox}{max width=\\textwidth}", "{\\small" if compact else "{\\normalsize",
         "\\setlength{\\tabcolsep}{6pt}", "",

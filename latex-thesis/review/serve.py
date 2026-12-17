@@ -8,17 +8,25 @@ Serve la cartella latex-thesis/ solo su 127.0.0.1. Le note vengono salvate in
 review/notes.json (dati) e review/notes.md (versione leggibile, comoda da passare
 a Claude per applicare le modifiche ai .tex).
 
-Collegamento con una sessione di Claude Code: il pulsante "Invia a Claude" aggiunge una
-riga a review/inbox.log (e la stampa su stdout), che la sessione tiene sotto controllo;
-Claude risponde nota per nota in review/replies.json, che la pagina rilegge ogni 4 secondi.
+Collegamento con gli agenti: il pulsante "Invia a …" aggiunge una riga a review/inbox.log con il
+destinatario scelto ("to": "claude" o "codex"); l'agente indicato la vede (review/agent.py wait) e
+risponde nota per nota in review/replies.json, che la pagina rilegge ogni 4 secondi.
+
+File allegati: ogni nota può portare dei file (appunti .md/.txt, PDF, immagini, tabelle...).
+"Allega file…" li carica in review/attachments/ e la nota ne registra il percorso
+(campo "files" in notes.json, riga "Allegati" in notes.md), così Claude li legge mentre lavora.
 """
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import json
+import re
 import os
 import tempfile
 import threading
+import time
 import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -31,7 +39,37 @@ NOTES_JSON = REVIEW_DIR / "notes.json"
 NOTES_MD = REVIEW_DIR / "notes.md"
 INBOX = REVIEW_DIR / "inbox.log"
 REPLIES = REVIEW_DIR / "replies.json"
-MAX_BODY = 20 * 1024 * 1024
+ATTACH_DIR = REVIEW_DIR / "attachments"
+MAX_FILE = 25 * 1024 * 1024
+MAX_BODY = MAX_FILE * 4 // 3 + 64 * 1024  # file in base64 dentro il JSON
+
+
+def safe_name(name: str) -> str:
+    """Nome del file senza cartelle né caratteri strani, con la sua estensione."""
+    name = Path(str(name).replace("\\", "/")).name
+    stem, dot, ext = name.rpartition(".")
+    if not dot:
+        stem, ext = name, ""
+    stem = re.sub(r"[^\w\-]+", "-", stem, flags=re.UNICODE).strip("-.")[:80] or "file"
+    ext = re.sub(r"[^A-Za-z0-9]+", "", ext)[:10]
+    return f"{stem}.{ext}" if ext else stem
+
+
+def store_attachment(name: str, data: bytes) -> Path:
+    ATTACH_DIR.mkdir(exist_ok=True)
+    base = safe_name(name)
+    stem, dot, ext = base.rpartition(".")
+    if not dot:
+        stem, ext = base, ""
+    target = ATTACH_DIR / base
+    i = 2
+    while target.exists():
+        if target.read_bytes() == data:  # stesso file già caricato: riusalo
+            return target
+        target = ATTACH_DIR / (f"{stem}-{i}.{ext}" if ext else f"{stem}-{i}")
+        i += 1
+    target.write_bytes(data)
+    return target
 
 
 def atomic_write(path: Path, text: str) -> None:
@@ -39,7 +77,14 @@ def atomic_write(path: Path, text: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-        os.replace(tmp, path)
+        for attempt in range(40):  # on Windows the rename fails while another process is reading the file
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 39:
+                    raise
+                time.sleep(0.05)
     except BaseException:
         if os.path.exists(tmp):
             os.unlink(tmp)
@@ -88,7 +133,11 @@ class Handler(SimpleHTTPRequestHandler):
             self._json(data)
             return
         if path == "/api/pdfinfo":
-            self._json({"mtime": PDF.stat().st_mtime if PDF.exists() else None})
+            reader = REVIEW_DIR / "reader.html"
+            self._json({
+                "mtime": PDF.stat().st_mtime if PDF.exists() else None,
+                "reader": reader.stat().st_mtime if reader.exists() else None,
+            })
             return
         super().do_GET()
 
@@ -108,18 +157,40 @@ class Handler(SimpleHTTPRequestHandler):
             return None
 
     def do_POST(self) -> None:
-        if self.path.split("?", 1)[0] != "/api/send":
+        route = self.path.split("?", 1)[0]
+        if route == "/api/attach":
+            self._attach()
+            return
+        if route != "/api/send":
             self.send_error(404)
             return
         payload = self._read_json()
         if not isinstance(payload, dict):
             return
         ids = [str(i) for i in payload.get("ids", []) if isinstance(i, (str, int))][:1000]
-        line = json.dumps({"event": "send", "at": str(payload.get("at", "")), "open": len(ids), "ids": ids})
+        to = re.sub(r"[^a-z0-9_-]", "", str(payload.get("to") or "claude").lower())[:20] or "claude"
+        line = json.dumps({"event": "send", "to": to, "at": str(payload.get("at", "")), "open": len(ids), "ids": ids})
         with INBOX.open("a", encoding="utf-8", newline="\n") as f:
             f.write(line + "\n")
-        print(f"INVIO A CLAUDE: {len(ids)} note aperte", flush=True)
+        print(f"INVIO A {to.upper()}: {len(ids)} note aperte", flush=True)
         self._json({"ok": True})
+
+    def _attach(self) -> None:
+        payload = self._read_json()
+        if not isinstance(payload, dict):
+            return
+        try:
+            data = base64.b64decode(str(payload.get("data", "")), validate=True)
+        except (binascii.Error, ValueError):
+            self.send_error(400)
+            return
+        if not data or len(data) > MAX_FILE:
+            self.send_error(413)
+            return
+        target = store_attachment(str(payload.get("name") or "file"), data)
+        rel = target.relative_to(ROOT).as_posix()
+        print(f"ALLEGATO: {rel} ({len(data) // 1024} KB)", flush=True)
+        self._json({"ok": True, "path": rel, "name": str(payload.get("name") or target.name), "size": len(data)})
 
     def do_PUT(self) -> None:
         if self.path.split("?", 1)[0] != "/api/notes":

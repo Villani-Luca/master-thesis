@@ -1,0 +1,13 @@
+% ---------------------------------------------------------------------------
+% Abstract (unnumbered chapter before the Introduction), added 2026-12-16 at the supervisor's request.
+% The numbers are those of Chapters 4 and 5 (revised 2026-12-16, second review; shortened in the final editorial review).
+% ---------------------------------------------------------------------------
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Deep learning models for stock forecasting are usually compared by their accuracy, while little is known about what they learn and how stable it is. This thesis examines what six cross-sectional regression models rely on, how stable their feature attributions are, and how both relate to the portfolios built from their predictions.
+
+The models, MASTER, MATCC, FactorVAE, HIST, DiscoverPLF and FinFormer, form two groups that share their main input features and are trained with the protocol of FinBench~\cite{pederzoli2026finbench}. The study comprises 1{,}242 training runs across five investment universes, three forecasting horizons and three random seeds. Feature attributions are computed for 756 of these runs, in three universes and at the three horizons, mainly with Integrated Gradients and with exact Shapley values on feature families. Their reliability is assessed through feature deletion experiments and comparisons with randomly initialised networks.
+
+All the models have a mean rank correlation with the realised returns close to zero. They agree on the kind of information they use, but not on individual features. At the nominal five-day horizon, the seed explains 43\% of the variance of the family shares in the Alpha158 group and the model 10\%, while in the Alpha360 group the seed explains 27\% and the model 49\%; the model factor includes all the differences between models, not only their architecture. Between 46\% and 77\% of the held positions are closer to the top-$k$ boundary than the change another seed makes to their score, a share closely associated with the difference between the portfolios of different seeds. The results are compatible with a weak signal spread over redundant inputs, with training randomness shaping how it is used.

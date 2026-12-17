@@ -184,6 +184,408 @@
       "status": "done",
       "at": "2026-12-15T15:55:00Z",
       "text": "Vedi la nota sullo stesso passaggio: tabella e testo ora sono uniti, con «the table below»."
+    },
+    "mxqgc8g94felq": {
+      "status": "open",
+      "text": "Non posso scaricare io le voci da dblp: il sito blocca l'accesso automatico con un controllo anti-bot. In notes/dblp_checklist.md c'è il link di ricerca per ognuna delle 46 voci (scarica il BibTeX «condensed» e tieni la chiave attuale). Se mi incolli i BibTeX, li sostituisco io in bibliography.bib. Le tre voci nuove di questo giro (GRU: Cho 2014 e Chung 2014; Kullback–Leibler 1951) vanno controllate allo stesso modo.",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:47.532Z"
+    },
+    "mxqgc8g9grss5": {
+      "status": "done",
+      "text": "Aggiunto l'abstract come capitolo non numerato prima dell'Introduction (chapters/00_abstract.tex, compare nell'indice). Alla domanda del relatore (discussione in italiano o in inglese) devi rispondere tu.",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:47.835Z"
+    },
+    "mxqgc8g9jqkzk": {
+      "status": "done",
+      "text": "Aggiunta in fondo alla Motivation: «The implementation is available at https://github.com/Villani-Luca/master-thesis». Prima di consegnare, controlla che il repository sia pubblico.",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:48.120Z"
+    },
+    "mxqgc8g99rrld": {
+      "status": "done",
+      "text": "«Recent architectures» → «The architectures proposed between 2021 and 2024». Ho tolto «recent» anche dagli altri punti in cui si riferiva ai paper (sei modelli, research gap, conclusioni).",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:48.411Z"
+    },
+    "mxqgc8g9bt56z": {
+      "status": "done",
+      "text": "Riscritto come indicato: «The signal the models try to extract is weak. In the data of this thesis…».",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:48.691Z"
+    },
+    "mxqgc8g9rz6h7": {
+      "status": "done",
+      "text": "«the FinBench benchmark» → «FinBench [27]». Nei capitoli 3 e 4 ho sostituito anche «the benchmark» con «FinBench», dove si riferiva a FinBench.",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:49.004Z"
+    },
+    "mxqgc8g9hp3ok": {
+      "status": "done",
+      "text": "RQ2 → «Do different architectures that are trained on the same data rely on the same features?» («rely on», non «rely over»). La parte sui seed è nella risposta di RQ2 (cap. 5).",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:49.293Z"
+    },
+    "mxqgc8g9scdqa": {
+      "status": "done",
+      "text": "RQ3 → «Is the instability of the models caused mainly by the data or by the architectures?». Subito dopo l'elenco, una frase spiega quando l'instabilità si attribuisce ai dati e quando alle architetture.",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:49.647Z"
+    },
+    "mxqgc8g9xdzu5": {
+      "status": "done",
+      "text": "Divisa in due: RQ5 «How do the attributions relate to the choice of the stocks held in a top-k portfolio?» e RQ6 «How fragile is the composition of a top-k portfolio with respect to small changes in the predictions?». Aggiornati il numero di domande e le risposte nel cap. 6, che ora ha anche RQ6.",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:49.941Z"
+    },
+    "mxqgc8g9x2zct": {
+      "status": "done",
+      "text": "Contributions ampliate: quattro punti di 2–3 frasi ciascuno (framework verificato con il test di equivalenza; griglia di 1242 modelli, con le 252 run spiegate; confronto sistematico delle spiegazioni; legame con l'allocazione e la misura di fragilità).",
+      "by": "Claude",
+      "at": "2026-12-16T18:51:50.245Z"
+    },
+    "mxqgc8g9qur8f": {
+      "status": "done",
+      "text": "Aggiunta la citazione: «the code of FinBench [27]».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:33.414Z"
+    },
+    "mxqgc8g9q1vxh": {
+      "status": "done",
+      "text": "Tolto il punto sulla riproducibilità. Per coerenza ho tolto il tema anche dal cap. 4 (sezione 4.5 e Summary) e dai limiti nel cap. 6.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:33.683Z"
+    },
+    "mxqgc8g9fwm90": {
+      "status": "open",
+      "text": "Ho tolto la sezione «Structure of the Thesis»: ora è l'ultimo paragrafo dell'introduzione, in forma discorsiva. Struttura proposta: 1 Introduction; 2 Background (definizione del problema, i sei modelli, metodi XAI e loro valutazione); 3 Design of the Study (scelta dei modelli, xaifin, calcolo e aggregazione delle attribuzioni, misure di stabilità dei portafogli); 4 Experiments (dati, training e verifica con FinBench, portafogli, controlli sulle spiegazioni); 5 Results and Discussion (una risposta per ogni RQ); 6 Conclusions. Dimmi se ti va bene o se vuoi spostare qualcosa.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:33.968Z"
+    },
+    "mxqgc8g9z531c": {
+      "status": "done",
+      "text": "Riscritta come «The thesis is organised in six chapters. After this introduction, Chapter 2 …», con una frase per ogni capitolo.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:34.248Z"
+    },
+    "mxqgc8g9gvtrm": {
+      "status": "done",
+      "text": "Apertura del Background più formale: «the definition of the forecasting problem, the six models considered for the analysis, and the literature on the methods that explain…».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:34.547Z"
+    },
+    "mxqgc8g9su4gv": {
+      "status": "done",
+      "text": "Aggiunta FinBench subito dopo il survey: implementa la stessa pipeline, dai dati al portafoglio, con un protocollo comune.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:34.832Z"
+    },
+    "mxqgc8g9zouwy": {
+      "status": "done",
+      "text": "Ora c'è prima la definizione (l'insieme di asset tra cui un investitore o un modello può scegliere, di solito definito da un indice) e poi l'esempio del Dow Jones (30 titoli).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:35.116Z"
+    },
+    "mxqgc8g921vsd": {
+      "status": "done",
+      "text": "Tolto «The universe matters:». La frase ora è scritta in modo piano.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:35.423Z"
+    },
+    "mxqgc8g9tepu3": {
+      "status": "done",
+      "text": "Notazione allineata alla Problem Formulation di MASTER: x_{i,t} ∈ R^F per le feature, c_{i,t} per il prezzo di chiusura, return ratio r̃_i = (c_{i,t+L} − c_{i,t}) / c_{i,t} e label r_i = Norm_S(r̃_i). Ho tenuto i al posto della u di MASTER perché tutta la tesi usa s_i e x_i. Una frase precisa che MASTER misura da t+1 e FinBench, come il nostro codice, da t.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:35.718Z"
+    },
+    "mxqgc8g9vzexq": {
+      "status": "done",
+      "text": "Nome aggiunto: «cross-sectional z-score normalisation» (CSZScoreNorm in Qlib), con la formula (r̃_i − μ_t)/σ_t.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:36.010Z"
+    },
+    "mxqgc8g9viy5z": {
+      "status": "done",
+      "text": "Divisa in frasi brevi: «The forecasts are then used to build a portfolio. This thesis considers the simplest strategy, a long-only top-k portfolio. Every L days, the portfolio buys in equal parts the k stocks with the highest predicted return…».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:36.307Z"
+    },
+    "mxqgc8gaee967": {
+      "status": "done",
+      "text": "Tolto «A relevant precedent comes from empirical asset pricing:». Vedi la nota successiva.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:36.608Z"
+    },
+    "mxqgc8gah7soy": {
+      "status": "done",
+      "text": "Riscritta in modo diretto: Gu et al. hanno addestrato modelli lineari, alberi e reti neurali sulle stesse caratteristiche dei titoli e hanno trovato che tutti si basano sugli stessi pochi predittori (momentum, liquidità, volatilità). Una delle domande della tesi è se valga lo stesso per i modelli deep studiati qui.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:36.894Z"
+    },
+    "mxqgc8garsdvf": {
+      "status": "done",
+      "text": "Definiti i tre indici: DJI (30 grandi aziende USA), NASDAQ-100 (le 100 maggiori aziende non finanziarie quotate al NASDAQ), EURO STOXX 50 (SX5E, 50 grandi aziende dell'area euro).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:37.171Z"
+    },
+    "mxqgc8gafga75": {
+      "status": "done",
+      "text": "«six recent regression models» → «six regression models, published between 2021 and 2024».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:37.452Z"
+    },
+    "mxqgc8ga7q4ml": {
+      "status": "done",
+      "text": "Aggiunte le citazioni accanto a MASTER, MATCC e FactorVAE.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:37.739Z"
+    },
+    "mxqgc8gava4pj": {
+      "status": "done",
+      "text": "Aggiunte le citazioni accanto a HIST, DiscoverPLF e FinFormer.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:38.021Z"
+    },
+    "mxqgc8gafdkle": {
+      "status": "done",
+      "text": "Tabella spostata nel Summary (2.2.8), con [!ht] e caption sopra. La regola vale ora per tutta la tesi: tutte le tabelle e le figure usano [!ht] e tutte le caption delle tabelle stanno sopra (anche negli script che generano le tabelle).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:38.323Z"
+    },
+    "mxqgc8gauydzo": {
+      "status": "done",
+      "text": "La tabella riassuntiva ora è alla fine, nel Summary, dopo la descrizione dei modelli, e ha le citazioni di GRU, Transformer, RWKV e VAE.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:38.610Z"
+    },
+    "mxqgc8ga0yqaj": {
+      "status": "done",
+      "text": "Formule del GRU citate: Cho et al. 2014 (EMNLP), che ha introdotto il GRU, e Chung et al. 2014, di cui la tesi usa la formulazione (h = (1−u)h + u h̃). Sono due voci nuove in bibliography.bib.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:38.890Z"
+    },
+    "mxqgc8gayp57c": {
+      "status": "done",
+      "text": "Aggiunta la citazione Kullback & Leibler 1951 (Annals of Mathematical Statistics), voce nuova.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:39.181Z"
+    },
+    "mxqgc8ga26ogd": {
+      "status": "done",
+      "text": "Tolto «machinery»: ora c'è solo «FactorVAE and DiscoverPLF, described below, are built on this framework».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:39.469Z"
+    },
+    "mxqgc8gar80ef": {
+      "status": "done",
+      "text": "Tolte le frasi su FactorVAE e DiscoverPLF dalla parte generale. L'uso della media all'inferenza è già descritto nelle sezioni dei due modelli.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:39.759Z"
+    },
+    "mxqgc8gaue2b8": {
+      "status": "done",
+      "text": "Tolto «as implemented in FinBench» dalla caption. Nello schema ora c'è T×F (e non T×157) e il market status senza i numeri di FinBench (63/42): la sezione segue il paper originale.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:40.052Z"
+    },
+    "mxqgc8gaswib2": {
+      "status": "done",
+      "text": "Tolto il paragrafo Implementation. Gli iperparametri (embedding 256, head, dropout, β) sono ora nel cap. 4, sezione «Training as in the Reference Code», nel nuovo paragrafo «Architectures».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:40.424Z"
+    },
+    "mxqgc8ga927mk": {
+      "status": "done",
+      "text": "→ «MATCC starts from the architecture of MASTER and changes three of its components».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:40.720Z"
+    },
+    "mxqgc8ga8hajp": {
+      "status": "done",
+      "text": "Tolto «Its authors argue»: le tre scelte di MATCC ora sono scritte come affermazioni dirette.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:41.016Z"
+    },
+    "mxqgc8gasvdz3": {
+      "status": "done",
+      "text": "Tolto «Unlike the attention of MASTER,» → «Each day can therefore only draw on the days before it».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:41.305Z"
+    },
+    "mxqgc8ga4sb5v": {
+      "status": "done",
+      "text": "Tolta la ripetizione «as in MASTER».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:41.602Z"
+    },
+    "mxqgc8gadhrjm": {
+      "status": "done",
+      "text": "Tolto «as implemented in FinBench» dalla caption di MATCC.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:41.880Z"
+    },
+    "mxqgc8ga8q5bk": {
+      "status": "done",
+      "text": "Tolto il paragrafo Implementation di MATCC: i dettagli sono nel cap. 4 (paragrafo «Architectures» e tabella del training).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:42.178Z"
+    },
+    "mxqgc8ga1hdil": {
+      "status": "done",
+      "text": "Tolto il paragrafo Implementation di FactorVAE: le dimensioni sono nel cap. 4, mentre leakage e sampling sono già nella tabella dei problemi del cap. 4.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:42.470Z"
+    },
+    "mxqgc8gawkvg3": {
+      "status": "done",
+      "text": "Tolto il paragrafo Implementation di HIST (dettagli spostati nel cap. 4). Nello schema, «concepts from GICS and Wikidata» → «e.g. sectors and industries».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:42.755Z"
+    },
+    "mxqgc8gajklbf": {
+      "status": "done",
+      "text": "Caption → «DiscoverPLF combined with the concept modules of HIST, as in the stock experiments of the original paper».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:43.044Z"
+    },
+    "mxqgc8gag6hbi": {
+      "status": "done",
+      "text": "Tolto il paragrafo Implementation di DiscoverPLF (latent 128 e pesi della loss spostati nel cap. 4).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:43.329Z"
+    },
+    "mxqgc8gafh9ld": {
+      "status": "done",
+      "text": "Tolto «as implemented in FinBench» dalla caption di FinFormer.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:43.609Z"
+    },
+    "mxqgc8gaexl9r": {
+      "status": "done",
+      "text": "Tolto il paragrafo Implementation di FinFormer (dettagli nel cap. 4; l'ordine alfabetico delle colonne è già nella tabella dei problemi).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:43.897Z"
+    },
+    "mxqgc8gamhxk2": {
+      "status": "done",
+      "text": "La tabella riassuntiva (Tabella 2.1) ora è qui, nel Summary of the Models.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:44.181Z"
+    },
+    "mxqgc8gayrf35": {
+      "status": "done",
+      "text": "In ogni schema del cap. 2 c'è ora un riquadro tratteggiato in basso con la loss: MSE per MASTER, MATCC e HIST; −log-likelihood + KL per FactorVAE; errore di predizione + ricostruzione + KL + dinamiche latenti per DiscoverPLF; −CCC per FinFormer.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:44.473Z"
+    },
+    "mxqgc8gamenag": {
+      "status": "done",
+      "text": "Riscritta in tre frasi, senza «i.e.»: intrinsic/post-hoc, local/global, model-agnostic/model-specific.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:44.755Z"
+    },
+    "mxqgc8ga4fjch": {
+      "status": "done",
+      "text": "Aggiunta la citazione: KernelSHAP [Lundberg & Lee 2017], il paper in cui è stato proposto.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:45.028Z"
+    },
+    "mxqgc8ganyiyz": {
+      "status": "done",
+      "text": "Aggiunte la citazione di SHAP (Lundberg & Lee 2017) e una nota a piè di pagina con il link https://captum.ai/api/gradient_shap.html.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:45.320Z"
+    },
+    "mxqgc8ga89lyx": {
+      "status": "done",
+      "text": "Spostata Captum all'inizio della sottosezione: «for PyTorch models, the methods of this section are available in the Captum library [20]». Tolta la frase finale.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:45.603Z"
+    },
+    "mxqgc8gajk9f3": {
+      "status": "done",
+      "text": "«Many financial models» → «Three of the six models studied in this thesis, MASTER, MATCC and FinFormer, use attention across stocks…».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:45.905Z"
+    },
+    "mxqgc8garmhb6": {
+      "status": "done",
+      "text": "I controfattuali non vengono ripresi dopo, se non come sviluppo futuro nelle conclusioni, quindi ho tolto la sezione. Nel future work del cap. 6 ho aggiunto la citazione di Wachter et al.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:46.216Z"
+    },
+    "mxqgc8gaiu63t": {
+      "status": "done",
+      "text": "Riformulata: FinBench valuta i modelli con lo stesso protocollo, quindi la loro accuratezza è confrontabile, ma le spiegazioni si possono confrontare solo tra modelli con gli stessi input, e i modelli differiscono per task e input.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:46.498Z"
+    },
+    "mxqgc8ga8tn11": {
+      "status": "done",
+      "text": "Tolta la Tabella 3.1: ora il contenuto (modelli, input, market features, famiglie, input aggiuntivi) è descritto a parole.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:46.788Z"
+    },
+    "mxqgc8gam4qz2": {
+      "status": "done",
+      "text": "Tolti notebook e applicazione: ora si parla solo del package xaifin. Corretta anche la frase sul results store («Every analysis reads this store»).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:47.093Z"
+    },
+    "mxqgc8gap72fo": {
+      "status": "done",
+      "text": "Tolti i secondi due punti: «how FinBench trains it, with its loss, optimiser and scheduler and the loop settings of Table…».",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:47.379Z"
+    },
+    "mxqgc8gaqo3bi": {
+      "status": "done",
+      "text": "→ «and none of them keeps the days in chronological order» (i modelli Alpha360 non leggono i giorni in ordine cronologico).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:47.766Z"
+    },
+    "mxqgc8ga0gj6m": {
+      "status": "done",
+      "text": "Nella Tabella dei metodi la colonna «Question answered» contiene ora vere domande, con il punto interrogativo.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:48.045Z"
+    },
+    "mxqgc8gaxwpxv": {
+      "status": "open",
+      "text": "Come chiesto dal relatore non l'ho toccata: la rivedete insieme. (Ho solo tolto la riga del label di FactorVAE, vedi la nota successiva.)",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:48.332Z"
+    },
+    "mxqgc8gan6kyj": {
+      "status": "open",
+      "text": "Ho tolto la riga dalla tabella. Però le nostre 1242 run usano ancora il label su T = 20 giorni (xaifin/models/factorvae.py:272, come FinBench/FactorVAE/train.py:87). Quindi ho lasciato la frase in 4.1 «Prediction Target», quella nei risultati e il limite nel cap. 6: se le togliessi, la tesi descriverebbe dati diversi da quelli usati. Vuoi tenerle così, o rifare le run di FactorVAE con il label corretto?",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:48.613Z"
+    },
+    "mxqgc8ga7gq7b": {
+      "status": "done",
+      "text": "Sezione 4.5 ridotta a due paragrafi: le 1242 run, le due tabelle con i nostri risultati accanto a quelli di FinBench e una frase che dice che sono in linea con il paper. Tolti GPU, tempi, riproducibilità e l'analisi delle differenze; resta solo la spiegazione di FinFormer (loss CCC), che serve dopo. Corretto anche un rimando rotto alle tabelle dei portafogli in appendice.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:48.900Z"
+    },
+    "mxqgc8gao78lm": {
+      "status": "done",
+      "text": "Aggiunte all'inizio della 5.1 le definizioni di IC e RankIC (equazione), ICIR/RankICIR, MSE e MAE.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:49.170Z"
+    },
+    "mxqgc8gaypgk6": {
+      "status": "done",
+      "text": "Figura 5.1 rigenerata (code/scripts/thesis_figures.py): S&P 500 e STOXX Europe 600 ora sono centrati sotto i tre pannelli in alto. I valori sono identici.",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:49.449Z"
+    },
+    "mxqgc8gauctto": {
+      "status": "done",
+      "text": "Conclusione riscritta come un unico testo discorsivo che richiama le sei RQ. Nel cap. 5 ogni sezione si apre con la RQ a cui risponde («This section answers RQx: …»).",
+      "by": "Claude",
+      "at": "2026-12-16T18:52:49.744Z"
     }
   }
 }

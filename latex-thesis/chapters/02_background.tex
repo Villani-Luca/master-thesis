@@ -7,7 +7,7 @@
 \chapter{Background}
 \label{ch:background}
 
-This chapter covers what the rest of the thesis builds on: how machine learning is used to forecast stock returns, the six models studied here, and the literature on explaining what such models learn.
+This chapter defines the forecasting problem, describes the six models studied and reviews the methods that explain their predictions and the ways to evaluate these explanations.
 
 % ===========================================================================
 \section{Machine Learning for Stock Forecasting}
@@ -15,58 +15,48 @@ This chapter covers what the rest of the thesis builds on: how machine learning 
 
 \subsection{The Forecasting Pipeline}
 
-The survey by Cavalcante et al.~\cite{cavalcante2016computational} describes the typical pipeline of computational intelligence systems for financial markets: raw market data are collected and preprocessed, informative features are extracted, a model forecasts future market movements, and the forecasts drive a trading or allocation decision. In equity forecasting the raw data are usually daily \emph{OHLCV} series (open, high, low and close prices and traded volume) of every asset in an \emph{investment universe}, i.e.\ the set of tradable assets from which the model selects, such as the constituents of a stock index. The universe matters: it defines the opportunity set, and universes of different size and composition differ in liquidity, volatility and noise.
+The survey by Cavalcante et al.~\cite{cavalcante2016computational} describes the typical pipeline of computational intelligence systems for financial markets. Raw market data are collected and preprocessed, informative features are extracted, a model forecasts future market movements, and the forecasts drive a trading or allocation decision. FinBench~\cite{pederzoli2026finbench} implements the same pipeline, from the raw data to the portfolio, with a common protocol for all its models.
+
+An \emph{investment universe} is the set of assets among which an investor, or a model, can choose at a given time. It is usually defined by a market index: the universe of the Dow Jones Industrial Average, for example, contains the 30 stocks that belong to the index. Universes of different size and composition differ in liquidity, volatility and noise, and they determine which opportunities are available to a model. In equity forecasting the raw data are usually daily \emph{OHLCV} series (open, high, low and close prices and traded volume) of every stock of the universe.
 
 From the raw series a large number of features are engineered. The Qlib platform~\cite{yang2020qlib} standardised two widely used feature sets, which are the inputs of the models studied here:
 \begin{itemize}[noitemsep]
-    \item \textbf{Alpha158}: engineered factors computed from daily price and volume, namely candlestick descriptors (e.g.\ body and shadow lengths relative to the open price) and rolling operators (rate of change, moving averages, standard deviation, rolling-regression slope, $R^2$ and residual, extrema, quantiles, price--volume correlation, counts and sums of up and down moves, volume statistics) evaluated over windows of 5, 10, 20, 30 and 60 trading days. In the implementation used in this thesis the set contains 157 features, because the volume-weighted average price is not available as an input.
-    \item \textbf{Alpha360}: the raw close, open, high, low, volume-weighted average price (approximated by the typical price in the implementation used here) and volume of the last 60 trading days, with prices divided by the current close price and volumes by the current volume. Unlike Alpha158, it leaves the extraction of temporal patterns to the model.
+    \item \textbf{Alpha158}: engineered factors computed from daily price and volume, namely candlestick descriptors (e.g.\ body and shadow lengths relative to the open price) and rolling operators (rate of change, moving averages, standard deviation, rolling-regression slope, $R^2$ and residual, extrema, quantiles, price--volume correlation, counts and sums of up and down moves, volume statistics) evaluated over windows of 5, 10, 20, 30 and 60 trading days.
+    \item \textbf{Alpha360}: the raw close, open, high, low, volume-weighted average price and volume of the last 60 trading days, with prices divided by the current close price and volumes by the current volume. Unlike Alpha158, it leaves the extraction of temporal patterns to the model.
 \end{itemize}
 
 \subsection{Task Formulation}
 \label{sec:rw_task}
 
-Let $\mathcal{S}_t$ denote the stocks of the universe available on trading day $t$, and $p_{i,t}$ the adjusted close price of stock $i$. The models considered in this thesis are \emph{regression} models that forecast the return over a horizon of $L$ trading days,
+The notation follows the problem formulation of MASTER~\cite{li2024master}. Let $\mathcal{S}_t$ denote the stocks of the universe on trading day $t$. The features of stock $i \in \mathcal{S}_t$ on day $t$ form a vector $\mathbf{x}_{i,t} \in \mathbb{R}^F$, and $c_{i,t}$ is its \emph{adjusted} close price, i.e.\ the close price corrected for splits and dividends, so that the ratio of two adjusted prices measures the total return between the two days. On the prediction day $t$, a model receives the features of the last $T$ days, $\mathbf{x}_{i,t-T+1}, \dots, \mathbf{x}_{i,t}$, a lookback window of size $T \times F$, and forecasts the \emph{return ratio} of each stock over the next $L$ trading days,
 \begin{equation}
     \label{eq:rw_return}
-    r_{i,t} = \frac{p_{i,t+L} - p_{i,t}}{p_{i,t}},
+    \tilde{r}_{i,t}^{(L)} = \frac{c_{i,t+L} - c_{i,t}}{c_{i,t}}.
 \end{equation}
-from a lookback window $\mathbf{X}_{i,t}$ of $T$ days of features, a $T \times F$ matrix. Since the purpose of the forecast is to select the most promising stocks rather than to predict absolute returns, the target is usually normalised cross-sectionally, i.e.\ standardised across the stocks of the same day, so that it encodes the \emph{relative} performance of each stock~\cite{li2024master}. For the same reason, forecasts are evaluated with ranking metrics: the information coefficient $\mathrm{IC}_t$ is the Pearson correlation between predictions and realised returns across the stocks of day $t$, the $\mathrm{RankIC}_t$ is the corresponding Spearman correlation, and both are averaged over the test days; their ratios to their standard deviation (ICIR, RankICIR) measure consistency. Forecasts are finally turned into portfolios; the simplest strategy, and the one this thesis focuses on, is a \emph{long-only top-$k$} portfolio that holds, with equal weights, the $k$ stocks with the highest predicted return and is rebalanced every $L$ days.
+MASTER measures the change from day $t+1$ instead of day $t$; this thesis follows FinBench~\cite{pederzoli2026finbench}, which measures it from day $t$.
 
-Financial returns have a low signal-to-noise ratio~\cite{duan2022factorvae}, so correlations between forecasts and realised returns are small, and the ranking of stocks, and hence the composition of a top-$k$ portfolio, can change considerably with small changes in the predictions. This instability motivates the question of \emph{what} the models actually rely on. A relevant precedent comes from empirical asset pricing: comparing linear models, tree ensembles and neural networks trained on the same stock characteristics, Gu et al.~\cite{gu2020empirical} found that all methods agree on a small set of dominant predictive signals, namely variations of momentum, liquidity and volatility. Whether such agreement also holds for recent deep architectures trained on engineered alpha factors is one of the questions addressed in this thesis.
+\paragraph{Normalisation.} The purpose of the forecast is to select the most promising stocks rather than to predict absolute returns. The return ratio is therefore normalised across the stocks of the same day with a daily z-score, the \emph{cross-sectional z-score normalisation} (\texttt{CSZScoreNorm} in Qlib~\cite{yang2020qlib}):
+\begin{equation}
+    \label{eq:rw_label}
+    r_{i,t}^{(L)} = \frac{\tilde{r}_{i,t}^{(L)} - \mu_t^{(L)}}{\sigma_t^{(L)}},
+\end{equation}
+where $\mu_t^{(L)}$ and $\sigma_t^{(L)}$ are the mean and the standard deviation of the return ratios $\tilde{r}_{j,t}^{(L)}$ of the stocks $j \in \mathcal{S}_t$. The label therefore encodes the \emph{relative} performance of each stock~\cite{li2024master}. When the day and the horizon are clear from the context, the rest of the thesis writes $\tilde{r}_i$ and $r_i$.
+
+\paragraph{Metrics.} For the same reason, forecasts are evaluated with ranking metrics. The information coefficient $\mathrm{IC}_t$ is the Pearson correlation between the predictions and the labels across the stocks of day $t$, and $\mathrm{RankIC}_t$ is the corresponding Spearman correlation. Both are averaged over the test days, and their ratios to their standard deviation (ICIR, RankICIR) measure how consistent they are. Chapter~\ref{ch:results} gives the exact definitions.
+
+\paragraph{Portfolio.} The forecasts are then used to build a portfolio. This thesis considers the simplest strategy, a \emph{long-only top-$k$} portfolio. Every $L$ days, the portfolio buys in equal parts the $k$ stocks with the highest predicted return and holds them until the next rebalance.
+
+Financial returns have a low signal-to-noise ratio~\cite{duan2022factorvae}, so correlations between forecasts and realised returns are small, and the ranking of stocks, and hence the composition of a top-$k$ portfolio, can change considerably with small changes in the predictions. This instability motivates the question of \emph{what} the models actually rely on. Gu et al.~\cite{gu2020empirical} trained linear models, tree ensembles and neural networks on the same set of stock characteristics and found that all of them rely mostly on the same few predictors, namely measures of momentum, liquidity and volatility. One of the questions of this thesis is whether the deep architectures studied here, trained on engineered alpha features, also rely on the same inputs.
 
 \subsection{Benchmarking: FinBench}
 
-Comparing forecasting models is difficult because published results are often obtained on different markets, periods, features and evaluation protocols. FinBench~\cite{pederzoli2026finbench} re-implements a large set of classification, regression and ranking models under a common protocol and connects their predictions to portfolio construction. It covers about twenty models, which differ not only in architecture but also in their inputs: raw OHLCV series, the Alpha158 or Alpha360 feature sets, technical indicators, or relational and textual data such as sector graphs and news. FinBench distributes the data of several investment universes, among them the Dow Jones Industrial Average (DJI), the NASDAQ-100 and the EURO STOXX 50, together with the membership history of each index, and computes both alpha feature sets with its own implementation of the Qlib operators. Models are evaluated with a rolling scheme of five phases, each with four years of training, one of validation and one of testing, starting with training on 2015--2018, validation on 2019 and testing on 2020, and shifting forward by one year up to a test year of 2024. Three pairs of lookback and horizon are considered, $(T,L) \in \{(5,1), (20,5), (60,20)\}$, corresponding to daily, weekly and monthly investment horizons; for Alpha360 models the effective lookback is a single day, since each feature vector already covers 60 trading days. Every experiment is repeated with three random seeds. Regression models are scored with MSE and MAE on the cross-sectionally normalised target, and the predictions of every model are also turned into long-only top-$k$ portfolios, whose compound annual growth rate is compared with that of the market index. FinBench thus links forecasting accuracy to allocation, but it does not examine \emph{why} the models make their predictions.
+Comparing forecasting models is difficult because published results are often obtained on different markets, periods, features and evaluation protocols. FinBench~\cite{pederzoli2026finbench} re-implements a large set of classification, regression and ranking models under a common protocol and connects their predictions to portfolio construction. It covers about twenty models, which differ not only in architecture but also in their inputs: raw OHLCV series, the Alpha158 or Alpha360 feature sets, technical indicators, or relational and textual data such as sector graphs and news. FinBench distributes the data of several investment universes, together with the membership history of each index. Among them are the Dow Jones Industrial Average (DJI), an index of 30 large US companies; the NASDAQ-100, the 100 largest non-financial companies listed on the NASDAQ stock exchange; and the EURO STOXX 50 (SX5E), an index of 50 large companies of the countries of the euro area. FinBench computes both alpha feature sets with its own implementation of the Qlib operators. Models are evaluated with a rolling scheme of five phases, each with four years of training, one of validation and one of testing, starting with training on 2015--2018, validation on 2019 and testing on 2020, and shifting forward by one year up to a test year of 2024. Three pairs of lookback and horizon are considered, $(T,L) \in \{(5,1), (20,5), (60,20)\}$, corresponding to daily, weekly and monthly investment horizons; for Alpha360 models the effective lookback is a single day, since each feature vector already covers 60 trading days. Every experiment is repeated with three random seeds. Regression models are scored with MSE and MAE on the cross-sectionally normalised target, and the predictions of every model are also turned into long-only top-$k$ portfolios, whose compound annual growth rate is compared with that of the market index. FinBench thus links forecasting accuracy to allocation, but it does not examine \emph{why} the models make their predictions.
 
 % ===========================================================================
 \section{Forecasting Models}
 \label{sec:rw_models}
 
-This thesis studies six recent regression models that forecast the cross-sectionally normalised return of each stock from alpha features. They form two groups of directly comparable models: MASTER, MATCC and FactorVAE use Alpha158, while HIST, DiscoverPLF and FinFormer use Alpha360. Table~\ref{tab:rw_models} summarises their main characteristics. A common trait is important for explainability: all six are \emph{cross-sectional}, i.e.\ they process all the stocks of a day jointly, so the prediction for one stock also depends on the inputs of the others. Each model is described first as its authors proposed it and then as FinBench implements it, since the FinBench version is the one trained in this thesis. In the schemas that accompany the descriptions, shaded blocks are those that mix the stocks of a day.
-
-\begin{table}[H]
-    \centering
-    \footnotesize
-    \setlength{\tabcolsep}{4pt}
-    \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}m{2.7cm}>{\raggedright\arraybackslash}m{1.5cm}>{\raggedright\arraybackslash}m{1.9cm}>{\raggedright\arraybackslash}m{3.0cm}>{\raggedright\arraybackslash}m{2.0cm}>{\raggedright\arraybackslash}m{3.1cm}@{}}
-        \toprule
-        \textbf{Model} & \textbf{Features} & \textbf{Temporal encoder} & \textbf{Cross-sectional mechanism} & \textbf{Loss} & \textbf{Built-in interpretable signals} \\
-        \midrule
-        MASTER~\cite{li2024master} & Alpha158 + market & Transformer & inter-stock attention per time step & MSE & market-guided feature gate; attention maps \\
-        MATCC~\cite{cao2024matcc} & Alpha158 + market & RWKV & inter-stock attention per time step & MSE & trend vs.\ fluctuation components; attention maps \\
-        FactorVAE~\cite{duan2022factorvae} & Alpha158 & GRU & shared latent factors (global attention) & likelihood + KL & $\hat{y} = \alpha + \beta^{\top} z$; predicted variance \\
-        \midrule
-        HIST~\cite{xu2021hist} & Alpha360 & GRU & predefined and hidden concept graphs & MSE & shared vs.\ individual contributions \\
-        DiscoverPLF~\cite{hou2024discovering} & Alpha360 & latent-factor VAE & concept graphs (HIST-based) & reconstruction + prediction + KL & weights of the latent signal components \\
-        FinFormer~\cite{zu2023finformer} & Alpha360 & GRU & static and dynamic spatial attention & CCC & spatio-temporal fusion gate; attention maps \\
-        \bottomrule
-    \end{tabular}
-    \end{adjustbox}
-    \caption{The six forecasting models studied in this thesis. The upper group uses Alpha158 features and the lower group Alpha360 features; losses refer to the original papers (CCC: concordance correlation coefficient).}
-    \label{tab:rw_models}
-\end{table}
+This thesis studies six regression models, published between 2021 and 2024, that forecast the cross-sectionally normalised return of each stock from alpha features. They form two groups of three models that receive the same input features. MASTER~\cite{li2024master}, MATCC~\cite{cao2024matcc} and FactorVAE~\cite{duan2022factorvae} use Alpha158, while HIST~\cite{xu2021hist}, DiscoverPLF~\cite{hou2024discovering} and FinFormer~\cite{zu2023finformer} use Alpha360. All six models are \emph{cross-sectional}: they process all the stocks of a day jointly, so the prediction for one stock also depends on the inputs of the others, which matters for their explanation. Each model is described here as its authors proposed it; the details of the implementation trained in this thesis are given in Chapter~\ref{ch:experiments}. In the schemas that accompany the descriptions, shaded blocks are those that mix the stocks of a day, and the dashed box at the bottom gives the training loss.
 
 % ---------------------------------------------------------------------------
 \subsection{Common Building Blocks}
@@ -74,7 +64,7 @@ This thesis studies six recent regression models that forecast the cross-section
 
 On each trading day $t$ a model receives a tensor $\mathbf{X}_t \in \mathbb{R}^{N \times T \times F}$ with the lookback windows of the $N$ stocks of the universe, $T$ days of $F$ features each, and returns one score $s_i$ per stock. Every model follows the same pattern: a \emph{temporal encoder} summarises the window of each stock into a vector, a \emph{cross-sectional module} lets the representations of the stocks interact, and a small \emph{head} maps the result to the score. The six models differ in how they implement the first two steps, which are built from three families of components.
 
-\paragraph{Recurrent encoders.} A gated recurrent unit (GRU) reads a sequence $\mathbf{x}_1, \dots, \mathbf{x}_T$ one step at a time and updates a hidden state $\mathbf{h}_\tau$:
+\paragraph{Recurrent encoders.} A gated recurrent unit (GRU)~\cite{cho2014learning} reads a sequence $\mathbf{x}_1, \dots, \mathbf{x}_T$ one step at a time and updates a hidden state $\mathbf{h}_\tau$, here in the formulation of Chung et al.~\cite{chung2014empirical}:
 \begin{equation}
     \label{eq:rw_gru}
     \begin{aligned}
@@ -98,7 +88,7 @@ where $d$ is the dimension of the keys and the softmax is taken over each row. E
     \label{eq:rw_elbo}
     \mathcal{L}(\theta, \phi) = \mathbb{E}_{q_\phi(\mathbf{z} \mid \mathbf{y})}\big[\log p_\theta(\mathbf{y} \mid \mathbf{z})\big] - \operatorname{KL}\big(q_\phi(\mathbf{z} \mid \mathbf{y}) \,\|\, p(\mathbf{z})\big),
 \end{equation}
-a reconstruction term minus the Kullback--Leibler divergence between the approximate posterior and a prior $p(\mathbf{z})$. Sampling is made differentiable by the reparameterisation $\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\epsilon}$ with $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$. Two of the six models, FactorVAE and DiscoverPLF, use this machinery to infer latent factors that drive the returns or the inputs. At inference time both replace the sample by its mean, so that their predictions are deterministic.
+a reconstruction term minus the Kullback--Leibler divergence~\cite{kullback1951information} between the approximate posterior and a prior $p(\mathbf{z})$. Sampling is made differentiable by the reparameterisation $\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\epsilon}$ with $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$. FactorVAE and DiscoverPLF, described below, are built on this framework.
 
 % ---------------------------------------------------------------------------
 \subsection{MASTER}
@@ -118,18 +108,19 @@ where $\beta$ is a temperature. Since the softmax sums to one, the coefficients 
 \end{equation}
 and a linear layer maps $\mathbf{e}_i$ to the score $s_i$.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
     \centering
     \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}[node distance=3.5mm]
-        \node[mdlin] (x) {Alpha158 window of stock $i$: $T \times 157$};
+        \node[mdlin] (x) {Alpha158 window of stock $i$: $T \times F$};
         \node[mdlblk, below=of x] (gate) {Market-guided gate\\$\tilde{\mathbf{x}}_{i,\tau} = \alpha(\mathbf{m}_t) \odot \mathbf{x}_{i,\tau}$};
-        \node[mdlside, right=8mm of gate] (m) {Market status $\mathbf{m}_t$\\63 (US) or 42 (EU) features};
+        \node[mdlside, right=8mm of gate] (m) {Market status $\mathbf{m}_t$\\statistics of the market index};
         \node[mdlblk, below=of gate] (emb) {Linear embedding and positional encoding};
         \node[mdlblk, below=of emb] (intra) {Intra-stock aggregation\\self-attention over the $T$ days of the stock};
         \node[mdlxs, below=of intra] (inter) {Inter-stock aggregation\\attention over the $N$ stocks at each day};
         \node[mdlblk, below=of inter] (temp) {Temporal aggregation\\attention with the last day as query};
         \node[mdlin, below=of temp] (out) {Linear predictor: score $s_i$};
+        \node[mdlside, below=of out] (loss) {Loss: MSE between $s_i$ and the label};
         \draw[mdlarr] (x) -- (gate);
         \draw[mdlarr] (m) -- (gate);
         \draw[mdlarr] (gate) -- (emb);
@@ -137,14 +128,13 @@ and a linear layer maps $\mathbf{e}_i$ to the score $s_i$.
         \draw[mdlarr] (intra) -- (inter);
         \draw[mdlarr] (inter) -- (temp);
         \draw[mdlarr] (temp) -- (out);
+        \draw[mdlarr, dashed] (out) -- (loss);
         \centreschema
     \end{tikzpicture}
     \end{adjustbox}
-    \caption{MASTER as implemented in FinBench. The market status rescales the features of all stocks before encoding; the shaded block mixes the stocks of the day.}
+    \caption{MASTER~\cite{li2024master}. The market status rescales the features of all stocks before encoding; the shaded block mixes the stocks of the day.}
     \label{fig:rw_master}
 \end{figure}
-
-\paragraph{Implementation.} In FinBench the inputs are the 157 Alpha158 features of each stock, followed by the market features of the universe: 63 for the US universes and 42 for the European ones, statistics of the index price and volume over past windows, of which the gate reads the values on the last day of the window. The model has an embedding dimension of 256, four heads in the intra-stock layer and two in the inter-stock layer, dropout 0.5 and a gate temperature $\beta = 5$. The training labels are the forward returns with the 2.5\% most extreme values on each side removed and the rest standardised across the stocks of the day; the loss is the mean squared error.
 
 \paragraph{Built-in signals.} The gate coefficients $\alpha(\mathbf{m}_t)$ are a learned, market-dependent importance of each Alpha158 feature, one vector per day, and the three attention layers expose which days and which stocks each representation draws on.
 
@@ -153,20 +143,20 @@ and a linear layer maps $\mathbf{e}_i$ to the score $s_i$.
 \subsection{MATCC}
 \label{sec:rw_matcc}
 
-MATCC~\cite{cao2024matcc} adopts the problem formulation of MASTER and changes three of its components. Its authors argue that the market should guide the prediction through its \emph{trend}, extracted explicitly, rather than through a reweighting of the features; that the series of each stock mixes a slow trend with short-term fluctuations, which are better modelled separately; and that the dependencies across the days of a stock are better captured by a model that respects the order of time.
+MATCC~\cite{cao2024matcc} starts from the architecture of MASTER and changes three of its components. The market guides the prediction through its \emph{trend}, extracted explicitly, rather than through a reweighting of the features. The series of each stock, which mixes a slow trend with short-term fluctuations, is split into these two parts, which are modelled separately. Finally, the dependencies across the days of a stock are captured by a recurrent model that respects the order of time.
 
 \paragraph{Architecture.} Figure~\ref{fig:rw_matcc} shows the model. The \emph{market trend guidance} module reads the market features over the whole window, maps them to the dimension of the stock features with a linear layer, aggregates them over time with a depthwise convolution and a linear projection, and obtains one vector $\mathbf{g}_t \in \mathbb{R}^{F}$ per day, which is \emph{added} to the features of every stock at every step: $\tilde{\mathbf{x}}_{i,\tau} = \mathbf{x}_{i,\tau} + \mathbf{g}_t$. After a linear embedding, a \emph{trend--fluctuation decomposition} splits each embedded series into a trend, its moving average, and a fluctuation, the residual; each part is transformed by its own linear map along the time axis and the two are summed. The temporal encoder is a block of RWKV~\cite{peng2023rwkv}, a recurrent architecture whose \emph{time-mixing} layer works like a causal attention with learned decays,
 \begin{equation}
     \label{eq:rw_rwkv}
     \mathbf{o}_\tau = \sigma(\mathbf{r}_\tau) \odot \frac{\sum_{u \leq \tau} w_{\tau, u}\, e^{\mathbf{k}_u} \odot \mathbf{v}_u}{\sum_{u \leq \tau} e^{\mathbf{k}_u}},
 \end{equation}
-where $\mathbf{k}_u$, $\mathbf{v}_u$ and the receptance $\mathbf{r}_\tau$ are linear projections of the input, and $w_{\tau, u}$ a learned weight, initialised to decay with the distance $\tau - u$ between the two days, followed by a \emph{channel-mixing} feed-forward layer. Unlike the attention of MASTER, each day can only draw on the days before it. Inter-stock attention at each step, a temporal aggregation that uses the last day as query, as in MASTER, and a linear predictor complete the model.
+where $\mathbf{k}_u$, $\mathbf{v}_u$ and the receptance $\mathbf{r}_\tau$ are linear projections of the input, and $w_{\tau, u}$ a learned weight, initialised to decay with the distance $\tau - u$ between the two days, followed by a \emph{channel-mixing} feed-forward layer. At each time step, the model uses only the current and preceding observations. Inter-stock attention at each step, a temporal aggregation that uses the last day as query and a linear predictor complete the model.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
     \centering
     \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}[node distance=3.5mm]
-        \node[mdlin] (x) {Alpha158 window of stock $i$: $T \times 157$};
+        \node[mdlin] (x) {Alpha158 window of stock $i$: $T \times F$};
         \node[mdlblk, below=of x] (guide) {Market trend guidance\\$\tilde{\mathbf{x}}_{i,\tau} = \mathbf{x}_{i,\tau} + \mathbf{g}_t$};
         \node[mdlside, right=8mm of guide] (m) {Market features over the window\\linear map, depthwise convolution, projection $\rightarrow \mathbf{g}_t$};
         \node[mdlblk, below=of guide] (emb) {Linear embedding};
@@ -175,6 +165,7 @@ where $\mathbf{k}_u$, $\mathbf{v}_u$ and the receptance $\mathbf{r}_\tau$ are li
         \node[mdlxs, below=of rwkv] (inter) {Inter-stock attention at each day};
         \node[mdlblk, below=of inter] (temp) {Temporal aggregation\\attention with the last day as query};
         \node[mdlin, below=of temp] (out) {Linear predictor: score $s_i$};
+        \node[mdlside, below=of out] (loss) {Loss: MSE between $s_i$ and the label};
         \draw[mdlarr] (x) -- (guide);
         \draw[mdlarr] (m) -- (guide);
         \draw[mdlarr] (guide) -- (emb);
@@ -183,14 +174,13 @@ where $\mathbf{k}_u$, $\mathbf{v}_u$ and the receptance $\mathbf{r}_\tau$ are li
         \draw[mdlarr] (rwkv) -- (inter);
         \draw[mdlarr] (inter) -- (temp);
         \draw[mdlarr] (temp) -- (out);
+        \draw[mdlarr, dashed] (out) -- (loss);
         \centreschema
     \end{tikzpicture}
     \end{adjustbox}
-    \caption{MATCC as implemented in FinBench. The market trend is added to the features instead of rescaling them, and an RWKV block replaces MASTER's intra-stock Transformer.}
+    \caption{MATCC~\cite{cao2024matcc}. The market trend is added to the features instead of rescaling them, and an RWKV block replaces MASTER's intra-stock Transformer.}
     \label{fig:rw_matcc}
 \end{figure}
-
-\paragraph{Implementation.} FinBench's MATCC uses the same inputs, labels and loss as MASTER, with an embedding dimension of 256, a moving-average window of three days and two heads in the inter-stock attention. It is trained for 70 epochs with weight decay and a schedule of the learning rate that combines a warm-up with cosine restarts.
 
 \paragraph{Built-in signals.} The model has no per-feature gate, so the importance of the features can only be estimated post hoc. It exposes the inter-stock and temporal attention weights, the relative size of its trend and fluctuation branches, and the market trend vector added to the inputs.
 
@@ -204,43 +194,43 @@ FactorVAE~\cite{duan2022factorvae} builds on the dynamic factor models of empiri
     \label{eq:rw_factor_model}
     y_i = \alpha_i + \sum_{k=1}^{K} \beta_{i,k}\, z_k + \epsilon_i .
 \end{equation}
-In a \emph{dynamic} factor model the exposures $\beta_{i,k}$ and the factors $z_k$ change over time and are learned from the data. The authors observe that financial data have a low signal-to-noise ratio, which makes such factors hard to learn from historical features alone, and they turn the problem into a variational one: an encoder that sees the \emph{future} returns infers the factors that best explain them, and a predictor that sees only the past learns to approximate these factors. During training the posterior factors act as a teacher for the prior ones; at inference only the predictor is used.
+In a \emph{dynamic} factor model the exposures $\beta_{i,k}$ and the factors $z_k$ change over time and are learned from the data. Duan et al.~\cite{duan2022factorvae} observe that financial data have a low signal-to-noise ratio, which makes such factors hard to learn from historical features alone. FactorVAE therefore turns the problem into a variational one: an encoder that sees the \emph{future} returns infers the factors that best explain them, and a predictor that sees only the past learns to approximate these factors. During training the posterior factors act as a teacher for the prior ones; at inference only the predictor is used.
 
 \paragraph{Architecture.} The model has four parts (Figure~\ref{fig:rw_factorvae}). The \emph{feature extractor} normalises the features of each day with a layer normalisation, applies a linear layer and a GRU, and keeps its last state as the latent representation $\mathbf{e}_i$ of the stock. The \emph{factor encoder}, used only in training, forms $M$ portfolios whose weights are a softmax across the stocks of a linear function of $\mathbf{e}_i$, computes their realised returns from the future returns $\mathbf{y}$, and maps them to the mean and standard deviation of the posterior factors, $(\boldsymbol{\mu}_{\text{post}}, \boldsymbol{\sigma}_{\text{post}})$. The \emph{factor decoder} turns the representation of each stock into a distribution of its idiosyncratic return, $\alpha_i \sim \mathcal{N}(\mu_\alpha(\mathbf{e}_i), \sigma_\alpha^2(\mathbf{e}_i))$, and into exposures $\boldsymbol{\beta}_i = \mathbf{W}_\beta \mathbf{e}_i$, and combines them with factors of mean $\boldsymbol{\mu}_z$ and standard deviation $\boldsymbol{\sigma}_z$ into a Gaussian return,
 \begin{equation}
     \label{eq:rw_factorvae}
     \hat{y}_i \sim \mathcal{N}\Big(\mu_\alpha(\mathbf{e}_i) + \boldsymbol{\beta}_i^{\top} \boldsymbol{\mu}_z,\; \sigma_\alpha^2(\mathbf{e}_i) + \textstyle\sum_{k} \beta_{i,k}^2\, \sigma_{z,k}^2\Big).
 \end{equation}
-The \emph{factor predictor} estimates the prior factors from the representations alone: each of its $K$ heads has a learned query that attends over all the stocks of the day, and a small network maps the $K$ summaries to the prior means and standard deviations $(\boldsymbol{\mu}_{\text{prior}}, \boldsymbol{\sigma}_{\text{prior}})$. The training loss is the reconstruction error of the returns, computed with the posterior factors, plus the KL divergence between the posterior and the prior factors, as in the evidence lower bound of a VAE. At inference time the factors come from the predictor, and the prediction of stock $i$ is the mean of the Gaussian return computed with the prior factors, $\mu_\alpha(\mathbf{e}_i) + \boldsymbol{\beta}_i^{\top} \boldsymbol{\mu}_{\text{prior}}$.
+The \emph{factor predictor} estimates the prior factors from the representations alone: each of its $K$ heads has a learned query that attends over all the stocks of the day, and a small network maps the $K$ summaries to the prior means and standard deviations $(\boldsymbol{\mu}_{\text{prior}}, \boldsymbol{\sigma}_{\text{prior}})$. The training loss is the negative log-likelihood of the realised returns under the Gaussian of Equation~\eqref{eq:rw_factorvae} computed with the posterior factors, plus the KL divergence between the posterior and the prior factors weighted by a coefficient $\gamma$, in analogy with the evidence lower bound of a VAE. At inference time the factors come from the predictor, and the prediction of stock $i$ is the mean of the Gaussian return computed with the prior factors, $\mu_\alpha(\mathbf{e}_i) + \boldsymbol{\beta}_i^{\top} \boldsymbol{\mu}_{\text{prior}}$.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
     \centering
     \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}
-        \node[mdlin, text width=4.4cm] (x) at (0, 0) {Alpha158 window of stock $i$: $T \times 157$};
+        \node[mdlin, text width=4.4cm] (x) at (0, 0) {Alpha158 window of stock $i$: $T \times F$};
         \node[mdlblk, text width=4.4cm] (ext) at (0, -1.5) {Feature extractor\\layer norm, linear, GRU $\rightarrow \mathbf{e}_i$};
         \node[mdlside, text width=2.0cm] (y) at (5.2, -1.5) {Future returns $\mathbf{y}$\\(training only)};
         \node[mdlxs, text width=4.0cm] (pred) at (-3.6, -3.4) {Factor predictor\\$K$ attention heads over all stocks $\rightarrow \boldsymbol{\mu}_{\text{prior}}, \boldsymbol{\sigma}_{\text{prior}}$};
         \node[mdlxs, text width=4.0cm, dashed] (enc) at (3.6, -3.4) {Factor encoder (training only)\\$M$ portfolios of stocks $\rightarrow \boldsymbol{\mu}_{\text{post}}, \boldsymbol{\sigma}_{\text{post}}$};
         \node[mdlblk, text width=4.4cm] (dec) at (0, -5.4) {Factor decoder\\$\alpha_i$, $\boldsymbol{\beta}_i$ from $\mathbf{e}_i$; $\hat{y}_i = \alpha_i + \boldsymbol{\beta}_i^{\top} \mathbf{z}$};
-        \node[mdlin, text width=4.4cm] (out) at (0, -6.9) {Score $s_i$: mean of $\hat{y}_i$ with prior factors};
+        \node[mdlin, text width=4.0cm] (out) at (-3.0, -7.4) {Inference: score $s_i$, mean of $\hat{y}_i$ with the prior factors};
+        \node[mdlside, text width=4.0cm] (loss) at (3.0, -7.4) {Training loss: negative log-likelihood of $\mathbf{y}$ with the posterior factors $+\, \gamma\,$KL};
         \draw[mdlarr] (x) -- (ext);
         \draw[mdlarr] (ext.west) -| (pred.north);
         \draw[mdlarr] (ext.east) -| ([xshift=-6mm]enc.north);
         \draw[mdlarr] (y.south) -- (y.south |- enc.north);
         \draw[mdlarr] (ext.south) -- (dec.north);
-        \draw[mdlarr] (pred.south) |- node[pos=0.75, above, font=\scriptsize] {inference} (dec.west);
-        \draw[mdlarr, dashed] (enc.south) |- node[pos=0.75, above, font=\scriptsize] {training} (dec.east);
+        \draw[mdlarr] (pred.south) |- node[pos=0.35, left, font=\scriptsize] {prior factors} (dec.west);
+        \draw[mdlarr, dashed] (enc.south) |- node[pos=0.35, right, font=\scriptsize] {posterior factors} (dec.east);
         \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, dotted, thick] (pred.east) -- node[pos=0.25, above, font=\scriptsize] {KL} (enc.west);
-        \draw[mdlarr] (dec) -- (out);
+        \draw[mdlarr] ([xshift=-1.4cm]dec.south) -- ([xshift=-1.4cm]dec.south |- out.north);
+        \draw[mdlarr, dashed] ([xshift=1.4cm]dec.south) -- ([xshift=1.4cm]dec.south |- loss.north);
         \centreschema
     \end{tikzpicture}
     \end{adjustbox}
-    \caption{FactorVAE. In training the factors come from the encoder, which sees the future returns, and the predictor is pulled towards them by the KL term; at inference the factors come from the predictor. Shaded blocks mix the stocks of the day.}
+    \caption{FactorVAE~\cite{duan2022factorvae}. Dashed: the training path, in which the factors come from the encoder, which sees the future returns, the loss is computed with these posterior factors and the KL term pulls the predictor towards them. Solid: the inference path, in which the factors come from the predictor and give the score. Shaded blocks mix the stocks of the day.}
     \label{fig:rw_factorvae}
 \end{figure}
-
-\paragraph{Implementation.} FinBench's FactorVAE uses a latent dimension of 64, $K = 96$ factors and $M = 128$ portfolios, and replaces the log-likelihood of the original paper with the mean squared error of the reconstruction. Two details of its evaluation code matter for this thesis: the published test predictions are computed with the posterior factors, which see the labels, and they are random samples rather than means. Both are corrected in this thesis, where the test predictions are the mean of the distribution obtained with the prior factors.
 
 \paragraph{Built-in signals.} The mean prediction decomposes exactly into the idiosyncratic part $\mu_\alpha(\mathbf{e}_i)$ and one contribution $\beta_{i,k}\mu_{\text{prior},k}$ per factor, and the predicted standard deviation is an estimate of the risk of each stock. The factors themselves have no predefined meaning, so the decomposition tells how much of a prediction is shared with other stocks, but not through which inputs.
 
@@ -249,22 +239,23 @@ The \emph{factor predictor} estimates the prior factors from the representations
 \subsection{HIST}
 \label{sec:rw_hist}
 
-HIST~\cite{xu2021hist} models the information that stocks share through \emph{concepts}: sectors, industries, business lines and other groupings whose members tend to move together. Earlier graph-based models rely on predefined relations only. The authors argue that predefined concepts are incomplete and partly outdated, that some of the shared information comes from \emph{hidden} concepts that no taxonomy records, and that what remains after removing both kinds of shared information is specific to each stock. HIST therefore decomposes the representation of each stock into three parts and forecasts from each of them.
+HIST~\cite{xu2021hist} models the information that stocks share through \emph{concepts}: sectors, industries, business lines and other groupings whose members tend to move together. Earlier graph-based models rely on predefined relations only. HIST starts from the view that predefined concepts are incomplete and partly outdated, that some of the shared information comes from \emph{hidden} concepts that no taxonomy records, and that what remains after removing both kinds of shared information is specific to each stock. HIST therefore decomposes the representation of each stock into three parts and forecasts from each of them.
 
 \paragraph{Architecture.} A two-layer GRU encodes the input of each stock into a vector $\mathbf{x}_i$. Three modules follow in a chain (Figure~\ref{fig:rw_hist}). The \emph{predefined concept module} starts from a stock-to-concept membership matrix: the initial representation of each concept is the average of its members' vectors weighted by their market capitalisation. Each concept is then refined by attending over all the stocks of the day, and each stock receives the concepts it is most similar to, with weights given by a softmax over the cosine similarities between $\mathbf{x}_i$ and the concept representations. The result, the information stock $i$ shares through predefined concepts, passes through a \emph{forecast} layer, which contributes to the prediction, and a \emph{backcast} layer, which is subtracted from $\mathbf{x}_i$. On the residual, the \emph{hidden concept module} treats every stock as a candidate concept, links each stock to its most similar other stocks by cosine similarity, and repeats the same aggregation, forecast and backcast. The \emph{individual module} maps what remains, $\mathbf{x}_i$ minus both backcasts, to a third forecast. In the original paper the three forecasts are summed.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
     \centering
     \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}[node distance=5mm]
         \node[mdlin, text width=4.6cm] (x) {Alpha360 vector of stock $i$\\read as 60 steps $\times$ 6 values};
         \node[mdlblk, text width=4.6cm, below=of x] (gru) {Two-layer GRU $\rightarrow \mathbf{x}_i$};
-        \node[mdlxs, text width=4.6cm, below=of gru] (pre) {Predefined concept module\\concepts from GICS and Wikidata};
+        \node[mdlxs, text width=4.6cm, below=of gru] (pre) {Predefined concept module\\e.g.\ sectors and industries};
         \node[mdlside, left=6mm of pre] (c) {Stock--concept matrix, market capitalisation};
         \node[mdlxs, text width=4.6cm, below=8mm of pre] (hid) {Hidden concept module\\concepts from similar stocks};
         \node[mdlblk, text width=4.6cm, below=8mm of hid] (ind) {Individual module};
         \node[draw, circle, inner sep=1pt, font=\small, right=14mm of hid] (sum) {$+$};
-        \node[mdlin, text width=2.0cm, right=6mm of sum] (out) {Linear layer: score $s_i$};
+        \node[mdlin, text width=2.0cm, right=6mm of sum] (out) {Score $s_i$};
+        \node[mdlside, text width=2.4cm, below=8mm of out] (loss) {Loss: MSE between $s_i$ and the label};
         \draw[mdlarr] (x) -- (gru);
         \draw[mdlarr] (gru) -- (pre);
         \draw[mdlarr] (c) -- (pre);
@@ -274,14 +265,13 @@ HIST~\cite{xu2021hist} models the information that stocks share through \emph{co
         \draw[mdlarr] (hid.east) -- node[above, font=\scriptsize] {forecast} (sum.west);
         \draw[mdlarr] (ind.east) -| node[pos=0.25, below, font=\scriptsize] {forecast} (sum.south);
         \draw[mdlarr] (sum) -- (out);
+        \draw[mdlarr, dashed] (out) -- (loss);
         \centreschema
     \end{tikzpicture}
     \end{adjustbox}
     \caption{HIST. Each module removes from the stock representation the information it explains (backcast) and contributes one forecast; the prediction is the sum of the three. Shaded blocks mix the stocks of the day.}
     \label{fig:rw_hist}
 \end{figure}
-
-\paragraph{Implementation.} FinBench's HIST reads the 360 Alpha360 values of each stock as a sequence of 60 steps of six values, uses a hidden dimension of 64, links each stock to its single most similar stock in the hidden concept module, and takes its predefined concepts from FinBench's concept matrix, which combines the GICS sector and industry of each company with relations between companies recorded in Wikidata. Instead of summing three scalar forecasts, it sums the three forecast vectors and applies one linear layer; since the layer is linear, the prediction still decomposes exactly into three contributions. The model is trained with the mean squared error on the standardised labels. The order in which the implementation arranges the 360 inputs into the 60 steps does not follow the calendar, so the recurrent layers do not read the days in chronological order.
 
 \paragraph{Built-in signals.} The decomposition of each prediction into a predefined-concept, a hidden-concept and an individual contribution is a direct measure of how much of a forecast comes from information shared with other stocks, and the attention weights between stocks and concepts show which concepts a stock draws on.
 
@@ -290,21 +280,22 @@ HIST~\cite{xu2021hist} models the information that stocks share through \emph{co
 \subsection{DiscoverPLF}
 \label{sec:rw_discoverplf}
 
-DiscoverPLF~\cite{hou2024discovering} is a general method for time series forecasting, which its authors also apply to stock trends. They observe that real-world series such as stock prices are driven by many factors that cannot be observed, that the observed series are often too irregular to forecast directly, and that fixed decompositions into trend and seasonality fail when the series show no explicit regularity. They propose instead to \emph{infer} latent factors from the observations and to group them into a few independent \emph{signal components} with three properties: each component is easy to forecast from its own past (\emph{predictability}), together they suffice to reconstruct the observations (\emph{sufficiency}), and they can be learned reliably from the data (\emph{identifiability}). Future values are then forecast in the space of the latent factors rather than in that of the observations.
+DiscoverPLF~\cite{hou2024discovering} is a general method for time series forecasting, which Hou et al.\ also apply to stock trends. They observe that real-world series such as stock prices are driven by many factors that cannot be observed, that the observed series are often too irregular to forecast directly, and that fixed decompositions into trend and seasonality fail when the series show no explicit regularity. DiscoverPLF therefore \emph{infers} latent factors from the observations and groups them into a few independent \emph{signal components} with three properties: each component is easy to forecast from its own past (\emph{predictability}), together they suffice to reconstruct the observations (\emph{sufficiency}), and they can be learned reliably from the data (\emph{identifiability}). Future values are then forecast in the space of the latent factors rather than in that of the observations.
 
-\paragraph{Architecture.} Figure~\ref{fig:rw_discoverplf} shows the model used for stocks. The input of each stock, six price and volume series over 60 days, enters three causal convolutional encoders with dilations 1, 2 and 5, one per signal component, which look at the series at three temporal scales. Each encoder outputs, for every day, the mean and variance of a latent vector; in training the latents are sampled with the reparameterisation trick, at inference they are set to their means. A \emph{decoder} maps the latents of each component back to the six input series, and an attention between the reconstructions and the actual inputs weighs the three components on each day; the weighted reconstruction enters the evidence lower bound of a VAE, and the daily weights, averaged over the window, give one weight $\pi_{i,k}$ per stock and component. The \emph{latent dynamics} of each component are modelled by a GRU that reads the component's latents every $d_k$ days, $d_k$ being its dilation; its states, mapped back to the input series, must match the inputs of the next day it reads, which enforces predictability. A second GRU summarises the sequence, extended with the last state of the first, into a representation $\mathbf{r}_i^{(k)}$. The three representations are combined with the component weights, $\mathbf{r}_i = \sum_k \pi_{i,k} \mathbf{r}_i^{(k)}$, and passed to the concept modules of HIST, which produce the score.
+\paragraph{Architecture.} Figure~\ref{fig:rw_discoverplf} shows the model used for stocks. The input of each stock, six price and volume series over 60 days, enters three causal convolutional encoders with dilations 1, 2 and 5, one per signal component, which look at the series at three temporal scales. Each encoder outputs, for every day, the mean and variance of a latent vector; in training the latents are sampled with the reparameterisation trick, at inference they are set to their means. A \emph{decoder} maps the latents of each component back to the six input series, and an attention between the reconstructions and the actual inputs weighs the three components on each day; the weighted reconstruction enters the evidence lower bound of a VAE, and the daily weights, averaged over the window, give one weight $\pi_{i,k}$ per stock and component. The \emph{latent dynamics} of each component are modelled by a sequence model that reads the component's latents every $d_k$ days, $d_k$ being its dilation, and predicts the latent of the following day. The observed and the predicted latents are paired, which fills the days skipped by the dilation, and a second GRU summarises the pairs into a representation $\mathbf{r}_i^{(k)}$. For stocks, the paper trains the model with the mean squared error of the predicted return together with the evidence lower bound of the latents, i.e.\ the reconstruction error of the inputs and a KL term; the prediction of the next latent is learned through these terms rather than through a loss of its own. The three representations are combined with the component weights, $\mathbf{r}_i = \sum_k \pi_{i,k} \mathbf{r}_i^{(k)}$, and passed to the concept modules of HIST, which produce the score.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
     \centering
     \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}[node distance=5mm]
         \node[mdlin, text width=5.2cm] (x) {Alpha360 vector of stock $i$\\read as 6 series $\times$ 60 days};
         \node[mdlblk, text width=5.2cm, below=of x] (enc) {Three causal convolutional encoders\\dilations 1, 2, 5 $\rightarrow$ latent factors of three signal components};
-        \node[mdlblk, text width=5.2cm, below=8mm of enc] (dyn) {Latent dynamics, one per component\\GRU on every $d_k$-th day, predicts the next step $\rightarrow \mathbf{r}_i^{(k)}$};
+        \node[mdlblk, text width=5.2cm, below=8mm of enc] (dyn) {Latent dynamics, one per component\\every $d_k$-th latent and the predicted next latent, GRU $\rightarrow \mathbf{r}_i^{(k)}$};
         \node[mdlside, text width=3.4cm, left=8mm of dyn] (dec) {Decoder\\reconstructs the inputs; attention gives weights $\pi_{i,k}$};
         \node[mdlblk, text width=5.2cm, below=of dyn] (comb) {Combination $\mathbf{r}_i = \sum_k \pi_{i,k} \mathbf{r}_i^{(k)}$};
         \node[mdlxs, text width=5.2cm, below=of comb] (hist) {HIST concept modules\\predefined, hidden, individual};
         \node[mdlin, text width=5.2cm, below=of hist] (out) {Score $s_i$};
+        \node[mdlside, text width=5.2cm, below=of out] (loss) {Loss: MSE of the prediction + reconstruction error + KL};
         \draw[mdlarr] (x) -- (enc);
         \draw[mdlarr] (enc) -- (dyn);
         \draw[mdlarr] (enc.west) -| (dec.north);
@@ -312,14 +303,13 @@ DiscoverPLF~\cite{hou2024discovering} is a general method for time series foreca
         \draw[mdlarr] (dyn) -- (comb);
         \draw[mdlarr] (comb) -- (hist);
         \draw[mdlarr] (hist) -- (out);
+        \draw[mdlarr, dashed] (out) -- (loss);
         \centreschema
     \end{tikzpicture}
     \end{adjustbox}
-    \caption{DiscoverPLF as implemented in FinBench, combined with the concept modules of HIST. The decoder and the prediction of the next latent also provide the auxiliary losses of training. The shaded block mixes the stocks of the day.}
+    \caption{DiscoverPLF~\cite{hou2024discovering} combined with the concept modules of HIST, as in the stock experiments of the original paper. The decoder provides the reconstruction term of the loss. The shaded block mixes the stocks of the day.}
     \label{fig:rw_discoverplf}
 \end{figure}
-
-\paragraph{Implementation.} FinBench's DiscoverPLF keeps the combination with HIST used in the stock experiments of the paper, with a latent dimension of 128 and the same concept data as HIST. The loss is the mean squared error of the prediction plus 0.05 times the sum of the reconstruction error, the KL divergence, weighted by a coefficient that grows during training, and the error of the latent dynamics in predicting the next inputs. As for HIST, the 360 inputs are arranged into the 60 days in an order that does not follow the calendar.
 
 \paragraph{Built-in signals.} The component weights $\pi_{i,k}$ say, for each stock and day, which temporal scale the prediction relies on, and the HIST modules provide the decomposition into shared and individual contributions. The latent factors themselves have no predefined meaning.
 
@@ -328,21 +318,21 @@ DiscoverPLF~\cite{hou2024discovering} is a general method for time series foreca
 \subsection{FinFormer}
 \label{sec:rw_finformer}
 
-FinFormer~\cite{zu2023finformer} is a spatio-temporal model: it treats the relations among stocks as a \emph{spatial} dimension next to the temporal one. Its authors distinguish two kinds of relations. \emph{Static} relations exist in the real world and change slowly, such as membership of the same industry. \emph{Dynamic} relations evolve with short-term market movements, trading activity and sentiment. Earlier models use one kind or the other; FinFormer combines both, keeps the dynamic relations \emph{sparse} so that only the significant ones contribute, and fuses the spatial and temporal representations with a gate, so that their balance can change with market conditions.
+FinFormer~\cite{zu2023finformer} is a spatio-temporal model: it treats the relations among stocks as a \emph{spatial} dimension next to the temporal one. Zu et al.~\cite{zu2023finformer} distinguish two kinds of relations. \emph{Static} relations exist in the real world and change slowly, such as membership of the same industry. \emph{Dynamic} relations evolve with short-term market movements, trading activity and sentiment. Earlier models use one kind or the other; FinFormer combines both, keeps the dynamic relations \emph{sparse} so that only the significant ones contribute, and fuses the spatial and temporal representations with a gate, so that their balance can change with market conditions.
 
-\paragraph{Architecture.} Figure~\ref{fig:rw_finformer} shows the model. The input of each stock, a sequence of 60 steps of six values, is embedded by a linear layer and follows two branches. The \emph{temporal encoder}, a two-layer GRU, summarises the sequence of each stock into $\mathbf{h}_i^{T}$. The \emph{sparse static--dynamic Transformer} relates the stocks to each other at each step of the sequence. Its dynamic part is a multi-head attention across all the stocks in which each stock keeps only the stocks whose attention score is above the mean of its row; its static part is an attention restricted to the pairs of stocks connected in a predefined graph of GICS sectors. The outputs of the two parts are summed and pass through a residual connection, layer normalisation and a feed-forward layer. A \emph{spatial aggregation} layer, a self-attention over the 60 steps with positional encoding, then summarises the result into $\mathbf{h}_i^{S}$, the output at the last step. The \emph{gated fusion} combines the two representations,
+\paragraph{Architecture.} Figure~\ref{fig:rw_finformer} shows the model. The input of each stock, a sequence of 60 steps of six values, is embedded by a linear layer and follows two branches. The \emph{temporal encoder}, a two-layer GRU, summarises the sequence of each stock into $\mathbf{h}_i^{T}$. The \emph{sparse static--dynamic Transformer} relates the stocks to each other at each step of the sequence. Its dynamic part is a multi-head attention across all the stocks in which each stock keeps only the stocks whose attention score is above the mean of its row; its static part is an attention restricted to the pairs of stocks connected in a \emph{predefined industry graph}, which in the original paper links the stocks of the same industry of the Shenwan secondary classification. The outputs of the two parts are summed and pass through a residual connection, layer normalisation and a feed-forward layer. A \emph{spatial aggregation} layer, a self-attention over the 60 steps with positional encoding, then summarises the result into $\mathbf{h}_i^{S}$, the output at the last step. The \emph{gated fusion} combines the two representations,
 \begin{equation}
     \label{eq:rw_finformer_gate}
     \mathbf{z}_i = \sigma\big(\mathbf{W}_S \mathbf{h}_i^{S} + \mathbf{W}_T \mathbf{h}_i^{T} + \mathbf{b}\big), \qquad \mathbf{h}_i = \mathbf{z}_i \odot \mathbf{h}_i^{S} + (1 - \mathbf{z}_i) \odot \mathbf{h}_i^{T},
 \end{equation}
-and a linear layer with a LeakyReLU activation and a linear predictor map $\mathbf{h}_i$ to the score. The model is trained to maximise the concordance correlation coefficient between predictions $\hat{\mathbf{y}}$ and labels $\mathbf{y}$,
+and a linear layer with a LeakyReLU activation and a linear predictor map $\mathbf{h}_i$ to the score. The model is trained to maximise the concordance correlation coefficient (CCC)~\cite{lin1989concordance} between predictions $\hat{\mathbf{y}}$ and labels $\mathbf{y}$, i.e.\ to minimise the loss $-\mathrm{CCC}$, where
 \begin{equation}
     \label{eq:rw_ccc}
     \mathrm{CCC}(\hat{\mathbf{y}}, \mathbf{y}) = \frac{2 \rho\, \sigma_{\hat{y}} \sigma_y}{\sigma_{\hat{y}}^2 + \sigma_y^2 + (\mu_{\hat{y}} - \mu_y)^2},
 \end{equation}
 where $\rho$ is their Pearson correlation: the CCC rewards predictions that are correlated with the labels and match their mean and variance, and it equals one only when the two coincide.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
     \centering
     \begin{adjustbox}{max width=\textwidth}
     \begin{tikzpicture}
@@ -350,10 +340,11 @@ where $\rho$ is their Pearson correlation: the CCC rewards predictions that are 
         \node[mdlblk, text width=4.6cm] (emb) at (0, -1.4) {Linear embedding};
         \node[mdlblk, text width=3.8cm] (te) at (-3.4, -3.2) {Temporal encoder\\two-layer GRU $\rightarrow \mathbf{h}_i^{T}$};
         \node[mdlxs, text width=3.8cm] (ssd) at (3.4, -3.2) {Sparse static--dynamic Transformer\\attention across stocks at each step};
-        \node[mdlside, text width=2.4cm] (g) at (7.2, -3.2) {Static graph of GICS sectors};
-        \node[mdlblk, text width=3.8cm] (agg) at (3.4, -4.9) {Spatial aggregation\\attention over the steps $\rightarrow \mathbf{h}_i^{S}$};
-        \node[mdlblk, text width=4.6cm] (fus) at (0, -6.6) {Gated fusion\\$\mathbf{h}_i = \mathbf{z}_i \odot \mathbf{h}_i^{S} + (1 - \mathbf{z}_i) \odot \mathbf{h}_i^{T}$};
-        \node[mdlin, text width=4.6cm] (out) at (0, -8.0) {Linear predictor: score $s_i$};
+        \node[mdlside, text width=2.4cm] (g) at (7.2, -3.2) {Predefined industry graph};
+        \node[mdlblk, text width=3.8cm] (agg) at (3.4, -5.25) {Spatial aggregation\\attention over the steps $\rightarrow \mathbf{h}_i^{S}$};
+        \node[mdlblk, text width=4.6cm] (fus) at (0, -6.9) {Gated fusion\\$\mathbf{h}_i = \mathbf{z}_i \odot \mathbf{h}_i^{S} + (1 - \mathbf{z}_i) \odot \mathbf{h}_i^{T}$};
+        \node[mdlin, text width=4.6cm] (out) at (0, -8.3) {Linear predictor: score $s_i$};
+        \node[mdlside, text width=4.6cm] (loss) at (0, -9.5) {Loss: $-\mathrm{CCC}$ between the scores and the labels};
         \draw[mdlarr] (x) -- (emb);
         \draw[mdlarr] (emb.west) -| (te.north);
         \draw[mdlarr] (emb.east) -| (ssd.north);
@@ -362,14 +353,13 @@ where $\rho$ is their Pearson correlation: the CCC rewards predictions that are 
         \draw[mdlarr] (te.south) |- (fus.west);
         \draw[mdlarr] (agg.south) |- (fus.east);
         \draw[mdlarr] (fus) -- (out);
+        \draw[mdlarr, dashed] (out) -- (loss);
         \centreschema
     \end{tikzpicture}
     \end{adjustbox}
-    \caption{FinFormer as implemented in FinBench. A temporal and a spatial branch are fused by a gate per stock and day; the shaded block mixes the stocks of the day.}
+    \caption{FinFormer~\cite{zu2023finformer}. A temporal and a spatial branch are fused by a gate per stock and day; the shaded block mixes the stocks of the day.}
     \label{fig:rw_finformer}
 \end{figure}
-
-\paragraph{Implementation.} FinBench's FinFormer has a hidden dimension of 64, one sparse static--dynamic layer with four heads in its dynamic part, and a static graph that links the stocks of the same GICS sector: FinBench builds it from the first eleven relations of its sector and industry file, which are the eleven GICS sectors, or the sectors followed by the first industries in a universe that does not cover all of them. Its implementation sorts the 360 Alpha360 columns alphabetically before reshaping them into 60 steps of six values, so that the steps do not correspond to days.
 
 \paragraph{Built-in signals.} The fusion gate $\mathbf{z}_i$ measures, for each stock and day, how much the prediction relies on the other stocks rather than on the stock's own history, and the static and dynamic attention maps show which stocks it relies on.
 
@@ -378,13 +368,36 @@ where $\rho$ is their Pearson correlation: the CCC rewards predictions that are 
 \subsection{Summary of the Models}
 \label{sec:rw_models_summary}
 
-The six models share the task, the protocol and, within each group, the inputs, but they embody different assumptions about where the predictive information lies: in market-dependent feature weights (MASTER), in the market trend and the separation of trend from noise (MATCC), in a few latent factors common to all stocks (FactorVAE), in predefined and hidden concepts (HIST), in predictable latent components at several temporal scales (DiscoverPLF), or in static and dynamic relations among stocks (FinFormer). Each exposes some built-in signals, gate coefficients, attention maps, additive decompositions and fusion weights, which are useful points of comparison for post-hoc explanations. But these signals are architecture-specific and cannot be compared across models. A study that compares the models therefore needs model-agnostic explanation methods.
+\begin{table}[!htb]
+    \centering
+    \caption{The six forecasting models studied in this thesis. The upper group uses Alpha158 features and the lower group Alpha360 features. The losses are those of the original papers, written as quantities to minimise (NLL: negative log-likelihood; CCC: concordance correlation coefficient); the losses of the implementation trained in this thesis are in Table~\ref{tab:fw_training}.}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}m{2.7cm}>{\raggedright\arraybackslash}m{1.5cm}>{\raggedright\arraybackslash}m{2.5cm}>{\raggedright\arraybackslash}m{3.0cm}>{\raggedright\arraybackslash}m{2.0cm}>{\raggedright\arraybackslash}m{3.1cm}@{}}
+        \toprule
+        \textbf{Model} & \textbf{Features} & \textbf{Temporal encoder} & \textbf{Cross-sectional mechanism} & \textbf{Loss} & \textbf{Built-in interpretable signals} \\
+        \midrule
+        MASTER~\cite{li2024master} & Alpha158 + market & Transformer~\cite{vaswani2017attention} & inter-stock attention per time step & MSE & market-guided feature gate; attention maps \\
+        MATCC~\cite{cao2024matcc} & Alpha158 + market & RWKV~\cite{peng2023rwkv} & inter-stock attention per time step & MSE & trend vs.\ fluctuation components; attention maps \\
+        FactorVAE~\cite{duan2022factorvae} & Alpha158 & GRU~\cite{cho2014learning} & shared latent factors (global attention) & NLL + weighted KL & $\hat{y} = \alpha + \beta^{\top} z$; predicted variance \\
+        \midrule
+        HIST~\cite{xu2021hist} & Alpha360 & GRU~\cite{cho2014learning} & predefined and hidden concept graphs & MSE & shared vs.\ individual contributions \\
+        DiscoverPLF~\cite{hou2024discovering} & Alpha360 & latent-factor VAE~\cite{kingma2014auto} & concept graphs (HIST-based) & prediction MSE + reconstruction + KL & weights of the latent signal components \\
+        FinFormer~\cite{zu2023finformer} & Alpha360 & GRU~\cite{cho2014learning} & static and dynamic spatial attention & $-$CCC & spatio-temporal fusion gate; attention maps \\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+    \label{tab:rw_models}
+\end{table}
+
+Table~\ref{tab:rw_models} summarises the six models. They share the task, the evaluation protocol and, within each group, the input features, but they embody different assumptions about where the predictive information lies: in market-dependent feature weights (MASTER), in the market trend and the separation of trend from noise (MATCC), in a few latent factors common to all stocks (FactorVAE), in predefined and hidden concepts (HIST), in predictable latent components at several temporal scales (DiscoverPLF), or in static and dynamic relations among stocks (FinFormer). Each exposes some built-in signals, gate coefficients, attention maps, additive decompositions and fusion weights, which are useful points of comparison for post-hoc explanations. But these signals are architecture-specific and cannot be compared across models. A study that compares the models therefore needs model-agnostic explanation methods.
 
 % ===========================================================================
 \section{Explainable Artificial Intelligence}
 \label{sec:rw_xai}
 
-Explainable artificial intelligence aims to make the behaviour of models understandable to humans. Explanations can be \emph{intrinsic}, i.e.\ built into the model structure, or \emph{post-hoc}, i.e.\ computed after training; \emph{local}, i.e.\ referring to a single prediction, or \emph{global}, i.e.\ describing the model as a whole; and \emph{model-agnostic}, i.e.\ treating the model as a black box, or \emph{model-specific}. This thesis relies mainly on post-hoc \emph{feature attribution} methods, which assign to each input feature a score that quantifies its contribution to a prediction. Local attributions can be aggregated over stocks and days to obtain global feature rankings.
+Explainable artificial intelligence aims to make the behaviour of models understandable to humans. \emph{Intrinsic} explanations are built into the structure of the model, while \emph{post-hoc} explanations are computed after training. \emph{Local} explanations refer to a single prediction and \emph{global} explanations describe the model as a whole. \emph{Model-agnostic} methods treat the model as a black box, whereas \emph{model-specific} methods exploit its structure. This thesis relies mainly on post-hoc \emph{feature attribution} methods, which assign to each input feature a score that quantifies its contribution to a prediction. Local attributions can be aggregated over stocks and days to obtain global feature rankings.
 
 \subsection{Perturbation-Based and Surrogate Methods}
 
@@ -397,21 +410,21 @@ SHAP~\cite{lundberg2017shap} unifies several attribution methods under the frame
     \label{eq:rw_shapley}
     \phi_j = \sum_{S \subseteq \mathcal{F} \setminus \{j\}} \frac{|S|!\,\big(|\mathcal{F}| - |S| - 1\big)!}{|\mathcal{F}|!} \Big[ f_x\big(S \cup \{j\}\big) - f_x(S) \Big],
 \end{equation}
-where $f_x(S)$ is the expected output of the model when only the features in $S$ are known. SHAP values satisfy \emph{local accuracy} (the attributions sum to the difference between the prediction and the expected prediction), \emph{missingness} and \emph{consistency}. Their exact computation is exponential in the number of features; KernelSHAP estimates them with a weighted linear regression over sampled coalitions, and model-specific variants exploit the structure of trees or neural networks. For the models of this thesis, whose input per stock contains thousands of entries (e.g.\ 20 days $\times$ 157 features), Shapley-based methods are only practical on groups of features.
+where $f_x(S)$ is the expected output of the model when only the features in $S$ are known. SHAP values satisfy \emph{local accuracy} (the attributions sum to the difference between the prediction and the expected prediction), \emph{missingness} and \emph{consistency}. Their exact computation is exponential in the number of features; KernelSHAP~\cite{lundberg2017shap} estimates them with a weighted linear regression over sampled coalitions, and model-specific variants exploit the structure of trees or neural networks. For the models of this thesis, whose input per stock contains thousands of entries (e.g.\ 20 days $\times$ 157 features), Shapley-based methods are only practical on groups of features.
 
 \subsection{Gradient-Based Attribution}
 
-For differentiable models, attributions can be computed from gradients. The simplest \emph{saliency} map uses the gradient of the output with respect to the input~\cite{simonyan2014deep}, which describes local sensitivity rather than contribution. \emph{Integrated Gradients}~\cite{sundararajan2017axiomatic} accumulates gradients along the straight path from a baseline $x'$ to the input $x$:
+For differentiable models, attributions can be computed from gradients; for PyTorch models, the methods of this section are available in the Captum library~\cite{kokhlikyan2020captum}. The simplest \emph{saliency} map uses the gradient of the output with respect to the input~\cite{simonyan2014deep}, which describes local sensitivity rather than contribution. \emph{Integrated Gradients}~\cite{sundararajan2017axiomatic} accumulates gradients along the straight path from a baseline $x'$ to the input $x$:
 \begin{equation}
     \label{eq:rw_ig}
     \mathrm{IG}_j(x) = (x_j - x'_j) \int_{0}^{1} \frac{\partial f\big(x' + \gamma (x - x')\big)}{\partial x_j} \, d\gamma .
 \end{equation}
-It satisfies \emph{completeness}, i.e.\ the attributions sum to $f(x) - f(x')$, together with the axioms of sensitivity and implementation invariance. DeepLIFT~\cite{shrikumar2017learning} propagates differences from a reference activation through the network with dedicated rules, and Lundberg and Lee~\cite{lundberg2017shap} connected it to Shapley values (DeepSHAP). GradientSHAP, available in the SHAP and Captum libraries, averages gradient-based attributions over baselines sampled from a background distribution. All these methods require a \emph{baseline} that represents the absence of information; its choice affects the result and must be justified in each domain. With the robust z-score normalisation used by the models of this thesis, the zero vector corresponds to the median of the training data, a common choice; this thesis uses instead the average stock of each day, so that an attribution explains why a stock scores differently from the others of the same day. Gradient-based methods for PyTorch models are available in the Captum library~\cite{kokhlikyan2020captum}.
+It satisfies \emph{completeness}, i.e.\ the attributions sum to $f(x) - f(x')$, together with the axioms of sensitivity and implementation invariance. DeepLIFT~\cite{shrikumar2017learning} propagates differences from a reference activation through the network with dedicated rules, and Lundberg and Lee~\cite{lundberg2017shap} connected it to Shapley values (DeepSHAP). GradientSHAP, in the implementations of Captum\footnote{\url{https://captum.ai/api/gradient_shap.html}} and of the \texttt{GradientExplainer} of the SHAP library\footnote{\url{https://shap.readthedocs.io/en/latest/generated/shap.GradientExplainer.html}}, extends Integrated Gradients to a distribution of baselines: it repeatedly draws a baseline from a background data set and a random point on the straight path between that baseline and the input (Captum also adds Gaussian noise to the input), and averages the gradient at that point multiplied by the difference between the input and the baseline, which approximates the expected value of Integrated Gradients over the baselines. Except for saliency, which only evaluates the gradient at the input, these methods compare the input with a \emph{baseline} that represents the absence of information; its choice affects the result and must be justified in each domain. With the robust z-score normalisation used by the models of this thesis, the zero vector corresponds to the median of the training data, a common choice; this thesis uses instead the average stock of each day, so that an attribution explains why a stock scores differently from the others of the same day.
 
 \subsection{Attention as Explanation}
 \label{sec:rw_attention_expl}
 
-Many financial models, including MASTER, MATCC and FinFormer, use attention, and their authors visualise attention maps to provide insights into learned correlations. Whether attention weights are explanations is debated. Jain and Wallace~\cite{jain2019attention} showed that attention weights are often poorly correlated with gradient-based importance and that very different attention distributions can yield the same prediction. Wiegreffe and Pinter~\cite{wiegreffe2019attention} replied that the answer depends on the definition of explanation and proposed tests to assess when attention is informative. In this thesis, attention maps and the other built-in signals are therefore treated as complementary evidence, to be validated against post-hoc attributions rather than taken as explanations by themselves.
+Three of the six models studied in this thesis, MASTER, MATCC and FinFormer, use attention across stocks, and their authors visualise the attention maps to show which correlations between stocks the models have learned. Whether attention weights are explanations is debated. Jain and Wallace~\cite{jain2019attention} showed that attention weights are often poorly correlated with gradient-based importance and that very different attention distributions can yield the same prediction. Wiegreffe and Pinter~\cite{wiegreffe2019attention} replied that the answer depends on the definition of explanation and proposed tests to assess when attention is informative. In this thesis, attention maps and the other built-in signals are therefore treated as complementary evidence, to be validated against post-hoc attributions rather than taken as explanations by themselves.
 
 % ===========================================================================
 \section{Explainability for Time Series}
@@ -432,19 +445,6 @@ Explanations have no ground truth, so their quality must be assessed indirectly.
 A second line of work concerns disagreement. Krishna et al.~\cite{krishna2024disagreement} showed that popular explanation methods often disagree on the same prediction and that practitioners resolve these disagreements with ad hoc heuristics. Disagreement also arises across models: Breiman~\cite{breiman2001statistical} called \emph{Rashomon effect} the existence of many models with almost the same accuracy but different internal logic, and Fisher et al.~\cite{fisher2019all} quantified the range of variable importance across such a set of models. This is central to this thesis. If different architectures reach similar performance while relying on different features, the explanation is a property of the model rather than of the data; if they rely on the same features, the data are the likely source of both the signal and its instability. Comparing feature rankings requires rank-similarity measures: besides Spearman and Kendall correlations and top-$k$ overlap, rank-biased overlap~\cite{webber2010similarity} weights the top of the rankings more heavily and handles rankings of different lengths.
 
 % ===========================================================================
-\section{Counterfactual Explanations}
-\label{sec:rw_counterfactual}
-
-A counterfactual explanation describes the smallest change of the input that would have changed the outcome. Wachter et al.~\cite{wachter2018counterfactual} formulated it as the optimisation problem
-\begin{equation}
-    \label{eq:rw_counterfactual}
-    x^{\ast} = \arg\min_{x'} \; \lambda \big(f(x') - y'\big)^2 + d(x, x'),
-\end{equation}
-where $y'$ is the desired outcome and $d$ a distance that keeps $x'$ close to the original input $x$. DiCE~\cite{mothilal2020explaining} generates sets of diverse counterfactuals and emphasises proximity, sparsity and feasibility. For multivariate time series, Ates et al.~\cite{ates2021counterfactual} build counterfactuals by substituting entire variables with those of real training samples, which keeps them plausible.
-
-In finance, plausibility is a strong constraint. Alpha features are deterministic functions of the same few price and volume series and are highly correlated, so changing one feature independently of the others produces inputs that cannot occur. Realistic counterfactuals should therefore perturb the underlying OHLCV series and recompute the features, or respect the dependencies among features. In this thesis the outcome of interest is not a class label but the composition of the top-$k$ portfolio: the counterfactual question becomes how much the inputs, or the predictions, of a stock must change for it to enter or leave the portfolio, which directly measures the robustness of allocation decisions.
-
-% ===========================================================================
 \section{Explainability in Finance}
 \label{sec:rw_finance}
 
@@ -456,9 +456,9 @@ Applications to stock forecasting typically train one model and explain it post 
 
 The literature reviewed above leaves four gaps that this thesis addresses:
 \begin{enumerate}[noitemsep]
-    \item Explanations are usually computed for a \textbf{single model}; they are rarely compared across architectures trained on identical data with an identical protocol, which is necessary to tell whether the learned patterns come from the data or from the model design.
+    \item Explanations are usually computed for a \textbf{single model}; they are rarely compared across architectures trained on the same data under a common protocol, a comparison that helps to tell whether the learned patterns reflect the data or the modelling choices.
     \item The \textbf{reliability} of the explanations (faithfulness, stability, agreement among methods and among random seeds) is rarely assessed in financial applications, even though the weak signal makes unstable explanations likely.
-    \item Explanations of \textbf{recent cross-sectional deep models} (attention-, factor- and graph-based) trained on alpha factors are largely missing, and their built-in signals have not been systematically compared with post-hoc attributions.
+    \item Explanations of \textbf{deep cross-sectional models} (attention-, factor- and graph-based) trained on alpha factors are largely missing, and their built-in signals have not been systematically compared with post-hoc attributions.
     \item Attributions are rarely linked to the \textbf{allocation decision} and its stability, i.e.\ to how changes in inputs or predictions alter the composition of a portfolio.
 \end{enumerate}
 This thesis addresses them by training comparable models with the FinBench protocol, computing and evaluating their attributions, comparing them across architectures, seeds, periods and universes, and relating them to the stability of long-only top-$k$ portfolios.

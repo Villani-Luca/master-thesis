@@ -82,12 +82,13 @@ def data_label_std() -> Path:
         if version == "after" and universe != table.index[-1][0]:
             body.append("\\midrule")
     tex = "\n".join([
-        "\\begin{table}[htbp]", "\\centering", "\\small", "\\begin{adjustbox}{max width=\\textwidth}",
+        "\\begin{table}[!htb]", "\\centering",
+        "\\caption{Standard deviation (\\%) of the five-day forward return of each calendar year, over all stock-days "
+        "of the universe, before and after the data-quality filter of Section~\\ref{sec:data_quality}.}",
+        "\\small", "\\begin{adjustbox}{max width=\\textwidth}",
         f"\\begin{{tabular}}{{@{{}}ll{'r' * len(years)}@{{}}}}", "\\toprule",
         "\\textbf{Universe} & \\textbf{Filter} & " + " & ".join(f"\\textbf{{{y}}}" for y in years) + " \\\\",
         "\\midrule", *body, "\\bottomrule", "\\end{tabular}", "\\end{adjustbox}",
-        "\\caption{Standard deviation (\\%) of the five-day forward return of each calendar year, over all stock-days "
-        "of the universe, before and after the data-quality filter of Section~\\ref{sec:data_quality}.}",
         "\\label{tab:data_label_std}", "\\end{table}", ""])
     TABLES.mkdir(parents=True, exist_ok=True)
     out = TABLES / "data_label_std.tex"
@@ -136,10 +137,16 @@ def data_volatility() -> Path:
     return save(fig, "data_volatility", 620)
 
 
+# Appended to the captions of the tables that compare the six models at L = 5 (FactorVAE's label covers T days).
+NOMINAL_NOTE = " For FactorVAE, $L = 5$ is the nominal horizon: its label covers $T = 20$ days (Section~\\ref{sec:data_target})."
+MODEL_NOTE = " \\emph{Model} collects all the differences between the models of a group, not the architecture alone."
+
+
 def _table(name: str, columns: str, header: list[str], body: list[str], caption: str) -> Path:
-    tex = "\n".join(["\\begin{table}[htbp]", "\\centering", "\\small", "\\begin{adjustbox}{max width=\\textwidth}",
+    tex = "\n".join(["\\begin{table}[!htb]", "\\centering", f"\\caption{{{caption}}}", "\\small",
+                     "\\begin{adjustbox}{max width=\\textwidth}",
                      f"\\begin{{tabular}}{{{columns}}}", "\\toprule", *header, "\\midrule", *body, "\\bottomrule",
-                     "\\end{tabular}", "\\end{adjustbox}", f"\\caption{{{caption}}}", f"\\label{{tab:{name}}}", "\\end{table}", ""])
+                     "\\end{tabular}", "\\end{adjustbox}", f"\\label{{tab:{name}}}", "\\end{table}", ""])
     TABLES.mkdir(parents=True, exist_ok=True)
     out = TABLES / f"{name}.tex"
     out.write_text(tex, encoding="utf-8")
@@ -174,7 +181,7 @@ def pf_performance() -> Path:
     return _table("pf_performance", "@{}l" + "rr" * len(UNIVERSES) + "@{}", header, body,
                   "Long-only top-$k$ portfolios at $L = 5$ (seed 42), 2020--2024 (2021--2024 for the European universes): "
                   "compound annual growth (\\%) and Sharpe ratio of each model's portfolio, of the equal-weight portfolio of all "
-                  "the stocks the model ranks, and of the index. In bold, the CAGRs above the equal-weight benchmark.")
+                  "the stocks the model ranks, and of the index. In bold, the CAGRs above the equal-weight benchmark." + NOMINAL_NOTE)
 
 
 def pf_fragility() -> Path:
@@ -196,7 +203,7 @@ def pf_fragility() -> Path:
                   "Fragility of the allocation decisions at $L = 5$. \\emph{Fragile}: share (\\%) of the held positions whose "
                   "margin to the top-$k$ boundary is smaller than the seed noise of the stock's score on that day (standard "
                   "deviation of its daily z-score across the three seeds). \\emph{Changed}: share (\\%) of the portfolio that "
-                  "differs between two seeds, averaged over pairs of seeds and rebalances.")
+                  "differs between two seeds, averaged over pairs of seeds and rebalances." + NOMINAL_NOTE)
 
 
 def _metrics() -> pd.DataFrame:
@@ -236,9 +243,9 @@ def res_inputs() -> Path:
     lag["lag"] = lag["name"].astype(int)
     lag["oldest"] = lag.groupby("model")["lag"].transform("max")
     runs = ["model", "universe", "seed", "test_year"]
-    lags = pd.DataFrame({"most recent day": lag[lag["lag"] == 0].groupby(runs)["importance"].sum(),
-                         "most recent 5 days": lag[lag["lag"] < 5].groupby(runs)["importance"].sum(),
-                         "oldest 5 days": lag[lag["lag"] > lag["oldest"] - 5].groupby(runs)["importance"].sum()}).groupby("model").mean().T
+    lags = pd.DataFrame({"last trading day": lag[lag["lag"] == 0].groupby(runs)["importance"].sum(),
+                         "last 5 trading days": lag[lag["lag"] < 5].groupby(runs)["importance"].sum(),
+                         "first 5 trading days": lag[lag["lag"] > lag["oldest"] - 5].groupby(runs)["importance"].sum()}).groupby("model").mean().T
     models = viz.MODEL_ORDER
     header = ["& " + " & ".join(f"\\textbf{{{m}}}" for m in models) + " \\\\"]
     body = ["\\multicolumn{7}{@{}l}{\\emph{Families (net share)}} \\\\"]
@@ -252,9 +259,9 @@ def res_inputs() -> Path:
     return _table("res_inputs", "@{}l" + "r" * len(models) + "@{}", header, body,
                   "What the models rely on: IG of the score, core universes, $L = 5$, mean over the 42 runs of each model "
                   "(\\%). Families: net share of each family (market inputs left out); the Alpha360 set has three families. "
-                  "Days: gross share of the attribution received by the most recent day, the most recent five days and the "
-                  "oldest five days of the window, which is 20 days for the Alpha158 models and 60 for the Alpha360 models "
-                  "(uniform: 5\\%, 25\\% and 25\\%, and 1.7\\%, 8.3\\% and 8.3\\%).")
+                  "Days: gross share of the attribution received by the last trading day, the last five trading days and the "
+                  "first five trading days of the window, which is 20 days for the Alpha158 models and 60 for the Alpha360 models "
+                  "(uniform: 5\\%, 25\\% and 25\\%, and 1.7\\%, 8.3\\% and 8.3\\%)." + NOMINAL_NOTE)
 
 
 def res_agreement() -> Path:
@@ -273,7 +280,7 @@ def res_agreement() -> Path:
                   "Agreement of the explanations of two runs that differ in one factor only, IG of the score, core universes, "
                   "$L = 5$, mean over all such pairs. Families: net shares of the seven Alpha158 families (the Alpha360 "
                   "models, with three families, always agree). Features: gross importance, within a feature group. "
-                  "The market inputs, whose attribution is zero by construction, are left out.")
+                  "The market inputs, whose attribution is zero by construction, are left out." + NOMINAL_NOTE)
 
 
 def res_agreement_models() -> Path:
@@ -300,7 +307,7 @@ def res_agreement_models() -> Path:
                   "runs; mean Spearman correlation between the feature importances (IG of the score, market inputs left out) "
                   "of the run and of the same run with another seed, of another model of its feature group (same seed, "
                   "universe and year), and of the next test year with the same seed. Above the line the Alpha158 group, "
-                  "below it the Alpha360 group.")
+                  "below it the Alpha360 group." + NOMINAL_NOTE)
 
 
 def res_variance() -> Path:
@@ -326,7 +333,7 @@ def res_variance() -> Path:
                   "share across the 126 runs of a feature group explained by the model, the universe and the test year "
                   "(type II sums of squares), their interactions, and the seed (spread of the three seeds within each "
                   "model, universe and year), core universes, $L = 5$. The last row of each group averages the families "
-                  "weighted by their mean share.")
+                  "weighted by their mean share." + MODEL_NOTE + NOMINAL_NOTE)
 
 
 def res_rankic() -> Path:
@@ -336,13 +343,18 @@ def res_rankic() -> Path:
     cells = runs.groupby(["universe", "model", "test_year"])["RankIC"].mean().reset_index()
     limit = float(cells["RankIC"].abs().max())
     order = [*CORE_UNIVERSES, *[u for u in UNIVERSES if u not in CORE_UNIVERSES]]
-    fig = make_subplots(rows=2, cols=3, subplot_titles=[UNIVERSE_NAMES[u] for u in order], horizontal_spacing=0.04,
+    # Six half-columns: three panels of width two on the first row, two on the second, centred under the first.
+    wide = {"colspan": 2}
+    fig = make_subplots(rows=2, cols=6, specs=[[wide, None, wide, None, wide, None], [None, wide, None, wide, None, None]],
+                        subplot_titles=[UNIVERSE_NAMES[u] for u in order], horizontal_spacing=0.04,
                         vertical_spacing=0.14, shared_yaxes=True)
+    cells_at = [(1, 1), (1, 3), (1, 5), (2, 2), (2, 4)]
     for i, universe in enumerate(order):
         heat = viz.metric_heatmap(cells[cells["universe"] == universe], "RankIC", "").data[0]
         heat.update(zmin=-limit, zmax=limit, showscale=i == 0, textfont=dict(size=10, color=LIGHT["text"]),
                     colorbar=dict(title=dict(text="RankIC"), thickness=10, x=1.0, len=0.9))
-        fig.add_trace(heat, row=i // 3 + 1, col=i % 3 + 1)
+        row, col = cells_at[i]
+        fig.add_trace(heat, row=row, col=col)
     fig.update_yaxes(autorange="reversed", showgrid=False)
     fig.update_xaxes(type="category", showline=False)
     viz._style(fig, "", False)
