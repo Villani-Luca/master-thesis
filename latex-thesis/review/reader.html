@@ -1287,6 +1287,22 @@ async function pollReplies() {
 
 /* ================= avvio ================= */
 (async function init() {
+  // Versione da condividere (build_share.py): il PDF è incorporato nella pagina, niente server né Claude.
+  const share = window.REVIEW_SHARE;
+  if (share) {
+    $('#sendBtn')?.remove();
+    $('#reloadBtn')?.remove();
+    S.server = false;
+    renderNotes();
+    setSaveState('Note salvate in questo browser');
+    try {
+      const bin = atob(share.pdf);
+      const data = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
+      await openPdf({ data }, share.name);
+    } catch (e) { toast('Impossibile aprire il PDF incorporato: usa «Apri PDF…»'); }
+    return;
+  }
   S.server = await detectServer();
   renderNotes();
   if (S.server) {
