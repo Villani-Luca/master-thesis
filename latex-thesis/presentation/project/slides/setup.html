@@ -1,0 +1,29 @@
+<section id="setup" class="paperbg">
+<p class="eyebrow">Setup</p>
+<h2>Six models, two feature groups, one protocol</h2>
+<div style="display:flex;gap:64px">
+<div style="flex:1.5;display:flex;flex-direction:column;gap:32px">
+<div class="card rise" style="--i:1;background:#F2F3F5;padding:28px 36px 32px">
+<h3>Alpha158 group</h3>
+<p class="small muted">A 20-day window of 157 engineered features, grouped into 7 families</p>
+<p style="margin-top:16px;font-family:'Outfit',Arial,sans-serif;font-size:40px;font-weight:600;color:#0F151B">MASTER · MATCC · FactorVAE</p>
+</div>
+<div class="card rise" style="--i:2;background:#F2F3F5;padding:28px 36px 32px">
+<h3>Alpha360 group</h3>
+<p class="small muted">Six price and volume series over the last 60 days, grouped into 3 families</p>
+<p style="margin-top:16px;font-family:'Outfit',Arial,sans-serif;font-size:40px;font-weight:600;color:#0F151B">HIST · DiscoverPLF · FinFormer</p>
+</div>
+</div>
+<div class="rise" style="--i:3;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:32px 40px;align-content:start">
+<div><p class="big ink">1,242</p><p class="small">training runs</p></div>
+<div><p class="big ink">5</p><p class="small">investment universes, US and Europe</p></div>
+<div><p class="big ink">3 × 3</p><p class="small">horizons (1, 5, 20 days) × random seeds</p></div>
+<div><p class="big">756</p><p class="small">runs explained, in the 3 core universes: all that the computing power available allowed</p></div>
+</div>
+</div>
+<p class="small rise" style="--i:4;margin-top:40px;padding-top:24px;border-top:2px solid #E3E6EA"><b style="color:#0F151B">xaifin</b>, one Python package that trains, explains and backtests every model with the same code, reproduces FinBench: identical initial weights, test predictions within 2·10<sup>−6</sup>.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>I studied six models in two groups. MASTER, MATCC and FactorVAE read the Alpha158 features: twenty days of one hundred and fifty-seven engineered indicators, in seven families. HIST, DiscoverPLF and FinFormer read Alpha360: six raw price and volume series over sixty days.
+
+All of them follow the protocol of the FinBench benchmark: five universes, three horizons and three seeds, for one thousand two hundred and forty-two runs. I could explain seven hundred and fifty-six of them: explaining them all was beyond the computing power available, so the two largest universes, the S&amp;P 500 and the STOXX Europe 600, are not explained. Everything runs in one package I wrote, xaifin, whose predictions match the FinBench code within two millionths.</aside>
+</section>

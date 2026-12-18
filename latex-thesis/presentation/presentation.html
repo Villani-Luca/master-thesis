@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Applying Explainability Methods to Financial Models — thesis discussion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root {
+  --ink: #0F151B;          /* Knot Black */
+  --paper: #FFFFFF;        /* White */
+  --paper2: #F2F3F5;       /* Mist */
+  --body: #0F151B;
+  --muted: #5B6670;        /* Slate */
+  --accent: #FD3F03;       /* Cut Orange: fills, rules, text from 24px up */
+  --accent-text: #C93402;  /* orange labels on light grounds */
+  --accent-dark: #FF6A3D;  /* orange labels on dark grounds */
+  --band-fg: #EEF1F4;
+  --band-muted: #9AA4AE;
+  --rule: #E3E6EA;
+}
+
+body { font-family: 'Figtree', Arial, sans-serif; color: var(--body); }
+
+section {
+  counter-increment: page;
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+section.alt { background: var(--paper); }
+section.dark { background: var(--ink); color: var(--band-muted); padding: 128px; }
+
+h1 { font-family: 'Outfit', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; color: var(--band-fg); margin: 0; }
+h2 { font-family: 'Outfit', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1.05; letter-spacing: -0.5px; color: var(--ink); margin: 0 0 56px; }
+h3 { font-family: 'Outfit', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.3; color: var(--ink); margin: 0 0 12px; }
+p { font-size: 32px; line-height: 1.4; margin: 0; }
+
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-text); margin: 0 0 20px; }
+section.dark .eyebrow { color: var(--accent-dark); }
+.small { font-size: 24px; line-height: 1.4; }
+.muted { color: var(--muted); }
+
+/* footer band */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; }
+.foot p { font-size: 24px; color: var(--muted); }
+.pn { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--muted); }
+.pn::after { content: counter(page); }
+
+/* big numbers */
+.big { font-family: 'Outfit', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; letter-spacing: -1px; color: var(--accent); margin: 0 0 16px; }
+.big.ink { color: var(--ink); }
+
+/* panels: Mist fill, 6px radius, no shadows */
+.card { background: var(--paper2); border-radius: 6px; padding: 36px 40px 40px; box-sizing: border-box; }
+section.paperbg .card { background: var(--paper2); }
+.card.acc { border-top: 4px solid var(--accent); }
+
+/* model architecture slides */
+.models { display: flex; gap: 48px; }
+.mcol { flex: 1; display: flex; flex-direction: column; }
+.mhead { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+.mname { font-family: 'Outfit', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.myear { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--muted); }
+.midea { font-size: 24px; line-height: 1.4; color: var(--muted); margin: 0 0 24px; min-height: 102px; }
+.blk { background: var(--paper2); border-left: 6px solid var(--muted); border-radius: 6px; padding: 12px 18px; margin-bottom: 10px; box-sizing: border-box; }
+.blk p { font-size: 24px; line-height: 1.4; color: var(--ink); }
+.blk.x { background: var(--ink); border-left-color: var(--accent); }
+.blk.x p { color: var(--band-fg); font-weight: 600; }
+.mloss { font-size: 24px; color: var(--muted); margin-top: 14px; }
+.legend { display: flex; gap: 40px; align-items: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--rule); }
+.legend .sw { width: 28px; height: 28px; border-radius: 4px; }
+.legend p { font-size: 24px; color: var(--muted); }
+
+/* research-question slides: the question is the title, the answer comes first */
+h2.rqt { font-size: 48px; line-height: 1.05; margin: 0 0 28px; max-width: 1600px; }
+.answer { font-size: 32px; font-weight: 600; line-height: 1.35; color: var(--ink); border-left: 6px solid var(--accent); padding-left: 24px; margin: 0 0 40px; box-sizing: border-box; }
+.stats { display: flex; gap: 64px; }
+.stat { flex: 1; }
+.context { margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--rule); }
+
+/* motion: content arrives in stages */
+.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.fadein { animation: fadein 700ms ease-out both; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+/* standalone viewer: slides stacked, scaled to the window width */
+html { background: #5B6670; }
+body { margin: 0; padding: 24px 0; }
+body > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; margin: 0 auto 24px;  }
+aside { display: none; }
+* { animation: none !important; }
+x-connector { display: block; border-top: 3px solid currentColor; }
+@media print { html { background: none; } body { padding: 0; } body > section { margin: 0; box-shadow: none; page-break-after: always; } @page { size: 1920px 1080px; margin: 0; } }
+</style>
+<script>
+function fit() { var z = Math.min(1, (window.innerWidth - 48) / 1920); document.querySelectorAll('body > section').forEach(function (s) { s.style.zoom = z; }); }
+window.addEventListener('resize', fit); window.addEventListener('DOMContentLoaded', fit);
+window.addEventListener('beforeprint', function () { document.querySelectorAll('body > section').forEach(function (s) { s.style.zoom = 1; }); });
+window.addEventListener('afterprint', fit);
+</script>
+</head>
+<body>
+<section id="cover" class="dark" data-transition="fade">
+<div style="position:absolute;left:1660px;top:100px;width:12px;height:320px;background:#FD3F03;transform:rotate(35deg)"></div>
+<div style="display:flex;flex-direction:column;flex:1">
+<p class="eyebrow rise" style="--i:0">Master’s thesis discussion · Artificial Intelligence Engineering</p>
+<h1 class="rise" style="--i:1;max-width:1400px">Applying Explainability Methods to Financial Models</h1>
+<p class="rise" style="--i:2;margin-top:40px;max-width:1300px;font-size:40px;line-height:1.35;color:#9AA4AE">What six deep stock-ranking models rely on, how stable it is, and what it means for the portfolios built from their predictions</p>
+<div style="flex:1"></div>
+<div class="fadein" style="--i:4;display:flex;align-items:flex-end;gap:96px;border-top:2px solid #2B343D;padding-top:36px">
+<div><p class="small" style="color:#9AA4AE">Candidate</p><p style="color:#EEF1F4;font-weight:600">Luca Villani</p></div>
+<div><p class="small" style="color:#9AA4AE">Supervisor</p><p style="color:#EEF1F4;font-weight:600">Prof. Francesco Guerra</p></div>
+<div><p class="small" style="color:#9AA4AE">Graduation session</p><p style="color:#EEF1F4;font-weight:600">9 February 2027</p></div>
+<div style="flex:1"></div>
+<div style="background:#FFFFFF;padding:20px 28px;border-radius:6px"><img src="unimore-logo.png" alt="UNIMORE, Università degli Studi di Modena e Reggio Emilia: seal and logotype" style="width:331px;height:120px;object-fit:contain;display:block"></div>
+</div>
+</div>
+<aside>Good morning. My name is Luca Villani, and my thesis is titled Applying Explainability Methods to Financial Models. Deep learning models for stock forecasting are usually compared only by their accuracy. In this work I looked at something else: what these models rely on, how stable that is, and what it means for the portfolios built from their predictions.</aside>
+</section>
+
+<section id="problem" class="paperbg">
+<p class="eyebrow">The problem</p>
+<h2 style="max-width:1500px">The models barely rank the stocks, and their portfolios change with the seed</h2>
+<div style="display:flex;gap:48px">
+<div class="card acc rise" style="--i:1;flex:1">
+<p class="big">±0.008</p>
+<p>Range of the mean RankIC of all six models at the five-day horizon: the rank correlation between predicted scores and realised returns is close to zero</p>
+</div>
+<div class="card acc rise" style="--i:2;flex:1">
+<p class="big">4–49%</p>
+<p>Mean Jaccard similarity between the portfolios of two seeds of the same model, often not much more than between two different models</p>
+</div>
+</div>
+<p class="rise" style="--i:3;margin-top:48px;max-width:1600px"><b style="color:#0F151B">What have the models learned?</b> When a decision changes with the random initialisation, it is unclear what a model relies on, and whether models with similar scores use the same information. Feature attribution methods can tell, if their explanations are reliable.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The starting point is that the signal these models try to capture is very weak. The rank correlation between the predicted scores and the realised returns, the RankIC, is close to zero for all six models I studied: at the five-day horizon, its mean lies between minus and plus zero point zero zero eight.
+
+And the portfolios are unstable. If I train the same model twice, changing only the random seed, the two top-ranked portfolios overlap by only four to forty-nine percent on average.
+
+So, if a decision changes with the random initialisation, what has the model actually learned? Explainability methods can help answer that, provided their explanations are reliable.</aside>
+</section>
+
+<section id="questions" class="alt">
+<p class="eyebrow">Research questions</p>
+<h2>Six questions, on explanations and portfolios</h2>
+<p class="small rq-group" style="font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#5B6670;margin-bottom:8px">The explanations</p>
+<div class="rise" style="--i:1;display:flex;gap:32px;padding:16px 0;border-top:2px solid #E3E6EA"><p style="width:104px;font-weight:600;color:#C93402">RQ1</p><p style="flex:1;color:#0F151B">Which input features contribute most to the predictions of each model?</p></div>
+<div class="rise" style="--i:2;display:flex;gap:32px;padding:16px 0;border-top:2px solid #E3E6EA"><p style="width:104px;font-weight:600;color:#C93402">RQ2</p><p style="flex:1;color:#0F151B">Do different architectures trained on the same data rely on the same features?</p></div>
+<div class="rise" style="--i:3;display:flex;gap:32px;padding:16px 0;border-top:2px solid #E3E6EA"><p style="width:104px;font-weight:600;color:#C93402">RQ3</p><p style="flex:1;color:#0F151B">To what extent does attribution instability vary across forecasting models?</p></div>
+<div class="rise" style="--i:4;display:flex;gap:32px;padding:16px 0;border-top:2px solid #E3E6EA"><p style="width:104px;font-weight:600;color:#C93402">RQ4</p><p style="flex:1;color:#0F151B">How stable are feature attributions across market regimes?</p></div>
+<p class="small" style="font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#5B6670;margin:32px 0 8px">The portfolios</p>
+<div class="rise" style="--i:5;display:flex;gap:32px;padding:16px 0;border-top:2px solid #E3E6EA"><p style="width:104px;font-weight:600;color:#C93402">RQ5</p><p style="flex:1;color:#0F151B">Which input features influence the selection of stocks in a top-<i>k</i> portfolio?</p></div>
+<div class="rise" style="--i:6;display:flex;gap:32px;padding:16px 0;border-top:2px solid #E3E6EA"><p style="width:104px;font-weight:600;color:#C93402">RQ6</p><p style="flex:1;color:#0F151B">How sensitive is portfolio composition to small changes in predicted scores?</p></div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>I turned this into six research questions. The first four are about the explanations: which features matter, whether models agree, how much the attributions vary, and whether they hold across market regimes. The last two are about the portfolio. I will answer them one by one.</aside>
+</section>
+
+<section id="setup" class="paperbg">
+<p class="eyebrow">Setup</p>
+<h2>Six models, two feature groups, one protocol</h2>
+<div style="display:flex;gap:64px">
+<div style="flex:1.5;display:flex;flex-direction:column;gap:32px">
+<div class="card rise" style="--i:1;background:#F2F3F5;padding:28px 36px 32px">
+<h3>Alpha158 group</h3>
+<p class="small muted">A 20-day window of 157 engineered features, grouped into 7 families</p>
+<p style="margin-top:16px;font-family:'Outfit',Arial,sans-serif;font-size:40px;font-weight:600;color:#0F151B">MASTER · MATCC · FactorVAE</p>
+</div>
+<div class="card rise" style="--i:2;background:#F2F3F5;padding:28px 36px 32px">
+<h3>Alpha360 group</h3>
+<p class="small muted">Six price and volume series over the last 60 days, grouped into 3 families</p>
+<p style="margin-top:16px;font-family:'Outfit',Arial,sans-serif;font-size:40px;font-weight:600;color:#0F151B">HIST · DiscoverPLF · FinFormer</p>
+</div>
+</div>
+<div class="rise" style="--i:3;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:32px 40px;align-content:start">
+<div><p class="big ink">1,242</p><p class="small">training runs</p></div>
+<div><p class="big ink">5</p><p class="small">investment universes, US and Europe</p></div>
+<div><p class="big ink">3 × 3</p><p class="small">horizons (1, 5, 20 days) × random seeds</p></div>
+<div><p class="big">756</p><p class="small">runs explained, in the 3 core universes: all that the computing power available allowed</p></div>
+</div>
+</div>
+<p class="small rise" style="--i:4;margin-top:40px;padding-top:24px;border-top:2px solid #E3E6EA"><b style="color:#0F151B">xaifin</b>, one Python package that trains, explains and backtests every model with the same code, reproduces FinBench: identical initial weights, test predictions within 2·10<sup>−6</sup>.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>I studied six models in two groups. MASTER, MATCC and FactorVAE read the Alpha158 features: twenty days of one hundred and fifty-seven engineered indicators, in seven families. HIST, DiscoverPLF and FinFormer read Alpha360: six raw price and volume series over sixty days.
+
+All of them follow the protocol of the FinBench benchmark: five universes, three horizons and three seeds, for one thousand two hundred and forty-two runs. I could explain seven hundred and fifty-six of them: explaining them all was beyond the computing power available, so the two largest universes, the S&amp;P 500 and the STOXX Europe 600, are not explained. Everything runs in one package I wrote, xaifin, whose predictions match the FinBench code within two millionths.</aside>
+</section>
+
+<section id="models158" class="paperbg">
+<p class="eyebrow">Models · Alpha158 group</p>
+<h2>Attention, recurrence and latent factors</h2>
+<div class="models">
+<div class="mcol rise" style="--i:1">
+<div class="mhead"><p class="mname">MASTER</p><p class="myear">2024</p></div>
+<p class="midea">Stock correlations are momentary, and a feature’s value depends on the state of the market</p>
+<div class="blk"><p>Market-guided feature gate</p></div>
+<div class="blk"><p>Attention over the 20 days</p></div>
+<div class="blk x"><p>Attention across stocks, each day</p></div>
+<div class="blk"><p>Temporal attention → score</p></div>
+<p class="mloss"><b>Loss:</b> MSE</p>
+</div>
+<div class="mcol rise" style="--i:2">
+<div class="mhead"><p class="mname">MATCC</p><p class="myear">2024</p></div>
+<p class="midea">Builds on MASTER: adds the market trend to the features and splits each series into trend and fluctuation</p>
+<div class="blk"><p>Market trend added to features</p></div>
+<div class="blk"><p>Trend–fluctuation split</p></div>
+<div class="blk"><p>RWKV: causal recurrence over days</p></div>
+<div class="blk x"><p>Attention across stocks → score</p></div>
+<p class="mloss"><b>Loss:</b> MSE</p>
+</div>
+<div class="mcol rise" style="--i:3">
+<div class="mhead"><p class="mname">FactorVAE</p><p class="myear">2022</p></div>
+<p class="midea">A dynamic factor model trained as a VAE: an encoder that sees future returns teaches a past-only predictor</p>
+<div class="blk"><p>GRU → stock representation</p></div>
+<div class="blk x"><p>Factor predictor across stocks</p></div>
+<div class="blk x"><p>Factor encoder, training only</p></div>
+<div class="blk"><p>Decoder: α + βᵀ·factors → score</p></div>
+<p class="mloss"><b>Loss:</b> negative log-likelihood + γ·KL</p>
+</div>
+</div>
+<div class="legend fadein" style="--i:5">
+<div style="display:flex;gap:12px;align-items:center"><div class="sw" style="background:#0F151B"></div><p>mixes the stocks of a day</p></div>
+<div style="display:flex;gap:12px;align-items:center"><div class="sw" style="background:#F2F3F5;border-left:6px solid #5B6670;box-sizing:border-box"></div><p>works on one stock</p></div>
+<p>MASTER and MATCC also read market-index statistics.</p>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>On the next two slides, the dark blocks are the ones that mix the stocks of a day. MASTER rescales the features with a gate driven by the market, then alternates attention over the days of each stock and across stocks. MATCC builds on MASTER, adding the market trend and a causal recurrent block. FactorVAE is a factor model trained as a variational autoencoder, where an encoder that sees future returns teaches a predictor that only sees the past.</aside>
+</section>
+
+<section id="models360" class="paperbg">
+<p class="eyebrow">Models · Alpha360 group</p>
+<h2>Concepts, latent components and stock relations</h2>
+<div class="models">
+<div class="mcol rise" style="--i:1">
+<div class="mhead"><p class="mname">HIST</p><p class="myear">2021</p></div>
+<p class="midea">Stocks share information through concepts: predefined ones such as sectors, and hidden ones found in the data</p>
+<div class="blk"><p>Two-layer GRU over 60 steps</p></div>
+<div class="blk x"><p>Predefined concepts (sectors)</p></div>
+<div class="blk x"><p>Hidden concepts, similar stocks</p></div>
+<div class="blk"><p>Individual part; forecasts summed</p></div>
+<p class="mloss"><b>Loss:</b> MSE</p>
+</div>
+<div class="mcol rise" style="--i:2">
+<div class="mhead"><p class="mname">DiscoverPLF</p><p class="myear">2024</p></div>
+<p class="midea">Infers latent components that are easy to forecast, at three time scales, then applies HIST’s concept modules</p>
+<div class="blk"><p>Convolutions, dilations 1, 2, 5</p></div>
+<div class="blk"><p>Decoder weighs the components</p></div>
+<div class="blk"><p>GRU on latent dynamics</p></div>
+<div class="blk x"><p>HIST concept modules → score</p></div>
+<p class="mloss"><b>Loss:</b> MSE + reconstruction + KL</p>
+</div>
+<div class="mcol rise" style="--i:3">
+<div class="mhead"><p class="mname">FinFormer</p><p class="myear">2023</p></div>
+<p class="midea">Static industry relations and sparse dynamic relations, fused with the stock’s own history by a gate</p>
+<div class="blk"><p>Temporal branch: two-layer GRU</p></div>
+<div class="blk x"><p>Industry + dynamic stock attention</p></div>
+<div class="blk"><p>Spatial aggregation over steps</p></div>
+<div class="blk"><p>Gated fusion of branches → score</p></div>
+<p class="mloss"><b>Loss:</b> −CCC (concordance correlation)</p>
+</div>
+</div>
+<div class="legend fadein" style="--i:5">
+<div style="display:flex;gap:12px;align-items:center"><div class="sw" style="background:#0F151B"></div><p>mixes the stocks of a day</p></div>
+<div style="display:flex;gap:12px;align-items:center"><div class="sw" style="background:#F2F3F5;border-left:6px solid #5B6670;box-sizing:border-box"></div><p>works on one stock</p></div>
+<p>Input: six price and volume series over the last 60 days.</p>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>HIST splits each stock into what it shares through predefined concepts such as sectors, what it shares through hidden concepts, and an individual part. DiscoverPLF infers latent components at three time scales, then uses HIST's modules. FinFormer fuses a temporal branch with attention across stocks through a gate. Their internal signals cannot be compared across models, so I used model-agnostic attribution methods.</aside>
+</section>
+
+<section id="method" class="alt">
+<p class="eyebrow">Method</p>
+<h2>Explanations are checked before they are used</h2>
+<div style="display:flex;align-items:stretch;gap:16px">
+<div class="card rise" style="--i:1;flex:1;padding:28px 32px 32px"><p class="small" style="font-weight:600;color:#C93402">01</p><h3>Train</h3><p class="small">Same data, splits and protocol as FinBench for every model</p></div>
+<x-connector head="end" style="width:48px;height:0;align-self:center;color:#FD3F03;border-width:3px"></x-connector>
+<div class="card rise" style="--i:2;flex:1;padding:28px 32px 32px"><p class="small" style="font-weight:600;color:#C93402">02</p><h3>Explain</h3><p class="small">Integrated Gradients on each input, exact Shapley values on feature families</p></div>
+<x-connector head="end" style="width:48px;height:0;align-self:center;color:#FD3F03;border-width:3px"></x-connector>
+<div class="card acc rise" style="--i:3;flex:1;padding:28px 32px 32px"><p class="small" style="font-weight:600;color:#C93402">03</p><h3>Check</h3><p class="small">Deletion against random removal, comparison with randomly initialised networks</p></div>
+<x-connector head="end" style="width:48px;height:0;align-self:center;color:#FD3F03;border-width:3px"></x-connector>
+<div class="card rise" style="--i:4;flex:1;padding:28px 32px 32px"><p class="small" style="font-weight:600;color:#C93402">04</p><h3>Relate</h3><p class="small">Family shares, agreement between runs, margins to the top-<i>k</i> boundary</p></div>
+</div>
+<div class="fadein" style="--i:6;display:flex;gap:64px;margin-top:56px">
+<div style="flex:1"><p class="big ink">54 / 54</p><p class="small">runs in which IG removes more of the score than random deletion (median AOPC margin 0.41); Saliency only in 12</p></div>
+<div style="flex:1"><p class="big ink">0.99</p><p class="small">mean Spearman correlation between the family rankings of IG and of exact Shapley values</p></div>
+<div style="flex:1;border-left:6px solid #FD3F03;padding-left:32px;box-sizing:border-box"><h3 style="margin-top:8px">A limit</h3><p class="small">The attributions of MASTER, MATCC and HIST change little when the learned weights are replaced by the initial ones</p></div>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The main method is Integrated Gradients, together with exact Shapley values on the feature families. Before using them, I checked them. Removing the inputs in the order given by Integrated Gradients lowers the score more than random removal in all fifty-four evaluated runs, while plain gradients do so in only twelve. The family rankings agree with exact Shapley values at zero point nine nine. One limit: for MASTER, MATCC and HIST, the attributions barely change with the initial weights, so for them they say less about what was learned.</aside>
+</section>
+
+<section id="rq1" class="paperbg">
+<p class="eyebrow">RQ1 · Features</p>
+<h2 class="rqt">Which input features contribute most to the predictions of each model?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> position and momentum lead the Alpha158 models, past prices dominate the Alpha360 models, and candle patterns come last in both.</p>
+<div style="display:flex;gap:80px">
+<div class="rise" style="--i:2;flex:1.3">
+<p class="small" style="font-weight:600;margin-bottom:16px">Alpha158 group · net share of the attribution (%)</p>
+<div style="display:grid;grid-template-columns:200px 1fr;gap:12px 24px;align-items:center">
+<p class="small">position</p><div style="display:flex;align-items:center;gap:16px"><div style="width:500px;height:32px;background:#FD3F03;border-radius:4px"></div><p class="small" style="font-weight:600">20</p></div>
+<p class="small">momentum</p><div style="display:flex;align-items:center;gap:16px"><div style="width:475px;height:32px;background:#FD3F03;border-radius:4px"></div><p class="small" style="font-weight:600">19</p></div>
+<p class="small">trend</p><div style="display:flex;align-items:center;gap:16px"><div style="width:375px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">15</p></div>
+<p class="small">volume</p><div style="display:flex;align-items:center;gap:16px"><div style="width:350px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">14</p></div>
+<p class="small">volatility</p><div style="display:flex;align-items:center;gap:16px"><div style="width:350px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">14</p></div>
+<p class="small">price-volume</p><div style="display:flex;align-items:center;gap:16px"><div style="width:275px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">11</p></div>
+<p class="small">candle</p><div style="display:flex;align-items:center;gap:16px"><div style="width:200px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">8</p></div>
+</div>
+<p class="small muted" style="margin-top:16px">Mean of MASTER, MATCC and FactorVAE: no family differs by more than about three points between them.</p>
+</div>
+<div class="rise" style="--i:3;flex:1">
+<p class="small" style="font-weight:600;margin-bottom:16px">Alpha360 group · net share of the attribution (%)</p>
+<div style="display:flex;gap:40px">
+<div><p class="big">72</p><p class="small">momentum</p></div>
+<div><p class="big ink">25</p><p class="small">volume</p></div>
+<div><p class="big ink">3</p><p class="small">candle</p></div>
+</div>
+<p class="small muted" style="margin-top:28px">The shares largely mirror the number of columns of each family (296, 60 and 4 of 360). Within the window, the attribution follows the order in which the reference code feeds the columns, not the calendar.</p>
+</div>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The first question: which input features contribute most to the predictions of each model?
+
+In the Alpha158 group, position and momentum come first, with about twenty percent of the attribution each, and candle patterns last, with eight. The three models differ by at most about three points per family. In the Alpha360 group, past prices dominate: momentum takes seventy-two percent. But these shares largely mirror how many columns each family has, and within the window the attribution follows the order in which the reference code feeds the columns, not the calendar.</aside>
+</section>
+
+<section id="agreement" class="paperbg">
+<p class="eyebrow">RQ2 · Agreement</p>
+<h2 class="rqt">Do different architectures trained on the same data rely on the same features?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> on the same kind of information, yes; on the same individual features, no.</p>
+<div style="display:grid;grid-template-columns:480px 1fr 1fr;gap:24px 48px;align-items:center">
+<p class="small muted">Two runs that differ in</p>
+<p class="small" style="font-weight:600;color:#0F151B">Family ranking (Spearman)</p>
+<p class="small" style="font-weight:600;color:#0F151B">Top-10 features (Jaccard)</p>
+
+<p style="color:#0F151B">another seed</p>
+<div class="rise" style="--i:2;display:flex;align-items:center;gap:16px"><div style="width:398px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.83</p></div>
+<div class="rise" style="--i:2;display:flex;align-items:center;gap:16px"><div style="width:149px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.31</p></div>
+
+<p style="color:#0F151B">another universe</p>
+<div class="rise" style="--i:3;display:flex;align-items:center;gap:16px"><div style="width:379px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.79</p></div>
+<div class="rise" style="--i:3;display:flex;align-items:center;gap:16px"><div style="width:134px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.28</p></div>
+
+<p style="color:#0F151B">another test year</p>
+<div class="rise" style="--i:4;display:flex;align-items:center;gap:16px"><div style="width:403px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.84</p></div>
+<div class="rise" style="--i:4;display:flex;align-items:center;gap:16px"><div style="width:144px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.30</p></div>
+
+<p style="font-weight:600;color:#C93402">another model of the group</p>
+<div class="rise" style="--i:5;display:flex;align-items:center;gap:16px"><div style="width:355px;height:44px;background:#FD3F03;border-radius:4px"></div><p style="font-weight:600;color:#C93402">0.74</p></div>
+<div class="rise" style="--i:5;display:flex;align-items:center;gap:16px"><div style="width:43px;height:44px;background:#FD3F03;border-radius:4px"></div><p style="font-weight:600;color:#C93402">0.09 — lowest</p></div>
+</div>
+<p class="small muted context">Bars on a 0–1 scale; IG, core universes, five-day horizon. Many Alpha158 features are near-duplicates, and the credit is shared among them differently in each run.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The second question: do different architectures trained on the same data rely on the same features?
+
+On the same kind of information, yes; on the same features, no. Comparing two runs that differ in one factor only, the family rankings agree at around zero point eight, and still at zero point seven four between two different models. But two different models share only nine percent of their ten most important features. The reason is redundancy: many Alpha158 features are near-duplicates, and the credit moves among them from run to run.</aside>
+</section>
+
+<section id="variance" class="alt">
+<p class="eyebrow">RQ3 · Variability</p>
+<h2 class="rqt">To what extent does attribution instability vary across forecasting models?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> in the Alpha158 group the seed outweighs the model; in the Alpha360 group the model dominates, for a reason in the implementation.</p>
+<p class="small" style="font-weight:600;color:#0F151B;margin-bottom:12px">Alpha158 group · MASTER, MATCC, FactorVAE</p>
+<div class="fadein" style="--i:2;display:flex;height:72px;border-radius:6px;overflow:hidden">
+<div style="flex:10;background:#0F151B;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#EEF1F4;white-space:nowrap">Model 10%</p></div>
+<div style="flex:43;background:#FD3F03;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B">Seed 43%</p></div>
+<div style="flex:32;background:#5B6670;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#FFFFFF">Interactions 32%</p></div>
+<div style="flex:9;background:#E3E6EA;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B;white-space:nowrap">Year 9%</p></div>
+<div style="flex:6;background:#F2F3F5;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B">6%</p></div>
+</div>
+<p class="small" style="font-weight:600;color:#0F151B;margin:28px 0 12px">Alpha360 group · HIST, DiscoverPLF, FinFormer</p>
+<div class="fadein" style="--i:3;display:flex;height:72px;border-radius:6px;overflow:hidden">
+<div style="flex:49;background:#0F151B;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#EEF1F4">Model 49%</p></div>
+<div style="flex:27;background:#FD3F03;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B">Seed 27%</p></div>
+<div style="flex:16;background:#5B6670;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#FFFFFF;white-space:nowrap">Interactions 16%</p></div>
+<div style="flex:6;background:#E3E6EA;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B">6%</p></div>
+<div style="flex:2;background:#F2F3F5"></div>
+</div>
+<div style="display:flex;gap:40px;margin-top:16px;align-items:center">
+<p class="small muted">Share of the variance of the family shares explained by each factor.</p>
+<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#E3E6EA;border-radius:4px"></div><p class="small muted">test year</p></div>
+<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#F2F3F5;border:1px solid #9AA4AE;box-sizing:border-box;border-radius:4px"></div><p class="small muted">universe (2% in Alpha360)</p></div>
+</div>
+<p class="small context">For MASTER and FactorVAE, and FinFormer in the other group, a new seed reorders the features as much as a new model. The Alpha360 differences follow the column order of the reference code. “Model” covers every difference between the models, not only the architecture.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The third question: to what extent does attribution instability vary across models?
+
+I split the variance of the family attributions into model, seed, year, universe and their interactions. In the Alpha158 group the seed explains forty-three percent and the model only ten: for MASTER and FactorVAE, and also FinFormer, a new seed reorders the features as much as a new model. In the Alpha360 group the model explains forty-nine percent, but those differences follow the column order of the reference code. And the model factor includes every difference between the models, not only the architecture.</aside>
+</section>
+
+<section id="rq4" class="alt">
+<p class="eyebrow">RQ4 · Market regimes</p>
+<h2 class="rqt">How stable are feature attributions across market regimes?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> very stable. The regime changes what the models earn more than what they rely on.</p>
+<div class="stats">
+<div class="stat rise" style="--i:2"><p class="big">≤ 3 pts</p><p class="small">largest shift of any family’s share between calm and volatile years; Alpha158 models move 1–3 points from momentum to trend</p></div>
+<div class="stat rise" style="--i:3"><p class="big ink">0.93</p><p class="small">agreement of the family rankings of two consecutive years, whether both are calm or one is volatile (features: 0.71 and 0.70)</p></div>
+<div class="stat rise" style="--i:4"><p class="big ink">−0.06</p><p class="small">correlation between mean RankIC and index volatility: 2020 is the best year for five models, 2022 negative for five</p></div>
+</div>
+<p class="small muted context">Volatile years: 2020, the COVID-19 crash and rebound, and 2022, the rate-driven bear market, with index volatility of 19–32%, against 11–18% in 2021, 2023 and 2024. The same holds at the one-day and twenty-day horizons.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The fourth question: how stable are the attributions across market regimes?
+
+Very stable. Between calm years and the volatile years, 2020 and 2022, no family share moves by more than about three points, and the family rankings of consecutive years agree at zero point nine three either way. What changes is the performance: 2020 is the best year for five models, 2022 is negative for five. The regime changes what the models earn more than what they rely on.</aside>
+</section>
+
+<section id="rq5" class="paperbg">
+<p class="eyebrow">RQ5 · Portfolio selection</p>
+<h2 class="rqt">Which input features influence the selection of stocks in a top-<i>k</i> portfolio?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> the same features that drive the score. Shuffling them reshuffles the portfolio, but barely moves the ranking skill.</p>
+<div class="stats">
+<div class="stat rise" style="--i:2"><p class="big ink">1.00</p><p class="small">mean Spearman correlation between the global feature rankings of the score and of the top-<i>k</i> margin (top-10 Jaccard 0.97–1.00)</p></div>
+<div class="stat rise" style="--i:3"><p class="big">80–83%</p><p class="small">of the Alpha360 portfolios replaced by shuffling momentum; in Alpha158, position, momentum and trend replace 33–59%, the candle 19–28%</p></div>
+<div class="stat rise" style="--i:4"><p class="big ink">≤ 0.011</p><p class="small">largest drop of the RankIC when a family is shuffled, the size of the models’ own skill; in 12 of 30 model–family pairs it rises</p></div>
+</div>
+<p class="small muted context">The top-<i>k</i> margin is a stock’s score minus the score of the stock at the portfolio boundary. Shuffling a family permutes it across the stocks of each day.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The fifth question: which features influence the selection of stocks in a top-k portfolio?
+
+The same ones that drive the score: the global feature rankings of the score and of the distance from the portfolio cut-off are practically identical. Shuffling a family replaces a large part of the portfolio, up to eighty-three percent for momentum in the Alpha360 models. Yet the RankIC drops by at most zero point zero one one. The features change which stocks are held, with almost no effect on the ranking skill.</aside>
+</section>
+
+<section id="fragility" class="paperbg">
+<p class="eyebrow">RQ6 · Portfolio fragility</p>
+<h2 class="rqt">How sensitive is portfolio composition to small changes in predicted scores?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> very sensitive; most held positions sit within the seed noise of the cut-off.</p>
+<div style="display:flex;gap:80px">
+<div style="width:900px">
+<p class="small muted" style="margin-bottom:8px">Share of the portfolio that changes between two seeds (%)</p>
+<div class="fadein" style="--i:2;position:relative;width:900px;height:450px">
+<svg style="position:absolute;left:0;top:0" width="900" height="450" viewBox="0 0 900 450" aria-label="Scatter plot of the 18 model and universe pairs: the share of fragile held positions, from 46 to 77 percent, against the share of the portfolio that changes between two seeds, from 40 to 72 percent. The points rise together almost on a line.">
+<g stroke="#E3E6EA" stroke-width="2"><line x1="100" y1="309.5" x2="860" y2="309.5"/><line x1="100" y1="224.5" x2="860" y2="224.5"/><line x1="100" y1="139.5" x2="860" y2="139.5"/><line x1="100" y1="54.5" x2="860" y2="54.5"/></g>
+<g stroke="#5B6670" stroke-width="2"><line x1="100" y1="352" x2="860" y2="352"/><line x1="100" y1="12" x2="100" y2="352"/></g>
+<g fill="#0F151B" fill-opacity="0.85" stroke="#FFFFFF" stroke-width="2">
+<circle cx="499" cy="165" r="10"/><circle cx="594" cy="105.5" r="10"/><circle cx="233" cy="309.5" r="10"/><circle cx="252" cy="284" r="10"/><circle cx="328" cy="250" r="10"/><circle cx="784" cy="63" r="10"/>
+<circle cx="613" cy="122.5" r="10"/><circle cx="803" cy="37.5" r="10"/><circle cx="385" cy="250" r="10"/><circle cx="404" cy="233" r="10"/><circle cx="404" cy="224.5" r="10"/><circle cx="613" cy="199" r="10"/>
+<circle cx="404" cy="216" r="10"/><circle cx="537" cy="165" r="10"/><circle cx="214" cy="309.5" r="10"/><circle cx="480" cy="207.5" r="10"/><circle cx="385" cy="233" r="10"/><circle cx="537" cy="182" r="10"/>
+</g>
+</svg>
+<p class="small muted" style="position:absolute;left:20px;top:292.5px;width:64px;margin:0;text-align:right">40</p>
+<p class="small muted" style="position:absolute;left:20px;top:207.5px;width:64px;margin:0;text-align:right">50</p>
+<p class="small muted" style="position:absolute;left:20px;top:122.5px;width:64px;margin:0;text-align:right">60</p>
+<p class="small muted" style="position:absolute;left:20px;top:37.5px;width:64px;margin:0;text-align:right">70</p>
+<p class="small muted" style="position:absolute;left:70px;top:366px;width:60px;margin:0;text-align:center">40</p>
+<p class="small muted" style="position:absolute;left:260px;top:366px;width:60px;margin:0;text-align:center">50</p>
+<p class="small muted" style="position:absolute;left:450px;top:366px;width:60px;margin:0;text-align:center">60</p>
+<p class="small muted" style="position:absolute;left:640px;top:366px;width:60px;margin:0;text-align:center">70</p>
+<p class="small muted" style="position:absolute;left:830px;top:366px;width:60px;margin:0;text-align:center">80</p>
+<p class="small muted" style="position:absolute;left:100px;top:410px;width:760px;margin:0;text-align:center">Held positions closer to the cut-off than the seed noise (%)</p>
+<p class="small" style="position:absolute;left:545px;top:12px;width:240px;margin:0;text-align:right;white-space:nowrap;color:#0F151B">MATCC, NASDAQ-100</p>
+<p class="small" style="position:absolute;left:256px;top:298px;width:440px;margin:0;white-space:nowrap;color:#0F151B">FactorVAE, DJI and EURO STOXX 50</p>
+</div>
+</div>
+<div class="rise" style="--i:3;flex:1;display:flex;flex-direction:column">
+<p class="big">46–77%</p>
+<p class="small">of the held positions are closer to the top-<i>k</i> boundary than the change another seed makes to their score</p>
+<p class="big ink" style="margin-top:40px">0.96</p>
+<p class="small">correlation between that share and the turnover between two seeds, over the 18 model–universe pairs</p>
+</div>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The last question: how sensitive is the composition of the portfolio to small changes in the scores?
+
+Very sensitive. For each held stock, I compared its distance from the cut-off with the seed noise of its score, how much it moves from one seed to another. Between forty-six and seventy-seven percent of the held positions are closer to the cut-off than this noise, so another seed could push them out. Across the eighteen model and universe pairs, this share tracks the actual difference between the portfolios of two seeds, with a correlation of zero point nine six.</aside>
+</section>
+
+<section id="conclusions" class="dark" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Conclusions</p>
+<h2 class="rise" style="--i:1;color:#EEF1F4;font-size:60px;max-width:1560px">The results are compatible with a weak signal spread over redundant inputs, with training randomness shaping how it is used</h2>
+<div style="display:flex;gap:56px;margin-top:16px">
+<div class="rise" style="--i:3;flex:1;border-top:4px solid #FD3F03;padding-top:28px"><h3 style="color:#EEF1F4">Same kind of information</h3><p class="small" style="color:#9AA4AE">Models agree on the feature families, not on the individual features</p></div>
+<div class="rise" style="--i:4;flex:1;border-top:4px solid #FD3F03;padding-top:28px"><h3 style="color:#EEF1F4">Randomness divides the signal</h3><p class="small" style="color:#9AA4AE">The seed, and in places the implementation, decide how the credit is shared and which stocks are held</p></div>
+<div class="rise" style="--i:5;flex:1;border-top:4px solid #FD3F03;padding-top:28px"><h3 style="color:#EEF1F4">Explanations make it visible</h3><p class="small" style="color:#9AA4AE">They tie unstable portfolios to positions held close to the top-<i>k</i> boundary</p></div>
+</div>
+<div style="flex:1"></div>
+<p class="small fadein" style="--i:7;color:#9AA4AE;max-width:1500px">A role of the architectures is not excluded: this design cannot separate it from the other choices of the reference implementations.</p>
+<aside>To sum up: the results are compatible with a weak signal spread over redundant inputs, with training randomness shaping how it is used. The models agree on the kind of information; the seed, and in places the implementation, decide how the credit is shared and which stocks are held; and the explanations make this visible. This does not exclude a role of the architectures, which the design cannot separate from the other choices of the reference implementations.</aside>
+</section>
+
+<section id="limits" class="alt">
+<p class="eyebrow">Limits and next steps</p>
+<h2>What the study cannot say, and what would come next</h2>
+<div style="display:flex;gap:96px">
+<div class="rise" style="--i:1;flex:1">
+<h3 style="padding-bottom:16px;border-bottom:4px solid #0F151B;margin-bottom:24px">Limitations</h3>
+<ul style="margin:0;padding-left:32px;font-size:28px;line-height:1.4;color:#0F151B">
+<li style="margin-bottom:20px">The explanations describe what weak models rely on, not what drives returns</li>
+<li style="margin-bottom:20px">Inherited choices kept for comparability: Alpha360 input order, FactorVAE’s label over the lookback</li>
+<li style="margin-bottom:20px">“Model” mixes architecture, loss, training schedule and selection rule</li>
+<li style="margin-bottom:20px">No transaction costs; the two large universes not explained, for lack of computing power</li>
+</ul>
+</div>
+<div class="rise" style="--i:2;flex:1">
+<h3 style="padding-bottom:16px;border-bottom:4px solid #FD3F03;margin-bottom:24px">Future work</h3>
+<ul style="margin:0;padding-left:32px;font-size:28px;line-height:1.4;color:#0F151B">
+<li style="margin-bottom:20px">Retrain with chronological inputs and FactorVAE’s label over the horizon</li>
+<li style="margin-bottom:20px">A common loss and selection rule, to compare the architectures alone</li>
+<li style="margin-bottom:20px">Counterfactuals on prices and volumes that reverse an allocation decision</li>
+<li style="margin-bottom:20px">Average several seeds before ranking, tested with the fragility measure</li>
+</ul>
+</div>
+</div>
+<div style="flex:1"></div>
+<p class="fadein" style="--i:4;font-family:'Outfit',Arial,sans-serif;font-size:40px;font-weight:600;color:#C93402">Thank you</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The study has limits. The explanations describe weak models, not what drives returns. To stay comparable with FinBench, I kept some choices of the reference code, such as the Alpha360 input order and FactorVAE's label. The performance results are descriptive, without transaction costs. And for lack of computing power, the two largest universes are not explained. The next steps are to retrain the models without those choices and with a common loss, and to test whether averaging several seeds before ranking stabilises the portfolios, which the fragility measure makes directly testable.
+
+Thank you for your attention. I'm happy to take your questions.</aside>
+</section>
+
+</body></html>

@@ -1,0 +1,43 @@
+<section id="fragility" class="paperbg">
+<p class="eyebrow">RQ6 · Portfolio fragility</p>
+<h2 class="rqt">How sensitive is portfolio composition to small changes in predicted scores?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> very sensitive; most held positions sit within the seed noise of the cut-off.</p>
+<div style="display:flex;gap:80px">
+<div style="width:900px">
+<p class="small muted" style="margin-bottom:8px">Share of the portfolio that changes between two seeds (%)</p>
+<div class="fadein" style="--i:2;position:relative;width:900px;height:450px">
+<svg style="position:absolute;left:0;top:0" width="900" height="450" viewBox="0 0 900 450" aria-label="Scatter plot of the 18 model and universe pairs: the share of fragile held positions, from 46 to 77 percent, against the share of the portfolio that changes between two seeds, from 40 to 72 percent. The points rise together almost on a line.">
+<g stroke="#E3E6EA" stroke-width="2"><line x1="100" y1="309.5" x2="860" y2="309.5"/><line x1="100" y1="224.5" x2="860" y2="224.5"/><line x1="100" y1="139.5" x2="860" y2="139.5"/><line x1="100" y1="54.5" x2="860" y2="54.5"/></g>
+<g stroke="#5B6670" stroke-width="2"><line x1="100" y1="352" x2="860" y2="352"/><line x1="100" y1="12" x2="100" y2="352"/></g>
+<g fill="#0F151B" fill-opacity="0.85" stroke="#FFFFFF" stroke-width="2">
+<circle cx="499" cy="165" r="10"/><circle cx="594" cy="105.5" r="10"/><circle cx="233" cy="309.5" r="10"/><circle cx="252" cy="284" r="10"/><circle cx="328" cy="250" r="10"/><circle cx="784" cy="63" r="10"/>
+<circle cx="613" cy="122.5" r="10"/><circle cx="803" cy="37.5" r="10"/><circle cx="385" cy="250" r="10"/><circle cx="404" cy="233" r="10"/><circle cx="404" cy="224.5" r="10"/><circle cx="613" cy="199" r="10"/>
+<circle cx="404" cy="216" r="10"/><circle cx="537" cy="165" r="10"/><circle cx="214" cy="309.5" r="10"/><circle cx="480" cy="207.5" r="10"/><circle cx="385" cy="233" r="10"/><circle cx="537" cy="182" r="10"/>
+</g>
+</svg>
+<p class="small muted" style="position:absolute;left:20px;top:292.5px;width:64px;margin:0;text-align:right">40</p>
+<p class="small muted" style="position:absolute;left:20px;top:207.5px;width:64px;margin:0;text-align:right">50</p>
+<p class="small muted" style="position:absolute;left:20px;top:122.5px;width:64px;margin:0;text-align:right">60</p>
+<p class="small muted" style="position:absolute;left:20px;top:37.5px;width:64px;margin:0;text-align:right">70</p>
+<p class="small muted" style="position:absolute;left:70px;top:366px;width:60px;margin:0;text-align:center">40</p>
+<p class="small muted" style="position:absolute;left:260px;top:366px;width:60px;margin:0;text-align:center">50</p>
+<p class="small muted" style="position:absolute;left:450px;top:366px;width:60px;margin:0;text-align:center">60</p>
+<p class="small muted" style="position:absolute;left:640px;top:366px;width:60px;margin:0;text-align:center">70</p>
+<p class="small muted" style="position:absolute;left:830px;top:366px;width:60px;margin:0;text-align:center">80</p>
+<p class="small muted" style="position:absolute;left:100px;top:410px;width:760px;margin:0;text-align:center">Held positions closer to the cut-off than the seed noise (%)</p>
+<p class="small" style="position:absolute;left:545px;top:12px;width:240px;margin:0;text-align:right;white-space:nowrap;color:#0F151B">MATCC, NASDAQ-100</p>
+<p class="small" style="position:absolute;left:256px;top:298px;width:440px;margin:0;white-space:nowrap;color:#0F151B">FactorVAE, DJI and EURO STOXX 50</p>
+</div>
+</div>
+<div class="rise" style="--i:3;flex:1;display:flex;flex-direction:column">
+<p class="big">46–77%</p>
+<p class="small">of the held positions are closer to the top-<i>k</i> boundary than the change another seed makes to their score</p>
+<p class="big ink" style="margin-top:40px">0.96</p>
+<p class="small">correlation between that share and the turnover between two seeds, over the 18 model–universe pairs</p>
+</div>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The last question: how sensitive is the composition of the portfolio to small changes in the scores?
+
+Very sensitive. For each held stock, I compared its distance from the cut-off with the seed noise of its score, how much it moves from one seed to another. Between forty-six and seventy-seven percent of the held positions are closer to the cut-off than this noise, so another seed could push them out. Across the eighteen model and universe pairs, this share tracks the actual difference between the portfolios of two seeds, with a correlation of zero point nine six.</aside>
+</section>

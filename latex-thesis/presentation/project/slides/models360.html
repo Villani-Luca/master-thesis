@@ -1,0 +1,40 @@
+<section id="models360" class="paperbg">
+<p class="eyebrow">Models · Alpha360 group</p>
+<h2>Concepts, latent components and stock relations</h2>
+<div class="models">
+<div class="mcol rise" style="--i:1">
+<div class="mhead"><p class="mname">HIST</p><p class="myear">2021</p></div>
+<p class="midea">Stocks share information through concepts: predefined ones such as sectors, and hidden ones found in the data</p>
+<div class="blk"><p>Two-layer GRU over 60 steps</p></div>
+<div class="blk x"><p>Predefined concepts (sectors)</p></div>
+<div class="blk x"><p>Hidden concepts, similar stocks</p></div>
+<div class="blk"><p>Individual part; forecasts summed</p></div>
+<p class="mloss"><b>Loss:</b> MSE</p>
+</div>
+<div class="mcol rise" style="--i:2">
+<div class="mhead"><p class="mname">DiscoverPLF</p><p class="myear">2024</p></div>
+<p class="midea">Infers latent components that are easy to forecast, at three time scales, then applies HIST’s concept modules</p>
+<div class="blk"><p>Convolutions, dilations 1, 2, 5</p></div>
+<div class="blk"><p>Decoder weighs the components</p></div>
+<div class="blk"><p>GRU on latent dynamics</p></div>
+<div class="blk x"><p>HIST concept modules → score</p></div>
+<p class="mloss"><b>Loss:</b> MSE + reconstruction + KL</p>
+</div>
+<div class="mcol rise" style="--i:3">
+<div class="mhead"><p class="mname">FinFormer</p><p class="myear">2023</p></div>
+<p class="midea">Static industry relations and sparse dynamic relations, fused with the stock’s own history by a gate</p>
+<div class="blk"><p>Temporal branch: two-layer GRU</p></div>
+<div class="blk x"><p>Industry + dynamic stock attention</p></div>
+<div class="blk"><p>Spatial aggregation over steps</p></div>
+<div class="blk"><p>Gated fusion of branches → score</p></div>
+<p class="mloss"><b>Loss:</b> −CCC (concordance correlation)</p>
+</div>
+</div>
+<div class="legend fadein" style="--i:5">
+<div style="display:flex;gap:12px;align-items:center"><div class="sw" style="background:#0F151B"></div><p>mixes the stocks of a day</p></div>
+<div style="display:flex;gap:12px;align-items:center"><div class="sw" style="background:#F2F3F5;border-left:6px solid #5B6670;box-sizing:border-box"></div><p>works on one stock</p></div>
+<p>Input: six price and volume series over the last 60 days.</p>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>HIST splits each stock into what it shares through predefined concepts such as sectors, what it shares through hidden concepts, and an individual part. DiscoverPLF infers latent components at three time scales, then uses HIST's modules. FinFormer fuses a temporal branch with attention across stocks through a gate. Their internal signals cannot be compared across models, so I used model-agnostic attribution methods.</aside>
+</section>

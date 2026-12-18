@@ -1,0 +1,31 @@
+<section id="variance" class="alt">
+<p class="eyebrow">RQ3 · Variability</p>
+<h2 class="rqt">To what extent does attribution instability vary across forecasting models?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> in the Alpha158 group the seed outweighs the model; in the Alpha360 group the model dominates, for a reason in the implementation.</p>
+<p class="small" style="font-weight:600;color:#0F151B;margin-bottom:12px">Alpha158 group · MASTER, MATCC, FactorVAE</p>
+<div class="fadein" style="--i:2;display:flex;height:72px;border-radius:6px;overflow:hidden">
+<div style="flex:10;background:#0F151B;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#EEF1F4;white-space:nowrap">Model 10%</p></div>
+<div style="flex:43;background:#FD3F03;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B">Seed 43%</p></div>
+<div style="flex:32;background:#5B6670;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#FFFFFF">Interactions 32%</p></div>
+<div style="flex:9;background:#E3E6EA;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B;white-space:nowrap">Year 9%</p></div>
+<div style="flex:6;background:#F2F3F5;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B">6%</p></div>
+</div>
+<p class="small" style="font-weight:600;color:#0F151B;margin:28px 0 12px">Alpha360 group · HIST, DiscoverPLF, FinFormer</p>
+<div class="fadein" style="--i:3;display:flex;height:72px;border-radius:6px;overflow:hidden">
+<div style="flex:49;background:#0F151B;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#EEF1F4">Model 49%</p></div>
+<div style="flex:27;background:#FD3F03;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B">Seed 27%</p></div>
+<div style="flex:16;background:#5B6670;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#FFFFFF;white-space:nowrap">Interactions 16%</p></div>
+<div style="flex:6;background:#E3E6EA;display:flex;align-items:center;justify-content:center"><p class="small" style="font-weight:600;color:#0F151B">6%</p></div>
+<div style="flex:2;background:#F2F3F5"></div>
+</div>
+<div style="display:flex;gap:40px;margin-top:16px;align-items:center">
+<p class="small muted">Share of the variance of the family shares explained by each factor.</p>
+<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#E3E6EA;border-radius:4px"></div><p class="small muted">test year</p></div>
+<div style="display:flex;gap:10px;align-items:center"><div style="width:24px;height:24px;background:#F2F3F5;border:1px solid #9AA4AE;box-sizing:border-box;border-radius:4px"></div><p class="small muted">universe (2% in Alpha360)</p></div>
+</div>
+<p class="small context">For MASTER and FactorVAE, and FinFormer in the other group, a new seed reorders the features as much as a new model. The Alpha360 differences follow the column order of the reference code. “Model” covers every difference between the models, not only the architecture.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The third question: to what extent does attribution instability vary across models?
+
+I split the variance of the family attributions into model, seed, year, universe and their interactions. In the Alpha158 group the seed explains forty-three percent and the model only ten: for MASTER and FactorVAE, and also FinFormer, a new seed reorders the features as much as a new model. In the Alpha360 group the model explains forty-nine percent, but those differences follow the column order of the reference code. And the model factor includes every difference between the models, not only the architecture.</aside>
+</section>

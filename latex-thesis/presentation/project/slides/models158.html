@@ -1,0 +1,40 @@
+<section id="models158" class="paperbg">
+<p class="eyebrow">Models · Alpha158 group</p>
+<h2>Attention, recurrence and latent factors</h2>
+<div class="models">
+<div class="mcol rise" style="--i:1">
+<div class="mhead"><p class="mname">MASTER</p><p class="myear">2024</p></div>
+<p class="midea">Stock correlations are momentary, and a feature’s value depends on the state of the market</p>
+<div class="blk"><p>Market-guided feature gate</p></div>
+<div class="blk"><p>Attention over the 20 days</p></div>
+<div class="blk x"><p>Attention across stocks, each day</p></div>
+<div class="blk"><p>Temporal attention → score</p></div>
+<p class="mloss"><b>Loss:</b> MSE</p>
+</div>
+<div class="mcol rise" style="--i:2">
+<div class="mhead"><p class="mname">MATCC</p><p class="myear">2024</p></div>
+<p class="midea">Builds on MASTER: adds the market trend to the features and splits each series into trend and fluctuation</p>
+<div class="blk"><p>Market trend added to features</p></div>
+<div class="blk"><p>Trend–fluctuation split</p></div>
+<div class="blk"><p>RWKV: causal recurrence over days</p></div>
+<div class="blk x"><p>Attention across stocks → score</p></div>
+<p class="mloss"><b>Loss:</b> MSE</p>
+</div>
+<div class="mcol rise" style="--i:3">
+<div class="mhead"><p class="mname">FactorVAE</p><p class="myear">2022</p></div>
+<p class="midea">A dynamic factor model trained as a VAE: an encoder that sees future returns teaches a past-only predictor</p>
+<div class="blk"><p>GRU → stock representation</p></div>
+<div class="blk x"><p>Factor predictor across stocks</p></div>
+<div class="blk x"><p>Factor encoder, training only</p></div>
+<div class="blk"><p>Decoder: α + βᵀ·factors → score</p></div>
+<p class="mloss"><b>Loss:</b> negative log-likelihood + γ·KL</p>
+</div>
+</div>
+<div class="legend fadein" style="--i:5">
+<div style="display:flex;gap:12px;align-items:center"><div class="sw" style="background:#0F151B"></div><p>mixes the stocks of a day</p></div>
+<div style="display:flex;gap:12px;align-items:center"><div class="sw" style="background:#F2F3F5;border-left:6px solid #5B6670;box-sizing:border-box"></div><p>works on one stock</p></div>
+<p>MASTER and MATCC also read market-index statistics.</p>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>On the next two slides, the dark blocks are the ones that mix the stocks of a day. MASTER rescales the features with a gate driven by the market, then alternates attention over the days of each stock and across stocks. MATCC builds on MASTER, adding the market trend and a causal recurrent block. FactorVAE is a factor model trained as a variational autoencoder, where an encoder that sees future returns teaches a predictor that only sees the past.</aside>
+</section>

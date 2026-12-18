@@ -1,0 +1,30 @@
+<section id="limits" class="alt">
+<p class="eyebrow">Limits and next steps</p>
+<h2>What the study cannot say, and what would come next</h2>
+<div style="display:flex;gap:96px">
+<div class="rise" style="--i:1;flex:1">
+<h3 style="padding-bottom:16px;border-bottom:4px solid #0F151B;margin-bottom:24px">Limitations</h3>
+<ul style="margin:0;padding-left:32px;font-size:28px;line-height:1.4;color:#0F151B">
+<li style="margin-bottom:20px">The explanations describe what weak models rely on, not what drives returns</li>
+<li style="margin-bottom:20px">Inherited choices kept for comparability: Alpha360 input order, FactorVAE’s label over the lookback</li>
+<li style="margin-bottom:20px">“Model” mixes architecture, loss, training schedule and selection rule</li>
+<li style="margin-bottom:20px">No transaction costs; the two large universes not explained, for lack of computing power</li>
+</ul>
+</div>
+<div class="rise" style="--i:2;flex:1">
+<h3 style="padding-bottom:16px;border-bottom:4px solid #FD3F03;margin-bottom:24px">Future work</h3>
+<ul style="margin:0;padding-left:32px;font-size:28px;line-height:1.4;color:#0F151B">
+<li style="margin-bottom:20px">Retrain with chronological inputs and FactorVAE’s label over the horizon</li>
+<li style="margin-bottom:20px">A common loss and selection rule, to compare the architectures alone</li>
+<li style="margin-bottom:20px">Counterfactuals on prices and volumes that reverse an allocation decision</li>
+<li style="margin-bottom:20px">Average several seeds before ranking, tested with the fragility measure</li>
+</ul>
+</div>
+</div>
+<div style="flex:1"></div>
+<p class="fadein" style="--i:4;font-family:'Outfit',Arial,sans-serif;font-size:40px;font-weight:600;color:#C93402">Thank you</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The study has limits. The explanations describe weak models, not what drives returns. To stay comparable with FinBench, I kept some choices of the reference code, such as the Alpha360 input order and FactorVAE's label. The performance results are descriptive, without transaction costs. And for lack of computing power, the two largest universes are not explained. The next steps are to retrain the models without those choices and with a common loss, and to test whether averaging several seeds before ranking stabilises the portfolios, which the fragility measure makes directly testable.
+
+Thank you for your attention. I'm happy to take your questions.</aside>
+</section>

@@ -1,0 +1,31 @@
+<section id="agreement" class="paperbg">
+<p class="eyebrow">RQ2 · Agreement</p>
+<h2 class="rqt">Do different architectures trained on the same data rely on the same features?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> on the same kind of information, yes; on the same individual features, no.</p>
+<div style="display:grid;grid-template-columns:480px 1fr 1fr;gap:24px 48px;align-items:center">
+<p class="small muted">Two runs that differ in</p>
+<p class="small" style="font-weight:600;color:#0F151B">Family ranking (Spearman)</p>
+<p class="small" style="font-weight:600;color:#0F151B">Top-10 features (Jaccard)</p>
+
+<p style="color:#0F151B">another seed</p>
+<div class="rise" style="--i:2;display:flex;align-items:center;gap:16px"><div style="width:398px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.83</p></div>
+<div class="rise" style="--i:2;display:flex;align-items:center;gap:16px"><div style="width:149px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.31</p></div>
+
+<p style="color:#0F151B">another universe</p>
+<div class="rise" style="--i:3;display:flex;align-items:center;gap:16px"><div style="width:379px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.79</p></div>
+<div class="rise" style="--i:3;display:flex;align-items:center;gap:16px"><div style="width:134px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.28</p></div>
+
+<p style="color:#0F151B">another test year</p>
+<div class="rise" style="--i:4;display:flex;align-items:center;gap:16px"><div style="width:403px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.84</p></div>
+<div class="rise" style="--i:4;display:flex;align-items:center;gap:16px"><div style="width:144px;height:44px;background:#0F151B;border-radius:4px"></div><p style="font-weight:600;color:#0F151B">0.30</p></div>
+
+<p style="font-weight:600;color:#C93402">another model of the group</p>
+<div class="rise" style="--i:5;display:flex;align-items:center;gap:16px"><div style="width:355px;height:44px;background:#FD3F03;border-radius:4px"></div><p style="font-weight:600;color:#C93402">0.74</p></div>
+<div class="rise" style="--i:5;display:flex;align-items:center;gap:16px"><div style="width:43px;height:44px;background:#FD3F03;border-radius:4px"></div><p style="font-weight:600;color:#C93402">0.09 — lowest</p></div>
+</div>
+<p class="small muted context">Bars on a 0–1 scale; IG, core universes, five-day horizon. Many Alpha158 features are near-duplicates, and the credit is shared among them differently in each run.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The second question: do different architectures trained on the same data rely on the same features?
+
+On the same kind of information, yes; on the same features, no. Comparing two runs that differ in one factor only, the family rankings agree at around zero point eight, and still at zero point seven four between two different models. But two different models share only nine percent of their ten most important features. The reason is redundancy: many Alpha158 features are near-duplicates, and the credit moves among them from run to run.</aside>
+</section>

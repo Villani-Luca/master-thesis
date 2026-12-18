@@ -1,0 +1,21 @@
+<section id="problem" class="paperbg">
+<p class="eyebrow">The problem</p>
+<h2 style="max-width:1500px">The models barely rank the stocks, and their portfolios change with the seed</h2>
+<div style="display:flex;gap:48px">
+<div class="card acc rise" style="--i:1;flex:1">
+<p class="big">±0.008</p>
+<p>Range of the mean RankIC of all six models at the five-day horizon: the rank correlation between predicted scores and realised returns is close to zero</p>
+</div>
+<div class="card acc rise" style="--i:2;flex:1">
+<p class="big">4–49%</p>
+<p>Mean Jaccard similarity between the portfolios of two seeds of the same model, often not much more than between two different models</p>
+</div>
+</div>
+<p class="rise" style="--i:3;margin-top:48px;max-width:1600px"><b style="color:#0F151B">What have the models learned?</b> When a decision changes with the random initialisation, it is unclear what a model relies on, and whether models with similar scores use the same information. Feature attribution methods can tell, if their explanations are reliable.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The starting point is that the signal these models try to capture is very weak. The rank correlation between the predicted scores and the realised returns, the RankIC, is close to zero for all six models I studied: at the five-day horizon, its mean lies between minus and plus zero point zero zero eight.
+
+And the portfolios are unstable. If I train the same model twice, changing only the random seed, the two top-ranked portfolios overlap by only four to forty-nine percent on average.
+
+So, if a decision changes with the random initialisation, what has the model actually learned? Explainability methods can help answer that, provided their explanations are reliable.</aside>
+</section>

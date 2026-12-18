@@ -1,0 +1,33 @@
+<section id="rq1" class="paperbg">
+<p class="eyebrow">RQ1 · Features</p>
+<h2 class="rqt">Which input features contribute most to the predictions of each model?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> position and momentum lead the Alpha158 models, past prices dominate the Alpha360 models, and candle patterns come last in both.</p>
+<div style="display:flex;gap:80px">
+<div class="rise" style="--i:2;flex:1.3">
+<p class="small" style="font-weight:600;margin-bottom:16px">Alpha158 group · net share of the attribution (%)</p>
+<div style="display:grid;grid-template-columns:200px 1fr;gap:12px 24px;align-items:center">
+<p class="small">position</p><div style="display:flex;align-items:center;gap:16px"><div style="width:500px;height:32px;background:#FD3F03;border-radius:4px"></div><p class="small" style="font-weight:600">20</p></div>
+<p class="small">momentum</p><div style="display:flex;align-items:center;gap:16px"><div style="width:475px;height:32px;background:#FD3F03;border-radius:4px"></div><p class="small" style="font-weight:600">19</p></div>
+<p class="small">trend</p><div style="display:flex;align-items:center;gap:16px"><div style="width:375px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">15</p></div>
+<p class="small">volume</p><div style="display:flex;align-items:center;gap:16px"><div style="width:350px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">14</p></div>
+<p class="small">volatility</p><div style="display:flex;align-items:center;gap:16px"><div style="width:350px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">14</p></div>
+<p class="small">price-volume</p><div style="display:flex;align-items:center;gap:16px"><div style="width:275px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">11</p></div>
+<p class="small">candle</p><div style="display:flex;align-items:center;gap:16px"><div style="width:200px;height:32px;background:#0F151B;border-radius:4px"></div><p class="small" style="font-weight:600">8</p></div>
+</div>
+<p class="small muted" style="margin-top:16px">Mean of MASTER, MATCC and FactorVAE: no family differs by more than about three points between them.</p>
+</div>
+<div class="rise" style="--i:3;flex:1">
+<p class="small" style="font-weight:600;margin-bottom:16px">Alpha360 group · net share of the attribution (%)</p>
+<div style="display:flex;gap:40px">
+<div><p class="big">72</p><p class="small">momentum</p></div>
+<div><p class="big ink">25</p><p class="small">volume</p></div>
+<div><p class="big ink">3</p><p class="small">candle</p></div>
+</div>
+<p class="small muted" style="margin-top:28px">The shares largely mirror the number of columns of each family (296, 60 and 4 of 360). Within the window, the attribution follows the order in which the reference code feeds the columns, not the calendar.</p>
+</div>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The first question: which input features contribute most to the predictions of each model?
+
+In the Alpha158 group, position and momentum come first, with about twenty percent of the attribution each, and candle patterns last, with eight. The three models differ by at most about three points per family. In the Alpha360 group, past prices dominate: momentum takes seventy-two percent. But these shares largely mirror how many columns each family has, and within the window the attribution follows the order in which the reference code feeds the columns, not the calendar.</aside>
+</section>

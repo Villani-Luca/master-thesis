@@ -1,0 +1,20 @@
+<section id="method" class="alt">
+<p class="eyebrow">Method</p>
+<h2>Explanations are checked before they are used</h2>
+<div style="display:flex;align-items:stretch;gap:16px">
+<div class="card rise" style="--i:1;flex:1;padding:28px 32px 32px"><p class="small" style="font-weight:600;color:#C93402">01</p><h3>Train</h3><p class="small">Same data, splits and protocol as FinBench for every model</p></div>
+<x-connector head="end" style="width:48px;height:0;align-self:center;color:#FD3F03;border-width:3px"></x-connector>
+<div class="card rise" style="--i:2;flex:1;padding:28px 32px 32px"><p class="small" style="font-weight:600;color:#C93402">02</p><h3>Explain</h3><p class="small">Integrated Gradients on each input, exact Shapley values on feature families</p></div>
+<x-connector head="end" style="width:48px;height:0;align-self:center;color:#FD3F03;border-width:3px"></x-connector>
+<div class="card acc rise" style="--i:3;flex:1;padding:28px 32px 32px"><p class="small" style="font-weight:600;color:#C93402">03</p><h3>Check</h3><p class="small">Deletion against random removal, comparison with randomly initialised networks</p></div>
+<x-connector head="end" style="width:48px;height:0;align-self:center;color:#FD3F03;border-width:3px"></x-connector>
+<div class="card rise" style="--i:4;flex:1;padding:28px 32px 32px"><p class="small" style="font-weight:600;color:#C93402">04</p><h3>Relate</h3><p class="small">Family shares, agreement between runs, margins to the top-<i>k</i> boundary</p></div>
+</div>
+<div class="fadein" style="--i:6;display:flex;gap:64px;margin-top:56px">
+<div style="flex:1"><p class="big ink">54 / 54</p><p class="small">runs in which IG removes more of the score than random deletion (median AOPC margin 0.41); Saliency only in 12</p></div>
+<div style="flex:1"><p class="big ink">0.99</p><p class="small">mean Spearman correlation between the family rankings of IG and of exact Shapley values</p></div>
+<div style="flex:1;border-left:6px solid #FD3F03;padding-left:32px;box-sizing:border-box"><h3 style="margin-top:8px">A limit</h3><p class="small">The attributions of MASTER, MATCC and HIST change little when the learned weights are replaced by the initial ones</p></div>
+</div>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The main method is Integrated Gradients, together with exact Shapley values on the feature families. Before using them, I checked them. Removing the inputs in the order given by Integrated Gradients lowers the score more than random removal in all fifty-four evaluated runs, while plain gradients do so in only twelve. The family rankings agree with exact Shapley values at zero point nine nine. One limit: for MASTER, MATCC and HIST, the attributions barely change with the initial weights, so for them they say less about what was learned.</aside>
+</section>

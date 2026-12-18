@@ -1,0 +1,15 @@
+<section id="rq5" class="paperbg">
+<p class="eyebrow">RQ5 · Portfolio selection</p>
+<h2 class="rqt">Which input features influence the selection of stocks in a top-<i>k</i> portfolio?</h2>
+<p class="answer rise" style="--i:1"><span style="color:#C93402">Answer:</span> the same features that drive the score. Shuffling them reshuffles the portfolio, but barely moves the ranking skill.</p>
+<div class="stats">
+<div class="stat rise" style="--i:2"><p class="big ink">1.00</p><p class="small">mean Spearman correlation between the global feature rankings of the score and of the top-<i>k</i> margin (top-10 Jaccard 0.97–1.00)</p></div>
+<div class="stat rise" style="--i:3"><p class="big">80–83%</p><p class="small">of the Alpha360 portfolios replaced by shuffling momentum; in Alpha158, position, momentum and trend replace 33–59%, the candle 19–28%</p></div>
+<div class="stat rise" style="--i:4"><p class="big ink">≤ 0.011</p><p class="small">largest drop of the RankIC when a family is shuffled, the size of the models’ own skill; in 12 of 30 model–family pairs it rises</p></div>
+</div>
+<p class="small muted context">The top-<i>k</i> margin is a stock’s score minus the score of the stock at the portfolio boundary. Shuffling a family permutes it across the stocks of each day.</p>
+<div class="foot"><p>Applying Explainability Methods to Financial Models</p><div class="pn"></div></div>
+<aside>The fifth question: which features influence the selection of stocks in a top-k portfolio?
+
+The same ones that drive the score: the global feature rankings of the score and of the distance from the portfolio cut-off are practically identical. Shuffling a family replaces a large part of the portfolio, up to eighty-three percent for momentum in the Alpha360 models. Yet the RankIC drops by at most zero point zero one one. The features change which stocks are held, with almost no effect on the ranking skill.</aside>
+</section>
